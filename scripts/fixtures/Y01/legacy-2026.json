@@ -1,0 +1,198 @@
+{
+  "lastUpdated": "2026-11-28",
+  "totalCamps": 8,
+  "camps": [
+    {
+      "id": "free-full",
+      "name": "Free Full",
+      "organization": "Synthetic Example",
+      "location": {
+        "town": "Amherst"
+      },
+      "category": [
+        "general"
+      ],
+      "source": {
+        "url": "https://example.invalid/camps",
+        "lastVerified": "2026-06-16"
+      },
+      "incomplete": [],
+      "ages": {
+        "min": 0,
+        "max": 12
+      },
+      "dates": {
+        "weeks": [
+          "2026-07-06"
+        ],
+        "hours": "9am-3pm",
+        "extendedCare": "8am-5pm",
+        "sessionLength": "2 weeks",
+        "weeksPerSession": 2
+      },
+      "cost": {
+        "perWeek": 0,
+        "financialAid": true,
+        "notes": "Free for residents in 2026"
+      },
+      "registration": {
+        "opens": "January 2026",
+        "deadline": "2026-06-01",
+        "url": "https://example.invalid/register"
+      },
+      "description": "2026 program for ages 0-12",
+      "notes": "Full in 2026",
+      "waitlist": true
+    },
+    {
+      "id": "hours-only",
+      "name": "Hours Only",
+      "organization": "Synthetic Example",
+      "location": {
+        "town": "Amherst"
+      },
+      "category": [
+        "general"
+      ],
+      "source": {
+        "url": "https://example.invalid/camps",
+        "lastVerified": "2026-06-16"
+      },
+      "incomplete": [],
+      "dates": {
+        "hours": "9am-3pm"
+      }
+    },
+    {
+      "id": "care-only",
+      "name": "Care Only",
+      "organization": "Synthetic Example",
+      "location": {
+        "town": "Amherst"
+      },
+      "category": [
+        "general"
+      ],
+      "source": {
+        "url": "https://example.invalid/camps",
+        "lastVerified": "2026-06-16"
+      },
+      "incomplete": [],
+      "dates": {
+        "extendedCare": "8am-5pm"
+      }
+    },
+    {
+      "id": "registration-only",
+      "name": "Registration Only",
+      "organization": "Synthetic Example",
+      "location": {
+        "town": "Amherst"
+      },
+      "category": [
+        "general"
+      ],
+      "source": {
+        "url": "https://example.invalid/camps",
+        "lastVerified": "2026-06-16"
+      },
+      "incomplete": [],
+      "registration": {
+        "opens": "Rolling admission",
+        "url": "https://example.invalid/register"
+      }
+    },
+    {
+      "id": "dates-only",
+      "name": "Dates Only",
+      "organization": "Synthetic Example",
+      "location": {
+        "town": "Amherst"
+      },
+      "category": [
+        "general"
+      ],
+      "source": {
+        "url": "https://example.invalid/camps",
+        "lastVerified": "2026-06-16"
+      },
+      "incomplete": [],
+      "dates": {
+        "weeks": [
+          "2026-08-03"
+        ]
+      }
+    },
+    {
+      "id": "age-aid-prose",
+      "name": "Age Aid Prose",
+      "organization": "Synthetic Example",
+      "location": {
+        "town": "Amherst"
+      },
+      "category": [
+        "general"
+      ],
+      "source": {
+        "url": "https://example.invalid/camps",
+        "lastVerified": "2026-06-16"
+      },
+      "incomplete": [],
+      "ages": {
+        "min": 5,
+        "max": 9
+      },
+      "cost": {
+        "financialAid": false
+      },
+      "description": "Prior program description",
+      "notes": "Prior eligibility rules",
+      "waitlist": "2026 full"
+    },
+    {
+      "id": "unknown",
+      "name": "Unknown",
+      "organization": "Synthetic Example",
+      "location": {
+        "town": "Amherst"
+      },
+      "category": [
+        "general"
+      ],
+      "source": {
+        "url": "https://example.invalid/camps",
+        "lastVerified": "2026-06-16"
+      },
+      "incomplete": [],
+      "dates": {
+        "weeks": [],
+        "hours": null
+      },
+      "cost": {
+        "perWeek": null
+      }
+    },
+    {
+      "id": "absence-only",
+      "name": "Absence Only",
+      "organization": "Synthetic Example",
+      "location": {
+        "town": "Amherst"
+      },
+      "category": [
+        "general"
+      ],
+      "source": {
+        "url": "https://example.invalid/camps",
+        "lastVerified": "2026-06-16"
+      },
+      "incomplete": [],
+      "confirmedAbsent": [
+        "dates.extendedCare"
+      ],
+      "dates": {
+        "extendedCare": null
+      }
+    }
+  ]
+}

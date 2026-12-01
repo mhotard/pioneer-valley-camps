@@ -1,0 +1,25 @@
+{
+  "reviewer": "Independent fixture reviewer",
+  "reviewedOn": "2026-12-02",
+  "reviewNote": {
+    "path": "review.md",
+    "sha256": "1781d74beca531f626461003363375d543ee8397d4b20f65b4535bda0941ade5",
+    "section": "# Acceptance",
+    "excerpt": "Accepted synthetic proposal for summer 2027."
+  },
+  "decisions": [
+    {
+      "campId": "example",
+      "fieldPath": "cost.perWeek",
+      "supportedSeason": 2027,
+      "kind": "value",
+      "decision": "accepted",
+      "proposal": {
+        "path": "report.json",
+        "sha256": "81e267e3ba208d10e03c56c92f611d395a7222739ce10405f2189a35e3465037",
+        "pointer": "/camps/0/fields/0"
+      },
+      "value": 350
+    }
+  ]
+}

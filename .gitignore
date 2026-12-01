@@ -1,11 +1,13 @@
 .DS_Store
-*.log
-ROADMAP.md
-MONETIZATION_PLAYBOOK.md
-screenshots/
-admin.html
-serve.sh
-
-# Camp data archives (local only)
+__pycache__/
+*.pyc
 cache/
 data/history/
+data/2027/
+reports/
+llm-feedback/
+TASKS.md
+AGENTS.md
+CLAUDE.md
+project-dashboard.html
+docs/NEXT_TASK_*.md

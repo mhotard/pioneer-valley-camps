@@ -24,11 +24,12 @@
     <header>
         <div class="container">
             <h1>Pioneer Valley Kids Camps</h1>
-            <p class="subtitle">Summer camps within 45 minutes of Amherst, MA</p>
+            <p class="subtitle"><span id="season-heading">Summer camps</span> within 45 minutes of Amherst, MA</p>
         </div>
     </header>
 
     <main class="container">
+        <section id="app-notices" class="app-notices" aria-live="polite" hidden></section>
         <!-- Search and Filters -->
         <section class="filters-section">
             <div class="search-box">
@@ -124,6 +125,9 @@
                 </label>
             </div>
 
+            <p id="season-filter-note" class="season-filter-note"></p>
+            <label class="checkbox-label"><input type="checkbox" id="confirmed-current-only"> Confirmed current season only (price, care and description search)</label>
+            <p id="archive-limitations" class="season-filter-note" hidden>Historical records remain incomplete. Conflicting Brains &amp; Motion listings and suspected Stony Brook duplicates are preserved separately; no canonical ID has been chosen. <a href="data/2026/README.md">2026 archive limitations</a>.</p>
             <div class="filter-actions">
                 <button id="clear-filters" class="btn-secondary">Clear Filters</button>
                 <span id="results-count" aria-live="polite">0 camps found</span>
@@ -208,6 +212,11 @@
             <div class="map-legend">
                 <span class="map-legend-item"><span class="legend-dot legend-precise"></span> Exact location</span>
                 <span class="map-legend-item"><span class="legend-dot legend-approx"></span> Approximate (town center)</span>
+            </div>
+            <p id="map-empty" class="map-unmapped" role="status" hidden>No camps match your current filters. Try adjusting or clearing the filters.</p>
+            <div id="map-status" class="map-status" role="status" hidden>
+                <p id="map-status-text"></p>
+                <button id="retry-map" class="btn-secondary" hidden>Retry map</button>
             </div>
             <div id="map"></div>
             <p id="map-unmapped" class="map-unmapped" aria-live="polite"></p>

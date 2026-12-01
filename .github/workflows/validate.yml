@@ -1,14 +1,20 @@
-name: Validate camp data
-
+name: Public release checks (private evidence verified locally)
 on:
   push:
     branches: [main]
   pull_request:
-
+permissions:
+  contents: read
 jobs:
-  validate:
+  public-checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate camps.json
-        run: python3 scripts/check_data.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.9'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check public files, structure, seasons, synthetic evidence and UI regressions
+        run: python3 scripts/public_checks.py

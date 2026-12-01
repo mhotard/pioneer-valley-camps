@@ -1,0 +1,27 @@
+{
+  "seasonYear": 2027,
+  "totalCamps": 1,
+  "camps": [
+    {
+      "id": "example",
+      "category": [
+        "general"
+      ],
+      "incomplete": [
+        "dates",
+        "hours",
+        "ages",
+        "registration"
+      ],
+      "lastSeason": {
+        "year": 2026,
+        "cost": {
+          "perWeek": 300
+        }
+      },
+      "cost": {
+        "perWeek": 350
+      }
+    }
+  ]
+}

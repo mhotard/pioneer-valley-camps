@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "seasonYear": 2027,
+  "entries": [
+    {
+      "campId": "example",
+      "fieldPath": "cost.perWeek",
+      "supportedSeason": 2027,
+      "kind": "value",
+      "verifiedOn": "2026-12-02",
+      "seasonRationale": "The source section explicitly names summer 2027.",
+      "proposal": {
+        "path": "report.json",
+        "sha256": "81e267e3ba208d10e03c56c92f611d395a7222739ce10405f2189a35e3465037",
+        "pointer": "/camps/0/fields/0"
+      },
+      "review": {
+        "path": "decisions.json",
+        "sha256": "6ad8c7e18297314ee7462b7d199344276a0748498f545ae19be72e3c3b098274",
+        "pointer": "/decisions/0"
+      },
+      "sources": [
+        {
+          "sourceId": "example-2027",
+          "manifest": {
+            "path": "sources/manifest.json",
+            "sha256": "16a92c48534fbc383586bb4b1690c8fffa4c7d9f00f1f71321f65b027cffd39d"
+          },
+          "original": {
+            "path": "sources/original.html",
+            "sha256": "7fc80e9ef2478e1d2c94d0a900bbfbfe42e8917db6f505436bc1d36d1ace9334"
+          },
+          "text": {
+            "path": "sources/text.txt",
+            "sha256": "1763ea54b115569c20de42977b35d339fa454baa4a311835c763d66cec4a412e"
+          },
+          "section": "Camp Example \u2014 summer 2027",
+          "excerpt": "Synthetic source only;"
+        }
+      ],
+      "value": 350
+    }
+  ],
+  "superseded": []
+}

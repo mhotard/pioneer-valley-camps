@@ -10,6 +10,12 @@ let campById = new Map();      // id -> camp, built once in init()
 let categoryById = new Map();  // id -> category
 let currentView = 'grid'; // 'grid' or 'list' (table)
 let currentSort = { column: 'name', direction: 'asc' };
+let idAliases = new Map();
+let plannerYear = 2026;
+let storageNotice = '';
+let storageReadFailed = false;
+let linkNotice = '';
+let pendingPlanImport = null;
 
 // DOM Elements
 const searchInput = document.getElementById('search-input');
@@ -23,6 +29,7 @@ const weekSelect = document.getElementById('week-select');
 const earlyDropoffCheckbox = document.getElementById('has-early-dropoff');
 const financialAidCheckbox = document.getElementById('has-financial-aid');
 const latePickupCheckbox = document.getElementById('has-late-pickup');
+const currentOnlyCheckbox = document.getElementById('confirmed-current-only');
 const clearFiltersBtn = document.getElementById('clear-filters');
 const clearFiltersAltBtn = document.getElementById('clear-filters-alt');
 const resultsCount = document.getElementById('results-count');
@@ -50,12 +57,14 @@ const FILTER_PARAMS = [
     ['week', weekSelect, 'value'],
     ['early', earlyDropoffCheckbox, 'checked'],
     ['aid', financialAidCheckbox, 'checked'],
-    ['late', latePickupCheckbox, 'checked']
+    ['late', latePickupCheckbox, 'checked'],
+    ['current', currentOnlyCheckbox, 'checked']
 ];
 
 function updateURL() {
-    const params = new URLSearchParams();
+    const params = new URLSearchParams(location.search);
     for (const [key, el, prop] of FILTER_PARAMS) {
+        params.delete(key);
         const val = el[prop];
         if (val === true) {
             params.set(key, '1');
@@ -93,18 +102,7 @@ async function init() {
         campById = new Map(allCamps.map(c => [c.id, c]));
         categoryById = new Map(categories.map(c => [c.id, c]));
 
-        // Cap multi-week session expansion at the season's last real week
-        allCamps.forEach(camp => {
-            (camp.dates?.weeks || []).forEach(w => {
-                const monday = mondayOfWeek(w);
-                if (!seasonLastMonday || monday > seasonLastMonday) {
-                    seasonLastMonday = monday;
-                }
-            });
-        });
-        if (seasonLastMonday) {
-            seasonYear = parseInt(seasonLastMonday.slice(0, 4));
-        }
+        configureSeason(campsData);
 
         // Update last updated date
         if (campsData.lastUpdated) {
@@ -114,9 +112,9 @@ async function init() {
         // Restore saved planner state (stars + assignments)
         loadPlannerState();
 
-        // Capture a shared plan link before updateURL() strips the param
+        // Stage a shared plan without changing saved data or removing the original URL
         const planParam = new URLSearchParams(location.search).get('plan');
-        const planImported = planParam ? importPlanFromParam(planParam) : false;
+        const planImported = planParam !== null ? importPlanFromParam(planParam) : false;
 
         // Populate filter dropdowns
         populateFilters();
@@ -137,10 +135,14 @@ async function init() {
         }
 
         // Deep link: #camp-id opens that camp's modal
-        const linkedCamp = campById.get(location.hash.slice(1));
+        const linkedId = location.hash.slice(1);
+        const linkedCamp = getCamp(linkedId);
         if (linkedCamp) {
-            openModal(linkedCamp);
+            openModal(linkedCamp, true);
+        } else if (linkedId && linkedId !== 'suggest-form') {
+            linkNotice = `Camp “${linkedId}” is unavailable. The original link is retained; saved entries remain exportable.`;
         }
+        renderNotices();
 
     } catch (error) {
         console.error('Failed to load data:', error);
@@ -174,27 +176,25 @@ function addWeeksToMonday(monday, n) {
     return toISODate(date);
 }
 
-// Last Monday of the season across all raw session starts; expansion of
-// multi-week sessions never invents weeks beyond this. Set in init().
-let seasonLastMonday = null;
-let seasonYear = new Date().getFullYear();
+let seasonYear = 2026; // Documented one-time legacy reading path; never infer from the clock.
 
 // All weeks a camp actually runs: each session start covers
 // dates.weeksPerSession consecutive weeks (default 1).
 function campCoveredWeeks(camp) {
-    const starts = (camp.dates?.weeks || []).map(mondayOfWeek);
+    const starts = (camp.dates?.weeks || [])
+        .filter(w => validISODate(w) && Number(w.slice(0, 4)) === seasonYear)
+        .map(mondayOfWeek).filter(w => Number(w.slice(0, 4)) === seasonYear);
     const covered = new Set(starts);
-    const span = camp.dates?.weeksPerSession || 1;
-    if (span > 1) {
-        starts.forEach(start => {
-            for (let i = 1; i < span; i++) {
-                const monday = addWeeksToMonday(start, i);
-                if (!seasonLastMonday || monday <= seasonLastMonday) {
-                    covered.add(monday);
-                }
-            }
-        });
-    }
+    // Historical session spans never expand a current assignment grid.
+    const rawSpan = camp.dates?.weeksPerSession;
+    const span = Number.isInteger(rawSpan) && rawSpan > 0 ? rawSpan : 1;
+    starts.forEach(start => {
+        for (let i = 1; i < span; i++) {
+            const monday = addWeeksToMonday(start, i);
+            if (Number(monday.slice(0, 4)) !== seasonYear) break;
+            covered.add(monday);
+        }
+    });
     return covered;
 }
 
@@ -221,46 +221,175 @@ function weekRangeLabel(monday) {
 // ----- Summer Planner state (starred camps + week assignments) -----
 // All reads/writes go through loadPlannerState/savePlannerState so the
 // storage backend can be swapped later without touching render logic.
-const PLANNER_KEY = 'pvcamps-planner-v1';
-let plannerState = { starred: [], assignments: {} };
+// v1 is retained permanently as a recovery source. v2 writes never delete it.
+const LEGACY_PLANNER_KEY = 'pvcamps-planner-v1';
+const PLANNER_KEY = 'pvcamps-planner-v2';
+let plannerState = emptyPlannerState();
 
-function campRunsWeek(campId, weekMonday) {
-    const camp = campById.get(campId);
-    return !!camp && campCoveredWeeks(camp).has(weekMonday);
+function emptyPlannerState() {
+    return { version: 2, starred: [], plans: {}, recovery: { imports: [], entries: [] }, assignments: {} };
 }
 
-function loadPlannerState() {
-    try {
-        const raw = JSON.parse(localStorage.getItem(PLANNER_KEY));
-        if (!raw || !Array.isArray(raw.starred)) return;
-        plannerState.starred = raw.starred.filter(id => campById.has(id));
-        plannerState.assignments = {};
-        for (const [week, ids] of Object.entries(raw.assignments || {})) {
-            const camps = (Array.isArray(ids) ? ids : [ids]).filter(id =>
-                plannerState.starred.includes(id) && campRunsWeek(id, week));
-            if (camps.length > 0) {
-                plannerState.assignments[week] = camps;
-            }
+function bindPlannerAssignments() {
+    const key = String(seasonYear);
+    if (!plannerState.plans[key]) plannerState.plans[key] = { assignments: {} };
+    plannerState.assignments = plannerState.plans[key].assignments;
+}
+
+function campRunsWeek(campId, weekMonday) {
+    const camp = getCamp(campId);
+    return validISODate(weekMonday) && Number(weekMonday.slice(0, 4)) === seasonYear &&
+        !!camp && campCoveredWeeks(camp).has(weekMonday);
+}
+
+function retainAssignments(assignments, origin) {
+    if (!assignments || typeof assignments !== 'object' || Array.isArray(assignments)) {
+        if (assignments != null) plannerState.recovery.entries.push({ origin, value: assignments, reason: 'Invalid assignment container' });
+        return;
+    }
+    for (const [week, value] of Object.entries(assignments)) {
+        const ids = Array.isArray(value) ? value : [value];
+        if (!validISODate(week) || mondayOfWeek(week) !== week) {
+            plannerState.recovery.entries.push({ origin, week, value, reason: 'Invalid calendar date or non-Monday assignment; not shifted' });
+            continue;
         }
-    } catch (e) {
-        plannerState = { starred: [], assignments: {} };
+        const year = week.slice(0, 4);
+        if (!plannerState.plans[year]) plannerState.plans[year] = { assignments: {} };
+        const target = plannerState.plans[year].assignments;
+        for (const originalId of ids) {
+            if (typeof originalId !== 'string' || !originalId) {
+                plannerState.recovery.entries.push({ origin, week, value: originalId, reason: 'Invalid camp ID' });
+                continue;
+            }
+            const id = resolveCampId(originalId);
+            target[week] = Array.from(new Set([...(target[week] || []), id]));
+        }
     }
 }
 
+function retainStars(stars, origin) {
+    for (const id of stars) {
+        if (typeof id !== 'string' || !id) {
+            plannerState.recovery.entries.push({ origin, value: id, reason: 'Invalid saved camp ID' });
+        } else {
+            const resolved = resolveCampId(id);
+            if (!plannerState.starred.includes(resolved)) plannerState.starred.push(resolved);
+        }
+    }
+}
+
+function loadPlannerState() {
+    storageNotice = '';
+    storageReadFailed = false;
+    plannerState = emptyPlannerState();
+    let v2Text = null;
+    let v1Text = null;
+    try {
+        v2Text = localStorage.getItem(PLANNER_KEY);
+        v1Text = localStorage.getItem(LEGACY_PLANNER_KEY);
+    } catch (error) {
+        storageReadFailed = true;
+        storageNotice = 'Browser storage is unavailable. Changes work in this session; use Export recovery copy to keep them.';
+        bindPlannerAssignments();
+        return;
+    }
+    if (v2Text !== null) {
+        try {
+            const raw = JSON.parse(v2Text);
+            if (!raw || raw.version !== 2 || !Array.isArray(raw.starred) || !raw.plans || typeof raw.plans !== 'object' || Array.isArray(raw.plans)) throw new Error('Invalid v2');
+            const recoveryBefore = JSON.stringify(raw.recovery);
+            plannerState.recovery = raw.recovery && typeof raw.recovery === 'object' && !Array.isArray(raw.recovery)
+                ? raw.recovery : { imports: [], entries: [] };
+            if (!Array.isArray(plannerState.recovery.imports)) plannerState.recovery.imports = [];
+            if (!Array.isArray(plannerState.recovery.entries)) plannerState.recovery.entries = [];
+            const previousEntries = plannerState.recovery.entries.length;
+            retainStars(raw.starred, 'v2');
+            for (const [year, plan] of Object.entries(raw.plans)) {
+                // Dates decide their season; a corrupt outer year never shifts them.
+                retainAssignments(plan?.assignments, `v2/${year}`);
+            }
+            bindPlannerAssignments();
+            // Keep the raw payload only when normalization would discard information.
+            // Ordinary v2 reloads must not nest a full second copy of the plan.
+            const normalized = plannerState.recovery.entries.length !== previousEntries ||
+                JSON.stringify(raw.starred) !== JSON.stringify(plannerState.starred) ||
+                JSON.stringify(raw.plans) !== JSON.stringify(plannerState.plans) ||
+                recoveryBefore !== JSON.stringify(plannerState.recovery) ||
+                Object.keys(raw).some(key => !['version', 'starred', 'plans', 'recovery', 'updated'].includes(key));
+            if (normalized && !Object.prototype.hasOwnProperty.call(plannerState.recovery, 'originalV2')) {
+                plannerState.recovery.originalV2 = v2Text;
+            }
+        } catch (error) {
+            plannerState = emptyPlannerState();
+            plannerState.recovery.unreadableV2 = v2Text;
+            storageNotice = 'The saved v2 plan could not be read. Its original text is preserved in the recovery export.';
+        }
+    }
+    // Migrate v1 once; keep its complete original text, including unknown entries.
+    if (v1Text !== null && !Object.prototype.hasOwnProperty.call(plannerState.recovery, 'legacyV1')) {
+        plannerState.recovery.legacyV1 = v1Text;
+        try {
+            const raw = JSON.parse(v1Text);
+            if (!raw || !Array.isArray(raw.starred)) throw new Error('Invalid v1');
+            retainStars(raw.starred, 'v1');
+            retainAssignments(raw.assignments, 'v1');
+        } catch (error) {
+            plannerState.recovery.entries.push({ origin: 'v1', reason: 'Old saved plan could not be fully read; complete original text retained' });
+        }
+        bindPlannerAssignments();
+        if (!Object.prototype.hasOwnProperty.call(plannerState.recovery, 'unreadableV2')) savePlannerState();
+    }
+    bindPlannerAssignments();
+}
+
+function plannerExport() {
+    const { assignments, ...saved } = plannerState;
+    return JSON.stringify(saved, null, 2);
+}
+
+function retryPlannerPersistence() {
+    const session = plannerState;
+    const sessionCopy = plannerExport();
+    loadPlannerState();
+    if (storageReadFailed) {
+        plannerState = session;
+        storageNotice = 'Plan not saved: browser storage cannot be read safely. Retry saving or Export recovery copy. Existing storage has not been overwritten.';
+        renderNotices();
+        return false;
+    }
+    plannerState.starred = Array.from(new Set([...plannerState.starred, ...session.starred]));
+    Object.entries(session.plans).forEach(([year, plan]) => retainAssignments(plan.assignments, `session/${year}`));
+    for (const imported of session.recovery.imports) {
+        if (!plannerState.recovery.imports.some(saved => saved.originalLink === imported.originalLink)) {
+            plannerState.recovery.imports.push(imported);
+        }
+    }
+    plannerState.recovery.entries.push({ origin: 'unsaved-session-before-storage-retry', value: JSON.parse(sessionCopy) });
+    bindPlannerAssignments();
+    return savePlannerState();
+}
+
 function savePlannerState() {
+    if (storageReadFailed) return retryPlannerPersistence();
     plannerState.updated = new Date().toISOString();
     try {
-        localStorage.setItem(PLANNER_KEY, JSON.stringify(plannerState));
-    } catch (e) {
-        // Private browsing or full storage: planner still works for the session
+        localStorage.setItem(PLANNER_KEY, plannerExport());
+        storageNotice = '';
+        renderNotices();
+        return true;
+    } catch (error) {
+        storageNotice = 'Plan not saved: browser storage is unavailable or full. Retry saving or Export recovery copy; your session and original v1 data are retained.';
+        renderNotices();
+        return false;
     }
 }
 
 function isStarred(campId) {
-    return plannerState.starred.includes(campId);
+    return plannerState.starred.includes(resolveCampId(campId));
 }
 
 function toggleStar(campId) {
+    campId = resolveCampId(campId);
     if (isStarred(campId)) {
         plannerState.starred = plannerState.starred.filter(id => id !== campId);
         for (const [week, ids] of Object.entries(plannerState.assignments)) {
@@ -298,7 +427,7 @@ function updatePlannerChip() {
 
 function createStarButton(camp) {
     const starred = isStarred(camp.id);
-    return `<button class="star-btn${starred ? ' starred' : ''}" data-star-id="${camp.id}"
+    return `<button class="star-btn${starred ? ' starred' : ''}" data-star-id="${escapeAttr(camp.id)}"
         aria-pressed="${starred}" aria-label="Save to Summer Planner" title="Save to Summer Planner">★</button>`;
 }
 
@@ -347,7 +476,7 @@ function setupEventListeners() {
         el.addEventListener('change', applyFilters);
     });
 
-    [earlyDropoffCheckbox, financialAidCheckbox, latePickupCheckbox].forEach(el => {
+    [earlyDropoffCheckbox, financialAidCheckbox, latePickupCheckbox, currentOnlyCheckbox].forEach(el => {
         el.addEventListener('change', applyFilters);
     });
 
@@ -405,6 +534,11 @@ function setupEventListeners() {
     // camp titles, table rows and map popups open the modal. Star is checked
     // first so a star inside a table row never opens the row's modal.
     document.addEventListener('click', (e) => {
+        if (e.target.closest('#accept-plan-import')) { acceptPlanImport(); return; }
+        if (e.target.closest('#dismiss-plan-import')) { pendingPlanImport = null; renderNotices(); return; }
+        if (e.target.closest('#retry-map')) { renderMap(); return; }
+        if (e.target.closest('#retry-storage')) { savePlannerState(); return; }
+        if (e.target.closest('#export-recovery, #copy-recovery')) { copyTextToClipboard(plannerExport()); return; }
         const star = e.target.closest('.star-btn');
         if (star) {
             toggleStar(star.dataset.starId);
@@ -412,11 +546,15 @@ function setupEventListeners() {
         }
         const opener = e.target.closest('.camp-title-btn, .map-details-btn, tr[data-camp-id]');
         if (opener) {
-            const camp = campById.get(opener.dataset.campId);
+            const camp = getCamp(opener.dataset.campId);
             if (camp) {
                 openModal(camp);
             }
         }
+    });
+
+    document.getElementById('planner-body')?.addEventListener('change', (e) => {
+        if (e.target.id === 'planner-season') { plannerYear = Number(e.target.value); renderPlanner(); }
     });
 
     // Planner-only interactions (assignment cells, unstar, actions)
@@ -439,7 +577,7 @@ function setupEventListeners() {
         const copyBtn = e.target.closest('#copy-plan, #copy-table');
         if (copyBtn) {
             const label = copyBtn.textContent;
-            const text = copyBtn.id === 'copy-table' ? buildPlanTable() : buildPlanLink();
+            const text = copyBtn.id === 'copy-table' ? buildPlanTable(plannerYear) : buildPlanLink(plannerYear);
             copyTextToClipboard(text).then(() => {
                 copyBtn.textContent = 'Copied!';
                 setTimeout(() => {
@@ -450,7 +588,8 @@ function setupEventListeners() {
         }
         if (e.target.closest('#clear-plan')) {
             if (confirm('Clear all week assignments? Saved camps stay saved.')) {
-                plannerState.assignments = {};
+                plannerState.plans[String(seasonYear)].assignments = {};
+                bindPlannerAssignments();
                 savePlannerState();
                 renderPlanner();
             }
@@ -472,20 +611,160 @@ function setupEventListeners() {
 }
 
 // Helper functions for extended care detection
-function hasEarlyDropoff(camp) {
-    const extendedCare = camp.dates?.extendedCare || '';
-    const hours = camp.dates?.hours || '';
-    const combined = (extendedCare + ' ' + hours).toLowerCase();
+const EARLY_DROPOFF_MIN_MINUTES = 5 * 60;          // 5:00am (excludes midnight/overnight 12:00am-4:59am)
+const EARLY_DROPOFF_CUTOFF_MINUTES = 8 * 60 + 30;  // strictly before 8:30am
+const LATE_PICKUP_CUTOFF_MINUTES = 16 * 60;        // 4:00pm or later
+const TIME_TOKEN_RE =
+    /(?<![\d:])(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)?(?![a-z])\s*[-–—]\s*(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)(?![a-z])|(?<![\d:])(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)(?![a-z])/gi;
+const EARLY_CARE_CLAUSE_RE =
+    /\b(?:early[-\s]*(?:care|bird|riser|drop[-\s]?off|arrival)|before[-\s]*(?:care|camp|program)|morning\s+(?:extended\s+)?care|pre[-\s]*(?:care|camp|program)|extended[-\s]*(?:care|day|hours)|drop[-\s]?off|care)\b/i;
+const EARLY_END_BEFORE_RE =
+    /\b(?:ends?|ending|until|til|till|through|thru|by|closes?|closing|finishes?|finishing|over\s+at|pickup|pick-up|pick\s+up)\b|\bto\s*$/i;
+const EARLY_END_AFTER_RE =
+    /^\s*(?:ends?|ending|cutoff|cut-off|closes?|closing|pickup|pick-up|pick\s+up)\b/i;
+const LATE_CARE_CONTEXT_RE =
+    /\b(?:after[-\s]*care|aftercare|afternoon\s+(?:extended\s+)?care|late[-\s]*(?:care|pickup|pick-up|pick\s+up)|extended[-\s]*(?:care|day|hours)|post[-\s]*(?:camp|care|program)|(?:pm|evening)\s+care|pickup|pick-up|pick\s+up)\b/i;
+const PICKUP_END_CLAUSE_RE =
+    /\b(?:camp(?:\s+day)?|day|program|session)\s+(?:ends?|runs?\s+(?:until|through|to)|until|through)\b/i;
+const LEADING_PICKUP_END_RE = /^\s*(?:until|through|ends?)\b/i;
+const TIME_LIST_SEPARATOR_RE = /^\s*(?:,\s*(?:or|and)\b|,|\/|\bor\b|\band\b)\s*$/i;
+const TIME_LIST_TRAILING_RE = /^\s*(?:flexible|optional)?\s*$/i;
+const REHEARSAL_CONTEXT_RE = /\brehearsals?\b/i;
+const NON_CARE_SUBJECT_RE =
+    /\b(?:office|desk|phone|hotline|registration|info\s+session|orientation)\b/i;
+const NEGATION_RE =
+    /\b(?:no|not|none|unavailable|without|never|discontinued)\b/i;
+const FEE_NEGATION_RE =
+    /\bno\s+(?:extra|additional)\s+(?:fee|cost|charge)s?\b/gi;
+const NEGATED_LATE_CARE_RE =
+    /\b(?:no|without)\s+(?:after[-\s]*care|aftercare|afternoon\s+(?:extended\s+)?care|late[-\s]*(?:care|pickup|pick-up)|extended[-\s]*(?:care|day|hours)|post[-\s]*(?:camp|care|program))|\b(?:after[-\s]*care|aftercare|afternoon\s+(?:extended\s+)?care|late[-\s]*(?:care|pickup|pick-up)|extended[-\s]*(?:care|day|hours)|post[-\s]*(?:camp|care|program))\s+(?:is\s+)?(?:not\s+(?:available|offered|provided)|unavailable|discontinued)/i;
+const NEGATED_EARLY_CARE_RE =
+    /\b(?:no|without)\s+(?:early[-\s]*(?:care|drop[-\s]?off|bird|riser|arrival)|before[-\s]*(?:care|camp|program)|morning\s+(?:extended\s+)?care|pre[-\s]*(?:care|camp|program)|extended[-\s]*(?:care|day|hours))|\b(?:early[-\s]*(?:care|drop[-\s]?off)|before[-\s]*(?:care|camp)|morning\s+(?:extended\s+)?care|pre[-\s]*(?:care|camp)|extended[-\s]*(?:care|day|hours))\s+(?:is\s+)?(?:not\s+(?:available|offered|provided)|unavailable|discontinued)/i;
+const BARE_CARE_FILLER_RE =
+    /^(?:[\s:–—-]|available|optional|free|included|daily|weekly|flexible|window|hours|options?)*$/i;
 
-    // Look for AM times and check if any are before 8:30am
-    const amTimes = combined.match(/(\d{1,2}):?(\d{2})?\s*am/gi) || [];
-    for (const match of amTimes) {
-        const timeMatch = match.match(/(\d{1,2}):?(\d{2})?/);
-        if (timeMatch) {
-            const hour = parseInt(timeMatch[1]);
-            const minute = timeMatch[2] ? parseInt(timeMatch[2]) : 0;
-            // Consider anything before 8:30am as early drop-off
-            if (hour < 8 || (hour === 8 && minute < 30)) return true;
+function parseTimeToMinutes(hourStr, minStr, meridiem) {
+    if (!meridiem) return null;
+    const hour = parseInt(hourStr, 10);
+    const minute = minStr ? parseInt(minStr, 10) : 0;
+    if (hour < 1 || hour > 12 || minute < 0 || minute > 59) return null;
+    const period = meridiem.replace(/\./g, '').toLowerCase();
+    const hour24 = period === 'am'
+        ? (hour === 12 ? 0 : hour)
+        : (hour === 12 ? 12 : hour + 12);
+    return hour24 * 60 + minute;
+}
+
+// Parse explicit times and ranges from a schedule string.
+// Conservative inference: when a range omits the start meridiem (e.g. "7:30-9:00am"
+// or "3:30-4:30pm"), inherit the end meridiem only when start < end in that period.
+// Ambiguous cross-meridiem ranges without a start am/pm (e.g. "7:30-12:00pm") leave
+// start as null rather than guessing.
+function extractTimeMentions(text) {
+    if (!text || typeof text !== 'string') return [];
+    const mentions = [];
+    TIME_TOKEN_RE.lastIndex = 0;
+    let match;
+    while ((match = TIME_TOKEN_RE.exec(text)) !== null) {
+        const endIndex = match.index + match[0].length;
+        if (match[4]) {
+            const endPeriod = match[6].replace(/\./g, '').toLowerCase();
+            const endMin = parseTimeToMinutes(match[4], match[5], endPeriod);
+            if (endMin === null) continue;
+            let startMin = null;
+            if (match[3]) {
+                startMin = parseTimeToMinutes(match[1], match[2], match[3]);
+            } else {
+                const inferred = parseTimeToMinutes(match[1], match[2], endPeriod);
+                if (inferred !== null && inferred < endMin) {
+                    startMin = inferred;
+                }
+            }
+            mentions.push({ type: 'range', start: startMin, end: endMin, index: match.index, endIndex });
+        } else {
+            const timeMin = parseTimeToMinutes(match[7], match[8], match[9]);
+            if (timeMin !== null) {
+                mentions.push({ type: 'single', time: timeMin, index: match.index, endIndex });
+            }
+        }
+    }
+    return mentions;
+}
+
+function isEarlyStartMinutes(minutes) {
+    return minutes !== null &&
+        minutes >= EARLY_DROPOFF_MIN_MINUTES &&
+        minutes < EARLY_DROPOFF_CUTOFF_MINUTES;
+}
+
+function getClauseContext(text, startIndex, endIndex) {
+    let clauseStart = 0;
+    for (let i = startIndex - 1; i >= 0; i--) {
+        const ch = text[i];
+        if (ch === ',' || ch === ';' || ch === '(' || ch === ')' ||
+            (ch === '.' && (i + 1 >= text.length || /\s/.test(text[i + 1])))) {
+            clauseStart = i + 1;
+            break;
+        }
+    }
+    let clauseEnd = text.length;
+    for (let i = endIndex; i < text.length; i++) {
+        const ch = text[i];
+        if (ch === ',' || ch === ';' || ch === '(' || ch === ')' ||
+            (ch === '.' && (i + 1 >= text.length || /\s/.test(text[i + 1])))) {
+            clauseEnd = i;
+            break;
+        }
+    }
+    return {
+        before: text.slice(clauseStart, startIndex),
+        after: text.slice(endIndex, clauseEnd),
+        clause: text.slice(clauseStart, clauseEnd),
+        clauseStart
+    };
+}
+
+function isNegatedClause(clause) {
+    return NEGATION_RE.test(clause.replace(FEE_NEGATION_RE, ''));
+}
+
+function isBareCareRangeClause(mention, before, after) {
+    return mention.type === 'range' &&
+        BARE_CARE_FILLER_RE.test(before) &&
+        BARE_CARE_FILLER_RE.test(after);
+}
+
+function isStandaloneEndTime(before, after) {
+    return EARLY_END_BEFORE_RE.test(before) || EARLY_END_AFTER_RE.test(after);
+}
+
+function hasEarlyDropoff(camp) {
+    const extendedCare = camp?.dates?.extendedCare || '';
+    const hours = camp?.dates?.hours || '';
+
+    if (extendedCare) {
+        const fieldNegatesEarly = NEGATED_EARLY_CARE_RE.test(extendedCare);
+        for (const mention of extractTimeMentions(extendedCare)) {
+            const candidate = mention.type === 'range' ? mention.start : mention.time;
+            if (!isEarlyStartMinutes(candidate)) continue;
+            const { before, after, clause } = getClauseContext(extendedCare, mention.index, mention.endIndex);
+            if (isNegatedClause(clause)) continue;
+            if (mention.type === 'single' && isStandaloneEndTime(before, after)) continue;
+            if (EARLY_CARE_CLAUSE_RE.test(clause) ||
+                (!fieldNegatesEarly && isBareCareRangeClause(mention, before, after))) {
+                return true;
+            }
+        }
+    }
+
+    if (hours) {
+        for (const mention of extractTimeMentions(hours)) {
+            const candidate = mention.type === 'range' ? mention.start : mention.time;
+            if (!isEarlyStartMinutes(candidate)) continue;
+            const { before, after, clause } = getClauseContext(hours, mention.index, mention.endIndex);
+            if (isNegatedClause(clause) || NON_CARE_SUBJECT_RE.test(clause)) continue;
+            if (mention.type === 'single' && isStandaloneEndTime(before, after)) continue;
+            return true;
         }
     }
 
@@ -493,16 +772,67 @@ function hasEarlyDropoff(camp) {
 }
 
 function hasLatePickup(camp) {
-    const combined = ((camp.dates?.hours || '') + ' ' + (camp.dates?.extendedCare || '')).toLowerCase();
-    const pmTimes = combined.match(/(\d{1,2})(?::(\d{2}))?\s*pm/gi) || [];
-    for (const match of pmTimes) {
-        const timeMatch = match.match(/(\d{1,2})(?::(\d{2}))?/);
-        if (timeMatch) {
-            const hour = parseInt(timeMatch[1]);
-            // In 12-hour PM: hours 4-11 = 4pm–11pm (late pickup); 12 = noon (skip); 1-3 = 1pm–3pm (not late)
-            if (hour >= 4 && hour <= 11) return true;
+    const extendedCare = camp?.dates?.extendedCare || '';
+    const hours = camp?.dates?.hours || '';
+
+    // Explicit extended/after-care text: require a positive care/pickup clause (or a
+    // bare care range when late care is not explicitly negated) reaching 4pm+.
+    if (extendedCare) {
+        const fieldNegatesLate = NEGATED_LATE_CARE_RE.test(extendedCare);
+        for (const mention of extractTimeMentions(extendedCare)) {
+            const endMin = mention.type === 'range' ? mention.end : mention.time;
+            if (endMin < LATE_PICKUP_CUTOFF_MINUTES) continue;
+            const { before, after, clause } = getClauseContext(extendedCare, mention.index, mention.endIndex);
+            if (isNegatedClause(clause) || NON_CARE_SUBJECT_RE.test(clause)) continue;
+            const hasPositiveCare = LATE_CARE_CONTEXT_RE.test(clause);
+            const isBareRange = !fieldNegatesLate && isBareCareRangeClause(mention, before, after);
+            if (hasPositiveCare || isBareRange) {
+                return true;
+            }
         }
     }
+
+    // Ordinary camp hours: daytime ranges starting before 4pm (and at/after 5am) that end at/after 4pm,
+    // explicit care clauses embedded in hours, or explicit pickup/end times scoped to their clause
+    // (including direct list continuations such as "Until 1:00pm, 3:30pm, or 4:30pm (flexible)").
+    // Evening-only ranges (e.g. "5:00pm-7:00pm (rehearsals)") and unrelated/negated clauses do not qualify.
+    if (hours) {
+        const hoursHasRehearsal = REHEARSAL_CONTEXT_RE.test(hours);
+        let prevPickupEndIndex = null;
+        for (const mention of extractTimeMentions(hours)) {
+            const { before, after, clause, clauseStart } = getClauseContext(hours, mention.index, mention.endIndex);
+            const isListContinuation = prevPickupEndIndex !== null &&
+                TIME_LIST_SEPARATOR_RE.test(hours.slice(prevPickupEndIndex, mention.index)) &&
+                TIME_LIST_TRAILING_RE.test(after);
+            if (isNegatedClause(clause) || NON_CARE_SUBJECT_RE.test(clause)) {
+                prevPickupEndIndex = null;
+                continue;
+            }
+            const hasCareCue = LATE_CARE_CONTEXT_RE.test(before);
+            const hasClausePickupEnd = !hoursHasRehearsal && (
+                PICKUP_END_CLAUSE_RE.test(before) ||
+                (clauseStart === 0 && LEADING_PICKUP_END_RE.test(before))
+            );
+            const hasPickupEnd = hasCareCue || hasClausePickupEnd || isListContinuation;
+            if (mention.type === 'range') {
+                prevPickupEndIndex = null;
+                if (mention.end < LATE_PICKUP_CUTOFF_MINUTES) continue;
+                if (hasCareCue) return true;
+                if (mention.start !== null &&
+                    mention.start >= EARLY_DROPOFF_MIN_MINUTES &&
+                    mention.start < LATE_PICKUP_CUTOFF_MINUTES &&
+                    mention.end > mention.start) {
+                    return true;
+                }
+            } else {
+                prevPickupEndIndex = hasPickupEnd ? mention.endIndex : null;
+                if (mention.time >= LATE_PICKUP_CUTOFF_MINUTES && hasPickupEnd) {
+                    return true;
+                }
+            }
+        }
+    }
+
     return false;
 }
 
@@ -517,14 +847,17 @@ function applyFilters() {
     const needsEarlyDropoff = earlyDropoffCheckbox.checked;
     const needsFinancialAid = financialAidCheckbox.checked;
     const needsLatePickup = latePickupCheckbox.checked;
+    const strict = currentOnlyCheckbox.checked;
 
     filteredCamps = allCamps.filter(camp => {
         // Search term
         if (searchTerm) {
+            const description = resolveField(camp, 'description');
             const searchable = [
                 camp.name,
                 camp.organization,
-                camp.description,
+                !description.absent && (!strict || description.state === 'current') &&
+                    typeof description.value === 'string' ? description.value : '',
                 camp.location?.town
             ].filter(Boolean).join(' ').toLowerCase();
 
@@ -534,10 +867,10 @@ function applyFilters() {
         }
 
         // Age filter - camp must accept children in the selected age range
-        if (ageMin !== null && camp.ages?.max && camp.ages.max < ageMin) {
+        if (ageMin !== null && typeof camp.ages?.max === 'number' && Number.isFinite(camp.ages.max) && camp.ages.max < ageMin) {
             return false;
         }
-        if (ageMax !== null && camp.ages?.min && camp.ages.min > ageMax) {
+        if (ageMax !== null && typeof camp.ages?.min === 'number' && Number.isFinite(camp.ages.min) && camp.ages.min > ageMax) {
             return false;
         }
 
@@ -552,7 +885,7 @@ function applyFilters() {
         }
 
         // Cost filter (0 = free, which passes any cap; unknown cost is excluded)
-        if (costMax !== null && (camp.cost?.perWeek == null || camp.cost.perWeek > costMax)) {
+        if (costMax !== null && !matchesCost(camp, costMax, strict)) {
             return false;
         }
 
@@ -563,7 +896,7 @@ function applyFilters() {
         }
 
         // Early drop-off filter
-        if (needsEarlyDropoff && !hasEarlyDropoff(camp)) {
+        if (needsEarlyDropoff && !careMatches(camp, 'early', strict).length) {
             return false;
         }
 
@@ -573,7 +906,7 @@ function applyFilters() {
         }
 
         // Late pickup filter
-        if (needsLatePickup && !hasLatePickup(camp)) {
+        if (needsLatePickup && !careMatches(camp, 'late', strict).length) {
             return false;
         }
 
@@ -595,6 +928,7 @@ function clearFilters() {
     earlyDropoffCheckbox.checked = false;
     financialAidCheckbox.checked = false;
     latePickupCheckbox.checked = false;
+    currentOnlyCheckbox.checked = false;
     applyFilters();
 }
 
@@ -608,6 +942,10 @@ function setView(view) {
 // Route to the active view. Called after every filter change, sort, or view switch.
 // body[data-view] drives which section CSS shows.
 function render() {
+    renderNotices();
+    const count = filteredCamps.length;
+    resultsCount.textContent = `${count} camp${count !== 1 ? 's' : ''} found${currentView === 'planner' ? ' in directory (plan unchanged by filters)' : ''}`;
+    noResults.hidden = count > 0 || !['grid', 'list'].includes(currentView);
     document.body.dataset.view = currentView;
     if (currentView === 'planner') {
         renderPlanner();
@@ -618,11 +956,9 @@ function render() {
     }
 }
 
-// Grid and table views: result count, empty state, sort, then markup
+// Grid/table markup; render() updates the shared directory count and empty state.
 function renderResults() {
     const count = filteredCamps.length;
-    resultsCount.textContent = `${count} camp${count !== 1 ? 's' : ''} found`;
-    noResults.hidden = count > 0;
 
     if (count === 0) {
         campsGrid.innerHTML = '';
@@ -639,56 +975,69 @@ function renderResults() {
 }
 
 function createCampRow(camp) {
-    const ageRange = ageRangeText(camp) || 'TBD';
+    return seasonalCampRow(camp);
+}
 
-    const cost = formatCost(camp.cost?.perWeek, '') || 'TBD';
+function getSortValue(camp, column) {
+    switch (column) {
+        case 'name': {
+            const name = typeof camp?.name === 'string' ? camp.name.trim().toLowerCase() : '';
+            return name || null;
+        }
+        case 'cost': {
+            const result = resolveField(camp, 'cost.perWeek');
+            const cost = result.absent || (currentOnlyCheckbox.checked && result.state !== 'current') ? null : result.value;
+            return typeof cost === 'number' && Number.isFinite(cost) ? cost : null;
+        }
+        case 'ages': {
+            const result = resolveField(camp, 'ages.min');
+            const minAge = result.absent || (currentOnlyCheckbox.checked && result.state !== 'current') ? null : result.value;
+            return typeof minAge === 'number' && Number.isFinite(minAge) ? minAge : null;
+        }
+        case 'town': {
+            const town = typeof camp?.location?.town === 'string' ? camp.location.town.trim().toLowerCase() : '';
+            return town || null;
+        }
+        default:
+            return null;
+    }
+}
 
-    const location = camp.location?.town || 'TBD';
-    // Count covered weeks (multi-week sessions span more weeks than starts)
-    const weekCount = campCoveredWeeks(camp).size;
+function compareCampTieBreaker(a, b) {
+    const nameA = typeof a?.name === 'string' ? a.name.trim().toLowerCase() : '';
+    const nameB = typeof b?.name === 'string' ? b.name.trim().toLowerCase() : '';
+    if (nameA < nameB) return -1;
+    if (nameA > nameB) return 1;
+    const idA = typeof a?.id === 'string' ? a.id : '';
+    const idB = typeof b?.id === 'string' ? b.id : '';
+    if (idA < idB) return -1;
+    if (idA > idB) return 1;
+    return 0;
+}
 
-    return `
-        <tr data-camp-id="${camp.id}">
-            <td class="star-col">${createStarButton(camp)}</td>
-            <td><strong>${escapeHtml(camp.name)}</strong><br><span class="camp-row-org">${escapeHtml(camp.organization)}</span></td>
-            <td>${cost}</td>
-            <td>${ageRange}</td>
-            <td>${escapeHtml(location)}</td>
-            <td>${weekCount} week${weekCount !== 1 ? 's' : ''}</td>
-        </tr>
-    `;
+function compareCamps(a, b, column = currentSort.column, direction = currentSort.direction) {
+    if (!['name', 'cost', 'ages', 'town'].includes(column)) return 0;
+
+    const valA = getSortValue(a, column);
+    const valB = getSortValue(b, column);
+    const missingA = valA === null;
+    const missingB = valB === null;
+
+    // Unknown/missing values always sort after known values in both directions.
+    if (missingA !== missingB) {
+        return missingA ? 1 : -1;
+    }
+
+    if (!missingA) {
+        if (valA < valB) return direction === 'asc' ? -1 : 1;
+        if (valA > valB) return direction === 'asc' ? 1 : -1;
+    }
+
+    return compareCampTieBreaker(a, b);
 }
 
 function sortCamps() {
-    filteredCamps.sort((a, b) => {
-        let valA, valB;
-
-        switch (currentSort.column) {
-            case 'name':
-                valA = a.name.toLowerCase();
-                valB = b.name.toLowerCase();
-                break;
-            case 'cost':
-                valA = a.cost?.perWeek ?? 9999;
-                valB = b.cost?.perWeek ?? 9999;
-                break;
-            case 'ages':
-                valA = a.ages?.min || 99;
-                valB = b.ages?.min || 99;
-                break;
-            case 'town':
-                valA = (a.location?.town || 'z').toLowerCase();
-                valB = (b.location?.town || 'z').toLowerCase();
-                break;
-            default:
-                return 0;
-        }
-
-        if (valA < valB) return currentSort.direction === 'asc' ? -1 : 1;
-        if (valA > valB) return currentSort.direction === 'asc' ? 1 : -1;
-        return 0;
-    });
-
+    filteredCamps.sort((a, b) => compareCamps(a, b, currentSort.column, currentSort.direction));
     updateSortHeaders();
 }
 
@@ -715,84 +1064,78 @@ function handleSort(column) {
 }
 
 function createCampCard(camp) {
-    const ageRange = ageRangeText(camp) || 'Ages TBD';
-    const cost = formatCost(camp.cost?.perWeek) || 'Cost TBD';
-    const location = camp.location?.town || 'Location TBD';
-    const categoryTags = categoryTagsHtml(camp, 2);
-
-    const badges = [];
-    if (hasEarlyDropoff(camp)) {
-        badges.push('<span class="badge badge-early">Early drop-off</span>');
-    }
-    if (camp.cost?.financialAid) {
-        badges.push('<span class="badge badge-aid">Financial aid</span>');
-    }
-
-    // List view has simplified content handled by CSS, but shared structure
-    return `
-        <article class="camp-card">
-            <div class="camp-card-header">
-                ${createStarButton(camp)}
-                <h3><button class="camp-title-btn" data-camp-id="${camp.id}">${escapeHtml(camp.name)}</button></h3>
-                ${camp.organization ? `<p class="camp-organization">${escapeHtml(camp.organization)}</p>` : ''}
-            </div>
-            <div class="camp-card-body">
-                <div class="camp-meta">
-                    <span class="camp-meta-item"><strong>${ageRange}</strong></span>
-                    <span class="camp-meta-item"><strong>${cost}</strong></span>
-                    <span class="camp-meta-item">${escapeHtml(location)}</span>
-                </div>
-                ${camp.description ? `<p class="camp-description">${escapeHtml(camp.description)}</p>` : ''}
-                <div class="camp-tags">
-                    ${categoryTags}
-                </div>
-                ${badges.length > 0 ? `<div class="camp-badges">${badges.join('')}</div>` : ''}
-            </div>
-        </article>
-    `;
+    return seasonalCampCard(camp);
 }
 
 // ----- Summer Planner view -----
 
 // Share link format: ?plan=2026-06-22:camp-a,2026-06-29:camp-b (week repeats for multi-camp weeks)
-function buildPlanLink() {
+function buildPlanLink(year = plannerYear) {
     const parts = [];
-    Object.keys(plannerState.assignments).sort().forEach(week => {
-        plannerState.assignments[week].forEach(id => parts.push(`${week}:${id}`));
+    const assignments = plannerState.plans[String(year)]?.assignments || {};
+    Object.keys(assignments).sort().forEach(week => {
+        assignments[week].forEach(id => parts.push(`${week}:${id}`));
     });
-    return `${location.origin}${location.pathname}?plan=${parts.join(',')}`;
+    const params = new URLSearchParams();
+    params.set('plan', parts.join(','));
+    params.set('planYear', String(year));
+    params.set('stars', plannerState.starred.join(','));
+    return `${location.origin}${location.pathname}?${params.toString()}`;
 }
 
+// Parsing is a preview only. Import requires an explicit, non-destructive merge.
 function importPlanFromParam(planParam) {
-    const imported = {};
-    const campIds = new Set();
-    planParam.split(',').forEach(entry => {
-        const [week, campId] = entry.split(':');
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(week || '') || !campId) return;
-        if (!campRunsWeek(campId, week)) return;
-        const ids = imported[week] = imported[week] || [];
-        if (!ids.includes(campId)) {
-            ids.push(campId);
-            campIds.add(campId);
+    const params = new URLSearchParams(location.search);
+    const parsed = { originalLink: `${location.origin}${location.pathname}${location.search}${location.hash}`,
+        raw: planParam, assignments: {}, stars: [], issues: [], years: [] };
+    if (typeof planParam !== 'string') return false;
+    if (planParam) planParam.split(',').forEach(entry => {
+        const pieces = entry.split(':');
+        const [week, originalId] = pieces;
+        if (pieces.length !== 2 || !validISODate(week) || mondayOfWeek(week) !== week || !originalId) {
+            parsed.issues.push({ entry, reason: 'Malformed entry or invalid/non-Monday date; not shifted' });
+            return;
         }
+        const id = resolveCampId(originalId);
+        parsed.assignments[week] = Array.from(new Set([...(parsed.assignments[week] || []), id]));
+        parsed.stars.push(id);
+        if (!getCamp(id)) parsed.issues.push({ entry, reason: 'Unknown camp ID; retained for recovery' });
+        else if (Number(week.slice(0, 4)) === seasonYear && !campRunsWeek(id, week)) parsed.issues.push({ entry, reason: 'Current dates do not support this assignment; retained outside the grid' });
     });
-    if (Object.keys(imported).length === 0) return false;
-
-    const hasLocalPlan = Object.keys(plannerState.assignments).length > 0;
-    if (hasLocalPlan && !confirm('Replace your saved summer plan with this shared one?')) {
-        return false;
+    for (const originalId of (params.get('stars') || '').split(',').filter(Boolean)) {
+        const id = resolveCampId(originalId);
+        parsed.stars.push(id);
+        if (!getCamp(id)) parsed.issues.push({ entry: originalId, reason: 'Unknown saved camp ID; retained for recovery' });
     }
-    plannerState.assignments = imported;
-    campIds.forEach(id => {
-        if (!isStarred(id)) {
-            plannerState.starred.push(id);
-        }
-    });
-    savePlannerState();
+    parsed.stars = Array.from(new Set(parsed.stars));
+    parsed.years = Array.from(new Set(Object.keys(parsed.assignments).map(w => Number(w.slice(0, 4))))).sort();
+    const stated = params.get('planYear');
+    if (stated && (!/^\d{4}$/.test(stated) || Number(stated) < 2000 || Number(stated) > 2100 || parsed.years.some(y => y !== Number(stated)))) parsed.issues.push({ entry: stated, reason: 'Declared season does not match assignment dates; actual dates determine seasons' });
+    if (!planParam && !parsed.stars.length) parsed.issues.push({ entry: '', reason: 'No recoverable assignments or stars' });
+    pendingPlanImport = parsed;
     return true;
 }
 
+function acceptPlanImport() {
+    if (!pendingPlanImport) return false;
+    const incoming = pendingPlanImport;
+    retainAssignments(incoming.assignments, 'shared-link');
+    plannerState.starred = Array.from(new Set([...plannerState.starred, ...incoming.stars]));
+    // Keep the whole original link and every rejected token, even after a partial merge.
+    if (!plannerState.recovery.imports.some(item => item.originalLink === incoming.originalLink)) plannerState.recovery.imports.push(incoming);
+    bindPlannerAssignments();
+    if (incoming.years.length === 1) plannerYear = incoming.years[0];
+    linkNotice = 'Shared plan merged. Existing assignments and saved camps were kept. The original link and import details are in Export recovery copy.';
+    pendingPlanImport = null;
+    const saved = savePlannerState();
+    updatePlannerChip();
+    render();
+    return saved;
+}
+
 function toggleAssignment(week, campId) {
+    campId = resolveCampId(campId);
+    if (!campRunsWeek(campId, week)) return false;
     const ids = plannerState.assignments[week] || [];
     const next = ids.includes(campId)
         ? ids.filter(id => id !== campId)
@@ -809,53 +1152,41 @@ function toggleAssignment(week, campId) {
 function renderPlanner() {
     const container = document.getElementById('planner-body');
     if (!container) return;
-
-    const starredCamps = plannerState.starred
-        .map(id => campById.get(id))
-        .filter(Boolean)
-        .sort((a, b) => a.name.localeCompare(b.name));
-
-    if (starredCamps.length === 0) {
-        container.innerHTML = `
-            <div class="planner-empty">
-                <h2>Plan your summer</h2>
-                <p>Star camps while browsing (the ★ on any camp) and they show up here in a
-                week-by-week grid, so you can see which weeks are covered and what the
-                summer will cost.</p>
-                <button id="planner-browse" class="btn-primary">Browse camps</button>
-            </div>`;
+    const years = Array.from(new Set([seasonYear, ...Object.keys(plannerState.plans).map(Number)])).sort();
+    const selector = `<h2>Summer planner</h2><label for="planner-season">Plan season</label>
+        <select id="planner-season">${years.map(y => `<option value="${y}"${y === plannerYear ? ' selected' : ''}>${y}${y === seasonYear ? '' : y < seasonYear ? ' — saved history' : ' — saved other season'}</option>`).join('')}</select>`;
+    const recovery = `<div class="planner-actions"><button id="copy-recovery" class="btn-secondary">Export recovery copy</button></div>
+        <p class="planner-note">Recovery includes all saved years, unresolved IDs, original v1 text and imported links. Copy and save it as JSON. Historical plans are kept separately; dates are never shifted.</p>`;
+    if (plannerYear !== seasonYear) {
+        const assignments = plannerState.plans[String(plannerYear)]?.assignments || {};
+        const rows = Object.keys(assignments).sort().flatMap(w => assignments[w].map(id => `<tr><td>${escapeHtml(w)}</td><td>${escapeHtml(getCamp(id)?.name || id)}${getCamp(id) ? '' : ' (unavailable ID)'}</td></tr>`)).join('');
+        container.innerHTML = selector + `<p>Saved ${plannerYear} assignments. This plan is kept in its own season; availability and costs are not confirmed for ${seasonYear}.</p>
+            ${plannerYear < seasonYear ? `<p><a href="data/${plannerYear}/camps.json" target="_blank" rel="noopener">Open ${plannerYear} data archive</a> (where available).</p>` : ''}
+            <table class="archive-plan"><thead><tr><th>Week</th><th>Saved camp</th></tr></thead><tbody>${rows || '<tr><td colspan="2">No saved assignments.</td></tr>'}</tbody></table>
+            <div class="planner-actions"><button id="copy-plan" class="btn-primary">Copy plan link</button><button id="copy-table" class="btn-secondary">Copy for spreadsheet</button></div>` + recovery;
         return;
     }
-
+    const starredCamps = plannerState.starred.map(getCamp).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name));
     const weeks = allSummerWeeks();
-    const withDates = starredCamps.filter(c => c.dates?.weeks?.length > 0);
-    const noDates = starredCamps.filter(c => !(c.dates?.weeks?.length > 0));
-
-    let html = plannerSummaryHtml(weeks);
-    if (withDates.length > 0) {
-        html += plannerGridHtml(withDates, weeks);
-    } else {
-        html += `<p class="planner-note">None of your saved camps have published ${seasonYear} session
-            dates yet. Open each camp below for its website link.</p>`;
-    }
-    if (noDates.length > 0) {
-        html += plannerNoDatesHtml(noDates);
-    }
-    const hasPlan = Object.keys(plannerState.assignments).length > 0;
-    html += `
-        <div class="planner-actions">
-            ${hasPlan ? `
-            <button id="copy-plan" class="btn-primary">Copy plan link</button>
-            <button id="copy-table" class="btn-secondary">Copy for spreadsheet</button>` : ''}
-            <button id="clear-plan" class="btn-secondary">Clear plan</button>
-        </div>`;
+    const withDates = starredCamps.filter(c => campCoveredWeeks(c).size);
+    const noDates = starredCamps.filter(c => !campCoveredWeeks(c).size);
+    let html = selector + `<p>Assignments and totals below use confirmed ${seasonYear} dates and prices only.</p>`;
+    if (!starredCamps.length) html += `<div class="planner-empty"><p>Star camps while browsing to plan your summer.</p><button id="planner-browse" class="btn-primary">Browse camps</button></div>`;
+    html += plannerSummaryHtml(weeks);
+    if (withDates.length) html += plannerGridHtml(withDates, weeks);
+    else html += `<p class="planner-note">No saved camps have confirmed ${seasonYear} session dates yet.</p>`;
+    if (noDates.length) html += plannerNoDatesHtml(noDates);
+    const unresolved = Object.entries(plannerState.assignments).flatMap(([week, ids]) => ids.filter(id => !campRunsWeek(id, week)).map(id => `${week}: ${id}`));
+    const missingStars = plannerState.starred.filter(id => !getCamp(id));
+    if (unresolved.length || missingStars.length || plannerState.recovery.entries.length) html += `<div class="planner-note"><strong>Entries retained for recovery</strong><p>${escapeHtml([...unresolved, ...missingStars.map(id => `Saved camp: ${id}`)].join('; ')) || 'Some entries have malformed dates or IDs.'} These are excluded from the grid and totals. Export recovery copy preserves their original details.</p></div>`;
+    html += `<div class="planner-actions"><button id="copy-plan" class="btn-primary">Copy plan link</button><button id="copy-table" class="btn-secondary">Copy for spreadsheet</button><button id="clear-plan" class="btn-secondary">Clear ${seasonYear} assignments</button></div>` + recovery;
     container.innerHTML = html;
 }
 
 function plannerSummaryHtml(weeks) {
     const cells = weeks.map(week => {
         const names = (plannerState.assignments[week] || [])
-            .map(id => campById.get(id)?.name)
+            .filter(id => campRunsWeek(id, week)).map(id => getCamp(id)?.name)
             .filter(Boolean);
         let label = '<span class="summary-none">&mdash;</span>';
         if (names.length > 2) {
@@ -870,7 +1201,7 @@ function plannerSummaryHtml(weeks) {
             </div>`;
     }).join('');
 
-    const covered = weeks.filter(w => (plannerState.assignments[w] || []).length > 0).length;
+    const covered = weeks.filter(w => (plannerState.assignments[w] || []).some(id => campRunsWeek(id, w))).length;
 
     return `
         <div class="planner-summary" aria-live="polite">
@@ -882,39 +1213,30 @@ function plannerSummaryHtml(weeks) {
 function planTotals() {
     let cost = 0;
     let tbd = 0;
-    Object.values(plannerState.assignments).forEach(ids => ids.forEach(id => {
-        const camp = campById.get(id);
-        if (camp?.cost?.perWeek != null) {
-            cost += camp.cost.perWeek;
-        } else {
-            tbd++;
-        }
+    Object.entries(plannerState.assignments).forEach(([week, ids]) => ids.forEach(id => {
+        if (!campRunsWeek(id, week)) return;
+        const price = getCamp(id)?.cost?.perWeek;
+        if (typeof price === 'number' && Number.isFinite(price)) cost += price;
+        else tbd++;
     }));
     let text = `$${cost.toLocaleString()}`;
-    if (tbd > 0) {
-        text += ` plus ${tbd} camp week${tbd !== 1 ? 's' : ''} TBD`;
-    }
+    if (tbd) text += ` plus ${tbd} camp week${tbd !== 1 ? 's' : ''} TBD`;
     return { cost, tbd, text };
 }
 
-// Tab-separated plan table that pastes cleanly into Excel / Google Sheets.
-// One row per week (uncovered weeks included, so coverage gaps are visible
-// when families compare plans side by side). No costs: shared tables are
-// for coordinating schedules, not budgets.
-function buildPlanTable() {
-    const lines = [['Week', 'Camp', 'Town'].join('\t')];
-    allSummerWeeks().forEach(week => {
-        const label = weekRangeLabel(week);
-        const ids = plannerState.assignments[week] || [];
-        if (ids.length === 0) {
-            lines.push([label, '', ''].join('\t'));
-            return;
-        }
+// Include the year, original IDs and unavailable assignments in historical exports.
+function buildPlanTable(year = plannerYear) {
+    const clean = value => String(value ?? '').replace(/[\t\r\n]/g, ' ');
+    const lines = [['Season', 'Week', 'Camp', 'Camp ID', 'Town', 'Status'].join('\t')];
+    const assignments = plannerState.plans[String(year)]?.assignments || {};
+    const weeks = Array.from(new Set([...Object.keys(assignments), ...(year === seasonYear ? allSummerWeeks() : [])])).sort();
+    weeks.forEach(week => {
+        const ids = assignments[week] || [];
+        if (!ids.length) lines.push([year, week, '', '', '', 'Unassigned'].join('\t'));
         ids.forEach(id => {
-            const camp = campById.get(id);
-            if (camp) {
-                lines.push([label, camp.name, camp.location?.town || ''].join('\t'));
-            }
+            const camp = getCamp(id);
+            const status = !camp ? 'Unavailable ID; retained' : year !== seasonYear ? (year < seasonYear ? 'Historical saved assignment' : 'Other-season saved assignment') : campRunsWeek(id, week) ? 'Current confirmed dates' : 'Dates unconfirmed; retained';
+            lines.push([year, week, camp?.name || '', id, camp?.location?.town || '', status].map(clean).join('\t'));
         });
     });
     return lines.join('\n');
@@ -959,23 +1281,19 @@ function plannerGridHtml(camps, weeks) {
             const assigned = (plannerState.assignments[week] || []).includes(camp.id);
             return `
                 <td class="${assigned ? 'cell-assigned' : 'cell-avail'}">
-                    <button class="cell-btn" data-week="${week}" data-camp="${camp.id}"
+                    <button class="cell-btn" data-week="${week}" data-camp="${escapeAttr(camp.id)}"
                         aria-pressed="${assigned}"
                         aria-label="${assigned ? 'Remove' : 'Add'} ${escapeAttr(camp.name)}, week of ${formatWeekShort(week)}">${assigned ? '&check;' : '+'}</button>
                 </td>`;
         }).join('');
 
-        const meta = [
-            camp.location?.town,
-            formatCost(camp.cost?.perWeek, '/wk') || 'Cost TBD',
-            camp.dates?.sessionLength
-        ].filter(Boolean).map(v => escapeHtml(String(v))).join(' &middot; ');
+        const meta = [escapeHtml(camp.location?.town || ''), fieldDisplayHtml(camp, 'cost.perWeek'), fieldDisplayHtml(camp, 'cost.notes'), fieldDisplayHtml(camp, 'dates.sessionLength')].join(' &middot; ');
 
         return `<tr>
             <th scope="row" class="planner-camp-col">
-                <button class="camp-title-btn" data-camp-id="${camp.id}">${escapeHtml(camp.name)}</button>
+                <button class="camp-title-btn" data-camp-id="${escapeAttr(camp.id)}">${escapeHtml(camp.name)}</button>
                 <span class="planner-camp-meta">${meta}</span>
-                <button class="unstar-btn" data-star-id="${camp.id}">Remove</button>
+                <button class="unstar-btn" data-star-id="${escapeAttr(camp.id)}">Remove</button>
             </th>
             ${cells}
         </tr>`;
@@ -993,9 +1311,9 @@ function plannerGridHtml(camps, weeks) {
 function plannerNoDatesHtml(camps) {
     const items = camps.map(camp => `
         <li>
-            <button class="camp-title-btn" data-camp-id="${camp.id}">${escapeHtml(camp.name)}</button>
+            <button class="camp-title-btn" data-camp-id="${escapeAttr(camp.id)}">${escapeHtml(camp.name)}</button>
             <span class="planner-camp-meta">${escapeHtml(camp.location?.town || '')} &middot; Check website for ${seasonYear} dates</span>
-            <button class="unstar-btn" data-star-id="${camp.id}">Remove</button>
+            <button class="unstar-btn" data-star-id="${escapeAttr(camp.id)}">Remove</button>
         </li>`).join('');
     return `
         <div class="planner-no-dates">
@@ -1012,122 +1330,152 @@ const AMHERST_CENTER = [42.3732, -72.5199];
 let mapInstance = null;
 let markerLayer = null;
 let leafletLoading = null;
+let mapRenderPending = null;
 
 function loadScript(src) {
     return new Promise((resolve, reject) => {
         const s = document.createElement('script');
         s.src = src;
         s.onload = resolve;
-        s.onerror = reject;
+        s.onerror = () => { s.remove(); reject(new Error(`Failed to load ${src}`)); };
         document.head.appendChild(s);
     });
 }
 
 function loadStyle(href) {
+    if (document.querySelector(`link[href="${href}"]`)) return;
     const link = document.createElement('link');
     link.rel = 'stylesheet';
     link.href = href;
     document.head.appendChild(link);
 }
 
+function mapDependenciesReady() {
+    return typeof L !== 'undefined' && typeof L.markerClusterGroup === 'function';
+}
+
 function loadLeaflet() {
+    if (mapDependenciesReady()) return Promise.resolve();
     if (leafletLoading) return leafletLoading;
     leafletLoading = (async () => {
         loadStyle('vendor/leaflet/leaflet.css');
         loadStyle('vendor/leaflet.markercluster/MarkerCluster.css');
         loadStyle('vendor/leaflet.markercluster/MarkerCluster.Default.css');
-        await loadScript('vendor/leaflet/leaflet.js');
-        await loadScript('vendor/leaflet.markercluster/leaflet.markercluster.js');
-    })();
+        if (typeof L === 'undefined') await loadScript('vendor/leaflet/leaflet.js');
+        if (typeof L.markerClusterGroup !== 'function') await loadScript('vendor/leaflet.markercluster/leaflet.markercluster.js');
+        if (!mapDependenciesReady()) throw new Error('Map dependencies unavailable');
+    })().catch(error => {
+        leafletLoading = null; // A failed request must not poison the next retry.
+        throw error;
+    });
     return leafletLoading;
+}
+
+function showMapStatus(message = '', retry = false) {
+    const status = document.getElementById('map-status');
+    if (status) status.hidden = !message;
+    const text = document.getElementById('map-status-text');
+    if (text) text.textContent = message;
+    const button = document.getElementById('retry-map');
+    if (button) button.hidden = !retry;
 }
 
 function renderMap() {
     const mapEl = document.getElementById('map');
     if (!mapEl) return;
-
-    if (typeof L === 'undefined') {
-        mapEl.innerHTML = '<p class="map-loading">Loading map&hellip;</p>';
-        loadLeaflet().then(renderMap).catch(() => {
-            mapEl.innerHTML = '<p class="map-loading">Map failed to load.</p>';
-        });
+    const empty = document.getElementById('map-empty');
+    const note = document.getElementById('map-unmapped');
+    if (empty) empty.hidden = filteredCamps.length > 0;
+    if (note) note.textContent = '';
+    mapEl.hidden = filteredCamps.length === 0;
+    if (!filteredCamps.length) {
+        if (markerLayer) markerLayer.clearLayers();
+        showMapStatus();
         return;
     }
 
-    if (!mapInstance) {
-        mapEl.innerHTML = '';
-        mapInstance = L.map('map');
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 18,
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        }).addTo(mapInstance);
-        markerLayer = L.markerClusterGroup({ maxClusterRadius: 45 });
-        mapInstance.addLayer(markerLayer);
-    }
-
-    // Container starts hidden; Leaflet must recompute size when shown
-    mapInstance.invalidateSize();
-
-    markerLayer.clearLayers();
-    const bounds = [];
-    const unmapped = [];
-
-    filteredCamps.forEach(camp => {
-        const { lat, lng } = camp.location || {};
-        if (lat == null || lng == null) {
-            unmapped.push(camp.name);
-            return;
+    if (!mapDependenciesReady()) {
+        mapEl.hidden = true;
+        showMapStatus('Loading map…');
+        // Share a single load/render continuation across rapid filter/view changes.
+        if (!mapRenderPending) {
+            mapRenderPending = loadLeaflet().then(() => {
+                mapRenderPending = null;
+                if (currentView === 'map') renderMap(); // Use the latest filters.
+            }, () => {
+                mapRenderPending = null;
+                if (currentView === 'map' && filteredCamps.length) {
+                    showMapStatus('Map failed to load. You can retry without refreshing the page.', true);
+                }
+            });
         }
-        const approximate = camp.location.geo?.approximate;
-        const marker = approximate
-            ? L.circleMarker([lat, lng], {
-                radius: 8, color: '#d97706', weight: 2,
-                fillColor: '#fbbf24', fillOpacity: 0.5
-            })
-            : L.marker([lat, lng]);
-        marker.bindPopup(mapPopupHtml(camp, approximate));
-        markerLayer.addLayer(marker);
-        bounds.push([lat, lng]);
-    });
-
-    if (bounds.length > 0) {
-        mapInstance.fitBounds(bounds, { padding: [30, 30], maxZoom: 13 });
-    } else {
-        mapInstance.setView(AMHERST_CENTER, 10);
+        return;
     }
 
-    const note = document.getElementById('map-unmapped');
-    if (note) {
-        if (unmapped.length === 0) {
-            note.textContent = '';
-        } else {
+    showMapStatus();
+    try {
+        if (!mapInstance) {
+            mapEl.innerHTML = '';
+            mapInstance = L.map('map');
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 18,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(mapInstance);
+            markerLayer = L.markerClusterGroup({ maxClusterRadius: 45 });
+            mapInstance.addLayer(markerLayer);
+        }
+        mapInstance.invalidateSize();
+        markerLayer.clearLayers();
+        const bounds = [];
+        const unmapped = [];
+        filteredCamps.forEach(camp => {
+            const { lat, lng } = camp.location || {};
+            if (lat == null || lng == null) {
+                unmapped.push(camp.name);
+                return;
+            }
+            const approximate = camp.location.geo?.approximate;
+            const marker = approximate
+                ? L.circleMarker([lat, lng], {
+                    radius: 8, color: '#d97706', weight: 2,
+                    fillColor: '#fbbf24', fillOpacity: 0.5
+                })
+                : L.marker([lat, lng]);
+            marker.bindPopup(mapPopupHtml(camp, approximate));
+            markerLayer.addLayer(marker);
+            bounds.push([lat, lng]);
+        });
+        if (bounds.length) mapInstance.fitBounds(bounds, { padding: [30, 30], maxZoom: 13 });
+        else mapInstance.setView(AMHERST_CENTER, 10);
+        if (note && unmapped.length) {
             const shown = unmapped.slice(0, 3).join(', ');
             const more = unmapped.length > 3 ? `, and ${unmapped.length - 3} more` : '';
             note.textContent = `${unmapped.length} camp${unmapped.length !== 1 ? 's' : ''} `
                 + `couldn't be placed on the map (no location data): ${shown}${more}.`;
         }
+    } catch (error) {
+        // Dispose any partial construction so retry never reuses a broken map.
+        if (mapInstance) mapInstance.remove();
+        mapInstance = null;
+        markerLayer = null;
+        mapEl.innerHTML = '';
+        mapEl.hidden = true;
+        showMapStatus('Map could not be displayed. You can retry without refreshing the page.', true);
     }
 }
 
 function mapPopupHtml(camp, approximate) {
-    const cost = formatCost(camp.cost?.perWeek) || 'Cost TBD';
-    return `
-        <div class="map-popup">
-            <strong>${escapeHtml(camp.name)}</strong><br>
-            ${escapeHtml(camp.location?.town || '')} &middot; ${escapeHtml(cost)}
-            ${approximate ? '<br><em>Approximate location (town center)</em>' : ''}
-            <br><button class="map-details-btn" data-camp-id="${escapeAttr(camp.id)}">View details</button>
-        </div>`;
+    return seasonalMapPopup(camp, approximate);
 }
 
 let lastFocusedBeforeModal = null;
 
-function openModal(camp) {
+function openModal(camp, preserveHash = false) {
     const html = createModalContent(camp);
     modalBody.innerHTML = html;
     modal.hidden = false;
     document.body.classList.add('modal-open');
-    history.replaceState(null, '', location.pathname + location.search + '#' + camp.id);
+    if (!preserveHash) history.replaceState(null, '', location.pathname + location.search + '#' + camp.id);
     // Move focus into the dialog; return it on close
     lastFocusedBeforeModal = document.activeElement;
     modalClose.focus();
@@ -1146,156 +1494,7 @@ function closeModal() {
 }
 
 function createModalContent(camp) {
-    const ageRange = camp.ages?.min || camp.ages?.max
-        ? `Ages ${camp.ages.min || '?'} to ${camp.ages.max || '?'}`
-        : 'Ages not specified';
-
-    const categoryTags = categoryTagsHtml(camp);
-
-    // Build hours section
-    let hoursHtml = '';
-    if (camp.dates?.hours) {
-        hoursHtml += `<li><strong>Regular hours:</strong> ${escapeHtml(camp.dates.hours)}</li>`;
-    }
-
-    // Parse extended care into early/late
-    const extendedCare = camp.dates?.extendedCare;
-    if (extendedCare) {
-        if (hasEarlyDropoff(camp)) {
-            hoursHtml += `<li><strong>Early drop-off:</strong> Available</li>`;
-        }
-        hoursHtml += `<li><em>${escapeHtml(extendedCare)}</em></li>`;
-    }
-
-    // Build cost section
-    let costHtml = '';
-    if (camp.cost?.perWeek != null) {
-        costHtml += `<li><strong>Cost:</strong> ${formatCost(camp.cost.perWeek)}</li>`;
-    }
-    if (camp.cost?.notes) {
-        costHtml += `<li>${escapeHtml(camp.cost.notes)}</li>`;
-    }
-    if (camp.cost?.financialAid) {
-        costHtml += `<li><strong>Financial aid:</strong> Available</li>`;
-    }
-
-    // Build dates section
-    let datesHtml = '';
-    if (camp.dates?.weeks?.length > 0) {
-        const sessionSpan = camp.dates?.weeksPerSession || 1;
-        const weeks = camp.dates.weeks.map(w => {
-            const start = parseISODate(w);
-            const end = new Date(start);
-            // Sunday starts run Sun-Sat (overnight camps); weekday starts run
-            // through Friday; multi-week sessions extend by whole weeks
-            const day = start.getDay();
-            end.setDate(end.getDate() + (day === 0 ? 6 : Math.max(5 - day, 0)) + (sessionSpan - 1) * 7);
-            const startStr = start.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-            const endStr = end.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-            return `${startStr} - ${endStr}`;
-        });
-        datesHtml += `<li><strong>${seasonYear} Sessions:</strong></li>`;
-        datesHtml += `<ul>${weeks.map(w => `<li>${w}</li>`).join('')}</ul>`;
-    } else {
-        datesHtml += `<li><strong>${seasonYear} Sessions:</strong> Check website for dates</li>`;
-    }
-    if (camp.dates?.sessionLength) {
-        datesHtml += `<li><strong>Session length:</strong> ${escapeHtml(camp.dates.sessionLength)}</li>`;
-    }
-
-    // Build registration section
-    let regHtml = '';
-    if (camp.registration?.opens) {
-        const opensFormatted = formatDate(camp.registration.opens);
-        regHtml += `<li><strong>Registration opens:</strong> ${opensFormatted}</li>`;
-    }
-    if (camp.registration?.deadline) {
-        const deadlineFormatted = formatDate(camp.registration.deadline);
-        regHtml += `<li><strong>Deadline:</strong> ${deadlineFormatted}</li>`;
-    }
-
-    // Location
-    let locationHtml = camp.location?.town || '';
-    if (camp.location?.address) {
-        locationHtml += ` - ${camp.location.address}`;
-    }
-
-    // Source link (only allow http/https, escape for the href attribute)
-    const rawUrl = camp.registration?.url || camp.source?.url || '';
-    const sourceUrl = /^https?:\/\//i.test(rawUrl) ? rawUrl.replace(/"/g, '&quot;') : '#';
-
-    // Incomplete data warning
-    const incompleteHtml = camp.incomplete?.length > 0
-        ? `<div class="modal-incomplete">Some information is missing: ${camp.incomplete.join(', ')}. Please verify with the camp directly.</div>`
-        : '';
-
-    return `
-        <div class="modal-header">
-            ${createStarButton(camp)}
-            <h2>${escapeHtml(camp.name)}</h2>
-            ${camp.organization ? `<p class="organization">${escapeHtml(camp.organization)}</p>` : ''}
-        </div>
-
-        <div class="modal-section">
-            <p>${escapeHtml(camp.description || 'No description available.')}</p>
-        </div>
-
-        <div class="modal-grid">
-            <div class="modal-section">
-                <h3>Age Range</h3>
-                <p>${ageRange}</p>
-            </div>
-            <div class="modal-section">
-                <h3>Location</h3>
-                <p>${escapeHtml(locationHtml) || 'Not specified'}</p>
-            </div>
-        </div>
-
-        ${hoursHtml ? `
-        <div class="modal-section">
-            <h3>Hours & Extended Care</h3>
-            <ul>${hoursHtml}</ul>
-        </div>
-        ` : ''}
-
-        ${costHtml ? `
-        <div class="modal-section">
-            <h3>Cost & Financial Aid</h3>
-            <ul>${costHtml}</ul>
-        </div>
-        ` : ''}
-
-                <div class="modal-section">
-            <h3>Dates</h3>
-            <ul>${datesHtml}</ul>
-        </div>
-
-        ${regHtml ? `
-        <div class="modal-section">
-            <h3>Registration</h3>
-            <ul>${regHtml}</ul>
-        </div>
-        ` : ''}
-
-        ${categoryTags ? `
-        <div class="modal-section">
-            <h3>Categories</h3>
-            <div class="modal-tags">${categoryTags}</div>
-        </div>
-        ` : ''}
-
-        ${incompleteHtml}
-
-        <a href="${sourceUrl}" target="_blank" rel="noopener" class="modal-link">
-            Visit Camp Website &rarr;
-        </a>
-
-        ${camp.source?.lastVerified ? `
-        <p class="modal-verified">
-            Last verified: ${camp.source.lastVerified}
-        </p>
-        ` : ''}
-    `;
+    return seasonalModalContent(camp);
 }
 
 function escapeHtml(text) {
@@ -1340,6 +1539,200 @@ function formatDate(dateStr) {
     }
     // Otherwise return as-is (supports "February 2026", "Early January", etc.)
     return dateStr;
+}
+
+// ----- Seasonal facts: accepted Y01-S field-level contract -----
+function validISODate(value) {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const [year, month, day] = value.split('-').map(Number);
+    if (year < 2000 || year > 2100) return false;
+    const date = new Date(year, month - 1, day);
+    return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day;
+}
+
+function configureSeason(data) {
+    const explicit = Object.prototype.hasOwnProperty.call(data, 'seasonYear');
+    if (explicit && (!Number.isInteger(data.seasonYear) || data.seasonYear < 2000 || data.seasonYear > 2100)) throw new Error('Invalid seasonYear');
+    seasonYear = explicit ? data.seasonYear : 2026;
+    plannerYear = seasonYear;
+    // Legacy UI reading is explicitly attributed to 2026, independent of edit date.
+    for (const camp of allCamps) {
+        for (const week of camp.dates?.weeks || []) {
+            if (!validISODate(week) || Number(week.slice(0, 4)) !== seasonYear) throw new Error('Current dates do not match the dataset season');
+        }
+    }
+    idAliases = new Map(Object.entries(data.aliases || {}).filter(([from, to]) => typeof from === 'string' && from.length > 0 && typeof to === 'string' && to.length > 0));
+    const heading = document.getElementById('season-heading');
+    if (heading) heading.textContent = `${seasonYear} summer camps`;
+    const note = document.getElementById('season-filter-note');
+    const historicalYears = Array.from(new Set(allCamps.map(c => c.lastSeason?.year).filter(y => Number.isInteger(y) && y < seasonYear))).sort();
+    if (note) note.textContent = historicalYears.length
+        ? `Price and care filters and description search include labeled ${historicalYears.join(', ')} facts where the corresponding ${seasonYear} field is pending. Choose confirmed-current-only to exclude historical matches; name, organization and town search still work. Care without times does not prove early or 4pm+ pickup.`
+        : `Price and care filters and description search use ${seasonYear} facts. Care without times does not prove early or 4pm+ pickup.`;
+    const archiveNote = document.getElementById('archive-limitations');
+    if (archiveNote) archiveNote.hidden = !historicalYears.length;
+}
+
+// Optional alias map is infrastructure only; D02 IDs are not merged or chosen here.
+function resolveCampId(id) {
+    const original = id;
+    const seen = new Set();
+    while (idAliases.has(id)) {
+        if (seen.has(id)) return original;
+        seen.add(id);
+        id = idAliases.get(id);
+    }
+    return id;
+}
+function getCamp(id) { return campById.get(resolveCampId(id)); }
+function valueAt(object, path) { return path.split('.').reduce((value, key) => value?.[key], object); }
+function factPresent(value) {
+    if (value == null) return false;
+    if (typeof value === 'string') return value.trim().length > 0;
+    if (typeof value === 'number') return Number.isFinite(value);
+    if (Array.isArray(value)) return value.length > 0;
+    if (typeof value === 'object') return Object.keys(value).length > 0;
+    return typeof value === 'boolean';
+}
+function resolveField(camp, path) {
+    const value = valueAt(camp, path);
+    if (factPresent(value)) return { state: 'current', year: seasonYear, value, absent: false };
+    if (camp.confirmedAbsent?.includes(path)) return { state: 'current', year: seasonYear, value: null, absent: true };
+    const history = camp.lastSeason;
+    if (Number.isInteger(history?.year) && history.year >= 2000 && history.year < seasonYear) {
+        const previous = valueAt(history, path);
+        if (factPresent(previous)) return { state: 'historical', year: history.year, value: previous, absent: false };
+        if (history.confirmedAbsent?.includes(path)) return { state: 'historical', year: history.year, value: null, absent: true };
+    }
+    return { state: 'unknown', year: seasonYear, value: null, absent: false };
+}
+
+const FIELD_LABELS = {
+    'cost.perWeek': 'Price', 'cost.notes': 'Price details', 'cost.financialAid': 'Financial aid',
+    'dates.weeks': 'Sessions', 'dates.hours': 'Regular hours', 'dates.extendedCare': 'Extended care',
+    'dates.sessionLength': 'Session length', 'dates.weeksPerSession': 'Weeks per session',
+    'registration.opens': 'Registration opens', 'registration.deadline': 'Registration deadline',
+    'ages.min': 'Minimum age', 'ages.max': 'Maximum age', description: 'Description', notes: 'Notes', waitlist: 'Waitlist status'
+};
+function negativeFactText(path) {
+    if (path === 'dates.extendedCare') return 'No extended care';
+    if (path === 'cost.financialAid') return 'No financial aid';
+    if (path === 'waitlist') return 'No waitlist reported';
+    return `No ${String(FIELD_LABELS[path] || path).toLowerCase()} reported`;
+}
+function waitlistText(value) {
+    if (value === false) return 'No waitlist reported';
+    if (value === true) return 'Waitlist reported; contact provider';
+    if (typeof value === 'string') return value;
+    if (value && typeof value === 'object') {
+        const parts = [];
+        if (typeof value.status === 'string' && value.status.trim()) parts.push(`Status: ${value.status}`);
+        if (typeof value.notes === 'string' && value.notes.trim()) parts.push(value.notes);
+        return parts.join('; ') || 'Availability uncertain; contact provider';
+    }
+    return 'Availability unknown';
+}
+function factText(path, value) {
+    if (path === 'waitlist') return waitlistText(value);
+    if (path === 'cost.perWeek') return formatCost(value) || 'Price unknown';
+    if (path === 'cost.financialAid') return value === true ? 'Financial aid available' : value === false ? 'No financial aid' : String(value);
+    if (path === 'dates.weeks') return value.filter(validISODate).join(', ');
+    if (path.startsWith('registration.')) return formatDate(value);
+    return typeof value === 'object' ? 'Details require provider confirmation' : String(value);
+}
+function fieldDisplayHtml(camp, path) {
+    const result = resolveField(camp, path);
+    const label = FIELD_LABELS[path] || path;
+    if (result.state === 'unknown') return `<span class="season-pending">${seasonYear} ${escapeHtml(label.toLowerCase())} pending</span>`;
+    const text = result.absent ? negativeFactText(path) : factText(path, result.value);
+    if (result.state === 'historical') return `<span class="season-historical">${seasonYear} ${escapeHtml(label.toLowerCase())} pending; ${escapeHtml(text)} <span class="season-year">in ${result.year}</span></span>`;
+    return `<span class="season-current">${escapeHtml(text)} <span class="season-year">(${result.year})</span></span>`;
+}
+function matchesCost(camp, cap, strict = false) {
+    const result = resolveField(camp, 'cost.perWeek');
+    return !result.absent && (!strict || result.state === 'current') && typeof result.value === 'number' && Number.isFinite(result.value) && result.value <= cap;
+}
+function careMatches(camp, kind, strict = false) {
+    const predicate = kind === 'early' ? hasEarlyDropoff : hasLatePickup;
+    return ['hours', 'extendedCare'].map(key => ({ key, ...resolveField(camp, `dates.${key}`) }))
+        .filter(result => !result.absent && result.state !== 'unknown' && (!strict || result.state === 'current') &&
+            typeof result.value === 'string' && predicate({ dates: { [result.key]: result.value } }));
+}
+function careProvenance(matches) {
+    return Array.from(new Set(matches.map(match => `${match.year}${match.state === 'historical' ? ' historical' : ''} ${match.key === 'hours' ? 'regular hours' : 'extended care'}`))).join('; ');
+}
+function careBadges(camp) {
+    return [['early', 'Early drop-off'], ['late', 'Late pickup (4pm+)']].map(([kind, label]) => {
+        const matches = careMatches(camp, kind);
+        if (!matches.length) return '';
+        return `<span class="badge badge-early">${label} (${careProvenance(matches)})</span>`;
+    }).join('');
+}
+function seasonalCampCard(camp) {
+    return `<article class="camp-card"><div class="camp-card-header">${createStarButton(camp)}
+        <h3><button class="camp-title-btn" data-camp-id="${escapeAttr(camp.id)}">${escapeHtml(camp.name)}</button></h3>
+        <p class="camp-organization">${escapeHtml(camp.organization || '')}</p></div>
+        <div class="camp-card-body"><div class="camp-meta"><span>${fieldDisplayHtml(camp, 'cost.perWeek')}</span><span>${escapeHtml(camp.location?.town || 'Location TBD')}</span></div>
+        <p class="camp-season-detail"><strong>Minimum age:</strong> ${fieldDisplayHtml(camp, 'ages.min')}; <strong>Maximum age:</strong> ${fieldDisplayHtml(camp, 'ages.max')}</p>
+        <p class="camp-description">${fieldDisplayHtml(camp, 'description')}</p>
+        <p class="camp-season-detail">${fieldDisplayHtml(camp, 'cost.notes')}</p>
+        <div class="camp-badges">${careBadges(camp)}</div>
+        <p class="camp-season-detail"><strong>Regular hours:</strong> ${fieldDisplayHtml(camp, 'dates.hours')}<br><strong>Extended care:</strong> ${fieldDisplayHtml(camp, 'dates.extendedCare')}</p>
+        <p class="camp-season-detail">${fieldDisplayHtml(camp, 'cost.financialAid')}</p>
+        <div class="camp-tags">${categoryTagsHtml(camp, 2)}</div></div></article>`;
+}
+function seasonalCampRow(camp) {
+    return `<tr data-camp-id="${escapeAttr(camp.id)}"><td class="star-col">${createStarButton(camp)}</td>
+        <td><strong><button class="camp-title-btn" data-camp-id="${escapeAttr(camp.id)}">${escapeHtml(camp.name)}</button></strong><br><span class="camp-row-org">${escapeHtml(camp.organization || '')}</span></td>
+        <td>${fieldDisplayHtml(camp, 'cost.perWeek')}<br><small>${fieldDisplayHtml(camp, 'cost.notes')}</small></td>
+        <td>${fieldDisplayHtml(camp, 'ages.min')}<br>${fieldDisplayHtml(camp, 'ages.max')}</td>
+        <td>${escapeHtml(camp.location?.town || 'TBD')}</td><td>${campCoveredWeeks(camp).size} confirmed ${seasonYear} weeks<br>${fieldDisplayHtml(camp, 'dates.weeks')}</td></tr>`;
+}
+function seasonalMapPopup(camp, approximate) {
+    return `<div class="map-popup"><strong>${escapeHtml(camp.name)}</strong><br>${escapeHtml(camp.location?.town || '')}<br>
+        ${fieldDisplayHtml(camp, 'cost.perWeek')}<br>${fieldDisplayHtml(camp, 'cost.notes')}<br>
+        <strong>Regular hours:</strong> ${fieldDisplayHtml(camp, 'dates.hours')}<br><strong>Extended care:</strong> ${fieldDisplayHtml(camp, 'dates.extendedCare')}
+        ${approximate ? '<br><em>Approximate location (town center)</em>' : ''}
+        <br><button class="map-details-btn" data-camp-id="${escapeAttr(camp.id)}">View details</button></div>`;
+}
+function seasonalModalContent(camp) {
+    const section = (title, paths, extra = '') => `<div class="modal-section"><h3>${title}</h3><ul>${paths.map(path => `<li><strong>${FIELD_LABELS[path]}:</strong> ${fieldDisplayHtml(camp, path)}</li>`).join('')}${extra}</ul></div>`;
+    const rawUrl = camp.registration?.url || camp.source?.url || '';
+    const url = /^https?:\/\//i.test(rawUrl) ? escapeAttr(rawUrl) : '#';
+    // Retain the accepted U01 early-care markup; attach its provenance immediately.
+    const early = careMatches(camp, 'early');
+    const earlyLine = early.length ? `<li><strong>Early drop-off:</strong> Available (${careProvenance(early)})</li>` : '';
+    return `<div class="modal-header">${createStarButton(camp)}<h2>${escapeHtml(camp.name)}</h2><p class="organization">${escapeHtml(camp.organization || '')}</p></div>
+        ${section('Program description', ['description', 'notes', 'waitlist'])}
+        ${section('Age range', ['ages.min', 'ages.max'])}
+        <div class="modal-section"><h3>Location</h3><p>${escapeHtml([camp.location?.town, camp.location?.address].filter(Boolean).join(' — '))}</p></div>
+        ${section('Hours & Extended Care', ['dates.hours', 'dates.extendedCare'], earlyLine)}
+        ${section('Cost & Financial Aid', ['cost.perWeek', 'cost.notes', 'cost.financialAid'])}
+        ${section('Dates', ['dates.weeks', 'dates.sessionLength', 'dates.weeksPerSession'])}
+        ${section('Registration', ['registration.opens', 'registration.deadline'])}
+        <div class="modal-tags">${categoryTagsHtml(camp)}</div>
+        <p class="modal-incomplete">Confirm pending information with the provider. Historical descriptions, eligibility, aid and session details describe their labeled year.</p>
+        <a href="${url}" target="_blank" rel="noopener" class="modal-link">Visit Camp Website &rarr;</a>
+        <p class="modal-verified">Source last verified: ${escapeHtml(camp.source?.lastVerified || 'Unknown')}. This source date does not verify every field or a new season.</p>`;
+}
+function renderNotices() {
+    const container = document.getElementById('app-notices');
+    if (!container) return;
+    let html = '';
+    if (Object.prototype.hasOwnProperty.call(plannerState.recovery, 'unreadableV2')) html += '<p>The saved v2 plan could not be read. Its complete original text is in Export recovery copy.</p>';
+    if (!storageNotice && Object.prototype.hasOwnProperty.call(plannerState.recovery, 'unreadableV2')) html += '<button id="export-recovery" class="btn-secondary">Export recovery copy</button>';
+    if (storageNotice) html += `<p>${escapeHtml(storageNotice)} <button id="retry-storage" class="btn-secondary">Retry saving</button> <button id="export-recovery" class="btn-secondary">Export recovery copy</button></p>`;
+    if (linkNotice) html += `<p>${escapeHtml(linkNotice)}</p>`;
+    if (pendingPlanImport) {
+        const incoming = pendingPlanImport;
+        const count = Object.values(incoming.assignments).reduce((sum, ids) => sum + ids.length, 0);
+        html += `<div class="import-preview"><h2>Shared plan preview</h2><p>${count} dated assignments; ${incoming.stars.length} saved camps. Seasons: ${incoming.years.join(', ') || 'unknown'}. ${incoming.years.some(y => y !== seasonYear) ? 'Historical assignments stay separate from the current plan.' : ''} Existing plans will be kept.</p>
+            ${incoming.issues.length ? `<p>${incoming.issues.length} entries need attention:</p><ul>${incoming.issues.map(issue => `<li>${escapeHtml(issue.entry)}: ${escapeHtml(issue.reason)}</li>`).join('')}</ul>` : ''}
+            <p><a href="${escapeAttr(incoming.originalLink)}">Original shared link</a></p>
+            <button id="accept-plan-import" class="btn-primary">Merge shared plan and keep existing entries</button> <button id="dismiss-plan-import" class="btn-secondary">Keep current plan</button></div>`;
+    }
+    container.innerHTML = html;
+    container.hidden = !html;
 }
 
 // Start the app

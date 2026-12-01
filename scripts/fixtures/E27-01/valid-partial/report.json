@@ -1,0 +1,21 @@
+{
+  "taskId": "SYNTHETIC",
+  "targetSeason": 2027,
+  "camps": [
+    {
+      "id": "example",
+      "fields": [
+        {
+          "fieldPath": "cost.perWeek",
+          "supportedSeason": 2027,
+          "status": "supported",
+          "kind": "value",
+          "sourceIds": [
+            "example-2027"
+          ],
+          "proposedValue": 350
+        }
+      ]
+    }
+  ]
+}

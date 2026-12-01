@@ -1,0 +1,5448 @@
+{
+  "lastUpdated": "2026-11-28",
+  "version": "1.0.0",
+  "totalCamps": 99,
+  "camps": [
+    {
+      "id": "hitchcock-center-nature-camp",
+      "name": "Hitchcock Center Nature Camp",
+      "organization": "Hitchcock Center for the Environment",
+      "location": {
+        "town": "Amherst",
+        "address": "845 West St",
+        "region": "Hampshire",
+        "lat": 42.3312,
+        "lng": -72.52388,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "845 West St, Amherst, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 15
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-10"
+        ],
+        "sessionLength": "1-2 weeks",
+        "hours": "8:45am-3:00pm",
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": 465,
+        "notes": "Tiered pricing: 1-week $395-$560, 2-week $765-$1,080; Chickadee (half-day) $305-$435",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": "2026-01-28",
+        "deadline": "2026-04-03",
+        "url": "https://www.hitchcockcenter.org/camp-programs/"
+      },
+      "category": [
+        "outdoor",
+        "stem"
+      ],
+      "description": "Nature-based summer camp with sessions for grades K-6 and a Leadership Training program for grades 7-9. Chickadee Camp offers half-day option for youngest campers. Max 2 sessions per child.",
+      "source": {
+        "url": "https://www.hitchcockcenter.org/camp-programs/",
+        "lastVerified": "2026-05-05"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "arcadia-nature-camp",
+      "name": "Arcadia Nature Camp",
+      "organization": "Mass Audubon",
+      "location": {
+        "town": "Easthampton",
+        "address": "127 Combs Rd",
+        "region": "Hampshire",
+        "lat": 42.28869,
+        "lng": -72.64414,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "127 Combs Rd, Easthampton, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 15
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-22",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-27",
+          "2026-08-03",
+          "2026-08-10"
+        ],
+        "sessionLength": "1 week",
+        "hours": "9:00am-3:00pm",
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": 321,
+        "notes": "Sliding scale $107-$535/week; Mass Audubon membership required for higher tiers",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": "2026-01-28",
+        "deadline": null,
+        "url": "https://www.massaudubon.org/places-to-explore/wildlife-sanctuaries/arcadia/camp"
+      },
+      "category": [
+        "outdoor",
+        "stem"
+      ],
+      "description": "Nature camp at the 734-acre Arcadia Wildlife Sanctuary with age-specific programs: Hummingbirds (K-2), Kingfishers (grades 2-4), Great Blue Herons (grades 5-6). Specialty camps for teens include nature photography and environmental leadership. Max 4 weeks per camper.",
+      "source": {
+        "url": "https://www.massaudubon.org/places-to-explore/wildlife-sanctuaries/arcadia/camp",
+        "lastVerified": "2026-05-05"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "northampton-parks-rec-safety-village",
+      "name": "Safety Village",
+      "organization": "Northampton Parks & Recreation",
+      "location": {
+        "town": "Northampton",
+        "address": null,
+        "region": "Hampshire",
+        "lat": 42.3179,
+        "lng": -72.6311,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Northampton, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 4,
+        "max": 6
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-29",
+          "2026-07-13",
+          "2026-07-27"
+        ],
+        "sessionLength": "2-week sessions",
+        "extendedCare": null,
+        "hours": null,
+        "weeksPerSession": 2
+      },
+      "cost": {
+        "notes": "Contact Northampton Parks & Rec for 2026 pricing. Financial aid available for Northampton/Florence/Leeds residents.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": "2026-03-02",
+        "deadline": "Thursday before session starts",
+        "url": "https://www.northamptonma.gov/902/Summer-Day-Camps"
+      },
+      "category": [
+        "general"
+      ],
+      "description": "Day camp for ages 4-6 with two-week sessions. Safe, fun environment for young campers. Financial aid available for Northampton, Florence, and Leeds residents.",
+      "source": {
+        "url": "https://www.northamptonma.gov/902/Summer-Day-Camps",
+        "lastVerified": "2026-05-05"
+      },
+      "waitlist": {
+        "status": "unknown",
+        "notes": "Contact recreation@northamptonma.gov or 413-587-1040 for enrollment status"
+      },
+      "incomplete": [
+        "cost",
+        "hours"
+      ]
+    },
+    {
+      "id": "northampton-parks-rec-camp-kidzone",
+      "name": "Camp KidZone",
+      "organization": "Northampton Parks & Recreation",
+      "location": {
+        "town": "Northampton",
+        "address": null,
+        "region": "Hampshire",
+        "lat": 42.3179,
+        "lng": -72.6311,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Northampton, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 6,
+        "max": 10
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-23",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-03"
+        ],
+        "sessionLength": "weekly",
+        "hours": null
+      },
+      "cost": {
+        "notes": "Contact Northampton Parks & Rec for 2026 pricing. Financial aid available for Northampton/Florence/Leeds residents.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": "2026-03-02",
+        "deadline": "2026-05-29",
+        "url": "https://www.northamptonma.gov/902/Summer-Day-Camps"
+      },
+      "category": [
+        "general"
+      ],
+      "description": "Day camp for students entering grades 1-4 with weekly sessions. Fun activities in a safe environment. Financial aid available for Northampton, Florence, and Leeds residents.",
+      "source": {
+        "url": "https://www.northamptonma.gov/902/Summer-Day-Camps",
+        "lastVerified": "2026-05-05"
+      },
+      "waitlist": {
+        "status": "unknown",
+        "notes": "Contact recreation@northamptonma.gov or 413-587-1040 for enrollment status"
+      },
+      "incomplete": [
+        "cost",
+        "hours"
+      ]
+    },
+    {
+      "id": "northampton-parks-rec-camp-hamp",
+      "name": "Camp Hamp",
+      "organization": "Northampton Parks & Recreation",
+      "location": {
+        "town": "Northampton",
+        "address": null,
+        "region": "Hampshire",
+        "lat": 42.3179,
+        "lng": -72.6311,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Northampton, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 10,
+        "max": 12
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-23",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-03"
+        ],
+        "sessionLength": "weekly",
+        "hours": null
+      },
+      "cost": {
+        "notes": "Contact Northampton Parks & Rec for 2026 pricing. Financial aid available for Northampton/Florence/Leeds residents.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": "2026-03-02",
+        "deadline": "2026-05-29",
+        "url": "https://www.northamptonma.gov/902/Summer-Day-Camps"
+      },
+      "category": [
+        "general"
+      ],
+      "description": "Day camp for students entering grades 5-6 with weekly sessions. Age-appropriate activities and adventures. Financial aid available for Northampton, Florence, and Leeds residents.",
+      "source": {
+        "url": "https://www.northamptonma.gov/902/Summer-Day-Camps",
+        "lastVerified": "2026-05-05"
+      },
+      "waitlist": {
+        "status": "unknown",
+        "notes": "Contact recreation@northamptonma.gov or 413-587-1040 for enrollment status"
+      },
+      "incomplete": [
+        "cost",
+        "hours"
+      ]
+    },
+    {
+      "id": "northampton-parks-rec-teen-expeditions",
+      "name": "Teen Expeditions",
+      "organization": "Northampton Parks & Recreation",
+      "location": {
+        "town": "Northampton",
+        "address": null,
+        "region": "Hampshire",
+        "lat": 42.3179,
+        "lng": -72.6311,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Northampton, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 12,
+        "max": 16
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-23",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-03"
+        ],
+        "sessionLength": "weekly",
+        "hours": null
+      },
+      "cost": {
+        "notes": "Contact Northampton Parks & Rec for 2026 pricing. Financial aid available for Northampton/Florence/Leeds residents.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": "2026-03-02",
+        "deadline": "2026-05-29",
+        "url": "https://www.northamptonma.gov/902/Summer-Day-Camps"
+      },
+      "category": [
+        "adventure",
+        "general"
+      ],
+      "description": "Teen expedition program for students entering grades 7-10 with weekly sessions. Outdoor adventures and leadership development. Financial aid available for Northampton, Florence, and Leeds residents.",
+      "source": {
+        "url": "https://www.northamptonma.gov/902/Summer-Day-Camps",
+        "lastVerified": "2026-05-05"
+      },
+      "waitlist": {
+        "status": "unknown",
+        "notes": "Contact recreation@northamptonma.gov or 413-587-1040 for enrollment status"
+      },
+      "incomplete": [
+        "cost",
+        "hours"
+      ]
+    },
+    {
+      "id": "hampshire-regional-ymca-camp-koala",
+      "name": "Camp Koala",
+      "organization": "Hampshire Regional YMCA",
+      "location": {
+        "town": "Northampton",
+        "address": "286 Prospect St",
+        "region": "Hampshire",
+        "lat": 42.32928,
+        "lng": -72.64371,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "286 Prospect St, Northampton, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 3,
+        "max": 5
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-22",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-03",
+          "2026-08-10",
+          "2026-08-17",
+          "2026-08-24"
+        ],
+        "sessionLength": "1 week",
+        "hours": "8:30am-4:30pm (full-day) or 8:30am-1:30pm (half-day)",
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": 394,
+        "notes": "Full-day $394/week, Half-day $310/week. YMCA member discount available ($320/$243). Sibling discount 5%.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": "2026-02-10",
+        "deadline": null,
+        "url": "https://www.hrymca.org/summer-camp/"
+      },
+      "category": [
+        "general"
+      ],
+      "description": "Preschool day camp - ideal introduction to summer camp! Theme-based activities including swimming, art, singing, sports, and outdoor play. Children must be fully toilet trained to attend.",
+      "notes": "Children must be fully toilet trained. Camp info session Feb 1, 11am-12:30pm at YMCA.",
+      "source": {
+        "url": "https://www.hrymca.org/summer-camp/",
+        "lastVerified": "2026-05-05"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "hampshire-regional-ymca-camp-prospect",
+      "name": "Camp Prospect",
+      "organization": "Hampshire Regional YMCA",
+      "location": {
+        "town": "Northampton",
+        "address": "286 Prospect St",
+        "region": "Hampshire",
+        "lat": 42.32928,
+        "lng": -72.64371,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "286 Prospect St, Northampton, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 14
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-22",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-03",
+          "2026-08-10",
+          "2026-08-17",
+          "2026-08-24"
+        ],
+        "sessionLength": "1 week",
+        "hours": "9:00am-5:00pm",
+        "extendedCare": "Morning care 8:00am-9:00am available (+$43/week)"
+      },
+      "cost": {
+        "perWeek": 342,
+        "notes": "YMCA member rate $260/week. Morning care add-on $43/week ($33 members). Sibling discount 5%.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": "2026-02-10",
+        "deadline": null,
+        "url": "https://www.hrymca.org/summer-camp/"
+      },
+      "category": [
+        "general",
+        "sports",
+        "aquatics"
+      ],
+      "description": "Day camp featuring camp games, physical challenges, swimming, arts and crafts, and sports at various ability levels. Includes Ninja Warrior obstacle course with balance, agility, climbing activities, and an 8-foot Warp Wall. Weekly themes keep activities fresh and engaging.",
+      "notes": "Features Ninja Warrior obstacle course and Warp Wall. Camp info session Feb 1, 11am-12:30pm at YMCA.",
+      "source": {
+        "url": "https://www.hrymca.org/summer-camp/",
+        "lastVerified": "2026-05-05"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "hampshire-regional-ymca-camp-norwich",
+      "name": "Camp Norwich",
+      "organization": "Hampshire Regional YMCA",
+      "location": {
+        "town": "Huntington",
+        "address": "Lake Norwich, 175 acres",
+        "region": "Hampshire",
+        "lat": 42.23439,
+        "lng": -72.8799,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Lake Norwich, 175 acres, Huntington, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 15
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-29",
+          "2026-07-13",
+          "2026-07-27",
+          "2026-08-10",
+          "2026-08-24"
+        ],
+        "sessionLength": "2 weeks (Sessions 1-4), 1 week (Session 5)",
+        "hours": "9:00am-4:00pm",
+        "extendedCare": null,
+        "weeksPerSession": 2
+      },
+      "cost": {
+        "perWeek": 375,
+        "notes": "2-week sessions $749 ($589 member rate). Final 1-week session $375. Bus transportation additional $140/session. Sibling discount 5%.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": "2026-02-10",
+        "deadline": null,
+        "url": "https://www.hrymca.org/summer-camp/"
+      },
+      "category": [
+        "general",
+        "aquatics",
+        "outdoor",
+        "adventure"
+      ],
+      "description": "Classic YMCA camp on beautiful 175-acre Lake Norwich property in the Berkshire foothills. Swimming, boating, archery, fishing, arts & crafts, performing arts, nature study, team activities, outdoor cooking, and low ropes course. Age groups: Explorers (K-2), Adventurers (3-5), Trailblazers (6-8). 139 years of quality programming.",
+      "notes": "Bus transportation available from Northampton, Florence, Hadley, Southampton, and Westhampton ($140/2-week session). Open house May 30, 10am-2pm.",
+      "source": {
+        "url": "https://www.hrymca.org/summer-camp/",
+        "lastVerified": "2026-05-05"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "springfield-jcc-summer-camp",
+      "name": "Springfield JCC Summer Camp",
+      "organization": "Springfield Jewish Community Center",
+      "location": {
+        "town": "Springfield",
+        "address": "1160 Dickinson St",
+        "region": "Hampden",
+        "lat": 42.0677,
+        "lng": -72.55542,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "1160 Dickinson St, Springfield, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 16
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-22",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-03",
+          "2026-08-10",
+          "2026-08-17"
+        ],
+        "sessionLength": "1 week",
+        "hours": "9:00am-4:00pm",
+        "extendedCare": "8:00am-5:00pm available"
+      },
+      "cost": {
+        "perWeek": 325,
+        "notes": "$325/week regular price (as of May 1); flexible scheduling - book from just one week",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": "January 2026",
+        "deadline": null,
+        "url": "https://www.springfieldjcc.org/camp-registration/"
+      },
+      "category": [
+        "general"
+      ],
+      "description": "Traditional day camp for grades K-10 with Leaders-in-Training program for teens. Inclusion camp (Kehillah) available for children with different abilities. Accepts Seven Hills state assistance vouchers. 8 weeks June 23-August 15.",
+      "source": {
+        "url": "https://www.springfieldjcc.org/camp/",
+        "lastVerified": "2026-05-05"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "camp-massasoit",
+      "name": "Camp Massasoit",
+      "organization": "Springfield College",
+      "location": {
+        "town": "Springfield",
+        "address": "701 Wilbraham Rd",
+        "region": "Hampden",
+        "lat": 42.11365,
+        "lng": -72.53872,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "701 Wilbraham Rd, Springfield, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 15
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-29",
+          "2026-07-13",
+          "2026-07-27",
+          "2026-08-10"
+        ],
+        "sessionLength": "2 weeks",
+        "hours": null,
+        "extendedCare": null,
+        "weeksPerSession": 2
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "Session 1 (June 29-July 10): $625; Sessions 2-4: $650 each. 50% deposit at registration, balance due June 1.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": "2026-04-01",
+        "deadline": null,
+        "url": "https://springfield.edu/east-campus/camp-massasoit/how-to-register"
+      },
+      "category": [
+        "general",
+        "sports"
+      ],
+      "description": "Developmentally appropriate programs balancing skill development and enjoyment. Theme of respect practiced throughout the day. Contact: (413) 748-4020.",
+      "source": {
+        "url": "https://springfield.edu/about/east-campus/camp-massasoit",
+        "lastVerified": "2026-05-05"
+      },
+      "incomplete": [
+        "cost",
+        "hours"
+      ]
+    },
+    {
+      "id": "boys-girls-club-springfield",
+      "name": "Boys & Girls Club Summer Day Camp",
+      "organization": "Boys & Girls Club of Springfield",
+      "location": {
+        "town": "Springfield",
+        "address": null,
+        "region": "Hampden",
+        "lat": 42.10188,
+        "lng": -72.58867,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Springfield, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 17
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-01",
+          "2026-06-08",
+          "2026-06-15",
+          "2026-06-22",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-03",
+          "2026-08-10"
+        ],
+        "sessionLength": "1 week",
+        "hours": "7:30am-5:30pm",
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": 55,
+        "notes": "$55/week plus $10 one-time membership fee. Some units free. Scholarships available for families on free/reduced lunch.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": "2026-04-13",
+        "deadline": null,
+        "url": "https://www.bgclubspringfield.org/membership/summer-camp"
+      },
+      "category": [
+        "general"
+      ],
+      "description": "Affordable day camp at Henderson, Stalnaker, and Musgrave locations. Scholarships for free/reduced lunch families. Teen camp (13-17) is free.",
+      "source": {
+        "url": "https://www.bgclubspringfield.org/membership/summer-camp",
+        "lastVerified": "2026-05-05"
+      },
+      "waitlist": {
+        "status": "unknown",
+        "notes": "Registration opens April 13, 2026"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "camp-keewanee",
+      "name": "Camp Kee-wanee",
+      "organization": "Camp Kee-wanee",
+      "location": {
+        "town": "Greenfield",
+        "address": null,
+        "region": "Franklin",
+        "lat": 42.58763,
+        "lng": -72.60021,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Greenfield, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 14
+      },
+      "dates": {
+        "weeks": [
+          "2026-07-06",
+          "2026-07-27"
+        ],
+        "sessionLength": "3 weeks",
+        "hours": "8:30am-3pm",
+        "extendedCare": null,
+        "weeksPerSession": 3
+      },
+      "cost": {
+        "perWeek": 220,
+        "notes": "$660 per 3-week session. Free bus transportation and free meal program.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://www.campkeewanee.com/"
+      },
+      "category": [
+        "arts",
+        "general"
+      ],
+      "description": "Nonprofit arts-focused day camp since 1924. Emphasizes creativity, inclusivity, and self-esteem. Sessions: July 6-24 and July 27-Aug 14.",
+      "source": {
+        "url": "https://www.campkeewanee.com/",
+        "lastVerified": "2026-05-05"
+      },
+      "incomplete": [
+        "registration"
+      ]
+    },
+    {
+      "id": "greenfield-recreation-discovery-camp",
+      "name": "Discovery Camp",
+      "organization": "Greenfield Recreation Department",
+      "location": {
+        "town": "Greenfield",
+        "address": null,
+        "region": "Franklin",
+        "lat": 42.58763,
+        "lng": -72.60021,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Greenfield, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 8
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-03",
+          "2026-08-10",
+          "2026-08-17"
+        ],
+        "hours": "9:00am-4:00pm",
+        "extendedCare": "Early care 7:30-9:00am, late care 4:00-5:30pm (/session each)"
+      },
+      "cost": {
+        "perWeek": 200,
+        "notes": "Residents $200/week, Non-residents $210/week. Session A (June 29-July 2, pro-rated): $160/$170. Register all 8 weeks by June 1 for one free week.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://www.greenfieldrecreation.com/camp.html"
+      },
+      "category": [
+        "general"
+      ],
+      "description": "Day camp for grades K-2. Activities include playground time, swimming, games, and arts & crafts. Daily lunch and morning snack provided.",
+      "source": {
+        "url": "https://www.greenfieldrecreation.com/camp.html",
+        "lastVerified": "2026-05-05"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "greenfield-recreation-sizzlers-camp",
+      "name": "Sizzlers Camp",
+      "organization": "Greenfield Recreation Department",
+      "location": {
+        "town": "Greenfield",
+        "address": null,
+        "region": "Franklin",
+        "lat": 42.58763,
+        "lng": -72.60021,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Greenfield, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 8,
+        "max": 12
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-03",
+          "2026-08-10",
+          "2026-08-17"
+        ],
+        "hours": "9:00am-4:00pm",
+        "extendedCare": "Early care 7:30-9:00am, late care 4:00-5:30pm ($30/session each)"
+      },
+      "cost": {
+        "perWeek": 200,
+        "notes": "Residents $200/week, Non-residents $210/week. Session A (June 29-July 2, pro-rated): $160/$170. Register all 8 weeks by June 1 for one free week.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://www.greenfieldrecreation.com/camp.html"
+      },
+      "category": [
+        "general"
+      ],
+      "description": "Day camp for grades 3-6. Activities include playground time, swimming, games, and arts & crafts. Daily lunch and morning snack provided.",
+      "source": {
+        "url": "https://www.greenfieldrecreation.com/camp.html",
+        "lastVerified": "2026-05-05"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "franklin-county-ymca-camp-apex",
+      "name": "Camp Apex",
+      "organization": "Franklin County YMCA",
+      "location": {
+        "town": "Shelburne",
+        "address": null,
+        "region": "Franklin",
+        "lat": 42.58364,
+        "lng": -72.71109,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Shelburne, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 14
+      },
+      "dates": {
+        "hours": "8:45am-3:30pm",
+        "extendedCare": "Free extended care 7:00am-6:00pm",
+        "weeks": [
+          "2026-06-22",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-03",
+          "2026-08-10",
+          "2026-08-17"
+        ]
+      },
+      "cost": {
+        "perWeek": 260,
+        "notes": "$260/week members, $305/week non-members. Free breakfast and lunch via Greenfield Summer Eats program. No transportation to Shelburne site.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://your-y.org/camps/"
+      },
+      "category": [
+        "outdoor",
+        "general"
+      ],
+      "description": "Traditional day camp on 30+ acres. Activities include group games, songs, swimming, obstacle course, gaga ball, and arts & crafts.",
+      "source": {
+        "url": "https://reclique-core-greenfield.s3.amazonaws.com/wp-content/uploads/2026/01/30091910/Camp-Brochure_2026.pdf",
+        "lastVerified": "2026-06-12"
+      },
+      "incomplete": [
+        "registration"
+      ]
+    },
+    {
+      "id": "franklin-county-ymca-gymnastics-camp",
+      "name": "Gymnastics & Ninja Camp",
+      "organization": "Franklin County YMCA",
+      "location": {
+        "town": "Greenfield",
+        "address": "451 Main Street",
+        "region": "Franklin",
+        "lat": 42.58729,
+        "lng": -72.59688,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "451 Main Street, Greenfield, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 14
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-22",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-03"
+        ],
+        "hours": "8:30am-3:30pm",
+        "extendedCare": "Free extended care 7:00am-6:00pm"
+      },
+      "cost": {
+        "financialAid": true,
+        "perWeek": 260,
+        "notes": "$260/week members, $305/week non-members. Free breakfast and lunch via Greenfield Summer Eats program."
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://your-y.org/camps/"
+      },
+      "category": [
+        "sports",
+        "specialty"
+      ],
+      "description": "Indoor camp for kids who love to flip, tumble, balance, and swing. Held at Main Street facility in Greenfield.",
+      "source": {
+        "url": "https://your-y.org/camps/",
+        "lastVerified": "2026-06-12"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "franklin-county-ymca-lil-flippers",
+      "name": "Lil' Flippers Mini Camp",
+      "organization": "Franklin County YMCA",
+      "location": {
+        "town": "Greenfield",
+        "address": null,
+        "region": "Franklin",
+        "lat": 42.58763,
+        "lng": -72.60021,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Greenfield, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 3,
+        "max": 5
+      },
+      "dates": {
+        "hours": "Camp day ends 2:00pm",
+        "extendedCare": "Extended care available"
+      },
+      "cost": {
+        "perWeek": 200,
+        "notes": "$200/week members, $245/week non-members. Must be potty trained. Free breakfast and lunch via Greenfield Summer Eats program.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://your-y.org/camps/"
+      },
+      "category": [
+        "general"
+      ],
+      "description": "Half-day camp for preschoolers ages 3.5-5. Must be potty trained to attend.",
+      "source": {
+        "url": "https://your-y.org/camps/",
+        "lastVerified": "2026-06-12"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "holyoke-ymca-summer-program",
+      "name": "Holyoke YMCA Summer Program",
+      "organization": "Holyoke YMCA",
+      "location": {
+        "town": "Holyoke",
+        "address": "171 Pine St",
+        "region": "Hampden",
+        "lat": 42.20737,
+        "lng": -72.61419,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "171 Pine St, Holyoke, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": null,
+        "hours": null,
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": null,
+        "financialAid": true
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://holyokeymca.org/Programs-Summer-Program"
+      },
+      "category": [
+        "general"
+      ],
+      "description": "Weekly themed activities with field trips. Kids learn responsibility, teamwork, and problem-solving. Contact: 413-534-5631.",
+      "source": {
+        "url": "https://holyokeymca.org/Programs-Summer-Program",
+        "lastVerified": "2026-01-12"
+      },
+      "incomplete": [
+        "ages",
+        "cost",
+        "dates",
+        "hours"
+      ]
+    },
+    {
+      "id": "boys-girls-club-chicopee",
+      "name": "Boys & Girls Club Summer Fun",
+      "organization": "Boys & Girls Club of Chicopee",
+      "location": {
+        "town": "Chicopee",
+        "address": null,
+        "region": "Hampden",
+        "lat": 42.14877,
+        "lng": -72.60711,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Chicopee, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 6,
+        "max": 12
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": null,
+        "hours": null,
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": null,
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://bgcchicopee.org/summer-camp/"
+      },
+      "category": [
+        "general"
+      ],
+      "description": "Activities include LEGO, sports, STEM, arts & crafts, bounce houses, spray park, and library visits. Contact Abigail at 413-206-4108.",
+      "source": {
+        "url": "https://bgcchicopee.org/summer-camp/",
+        "lastVerified": "2026-01-12"
+      },
+      "incomplete": [
+        "cost",
+        "dates",
+        "hours"
+      ]
+    },
+    {
+      "id": "brains-motion-umass-stem",
+      "name": "Brains & Motion STEM Camp",
+      "organization": "Brains & Motion Education",
+      "location": {
+        "town": "Amherst",
+        "address": "667 N Pleasant St (UMass)",
+        "region": "Hampshire",
+        "lat": 42.39257,
+        "lng": -72.52552,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "667 N Pleasant St (UMass), Amherst, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 7,
+        "max": 14
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-15",
+          "2026-06-22",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20"
+        ],
+        "sessionLength": "4-5 days",
+        "hours": "9:00am-3:00pm",
+        "extendedCare": "Pre-care 8:30-9am, after-care 3:00-6:00pm"
+      },
+      "cost": {
+        "perWeek": 475,
+        "notes": "$475-$595 per week depending on program. Extended care (3-6pm) available.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://www.brains-and-motion.com/collections/summer-camps-university-of-massachusetts"
+      },
+      "category": [
+        "stem",
+        "specialty"
+      ],
+      "description": "STEM camps at UMass featuring robotics, coding, Minecraft, and engineering. Courses for grades 2-8 with hands-on projects and outdoor activities.",
+      "source": {
+        "url": "https://www.brains-and-motion.com/collections/summer-camps-university-of-massachusetts",
+        "lastVerified": "2026-05-05"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "nike-basketball-amherst-college",
+      "name": "Nike Basketball Camp",
+      "organization": "Amherst College Athletics",
+      "location": {
+        "town": "Amherst",
+        "address": "Amherst College",
+        "region": "Hampshire",
+        "lat": 42.37038,
+        "lng": -72.51607,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "Amherst College, Amherst, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 8,
+        "max": 18
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": null,
+        "hours": null,
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "Group discounts: $25 off for 5+, $40 off for 10+",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://www.ussportscamps.com/basketball/nike/nike-basketball-camp-at-amherst-college"
+      },
+      "category": [
+        "sports"
+      ],
+      "description": "Complete Skills and Elite basketball camps for boys ages 8-18. Led by Amherst College head coach Marlon Sears. Contact: 413-542-2069.",
+      "source": {
+        "url": "https://athletics.amherst.edu/sports/2020/6/15/information-camps-clinics-copy.aspx",
+        "lastVerified": "2026-01-12"
+      },
+      "incomplete": [
+        "cost",
+        "dates",
+        "hours"
+      ]
+    },
+    {
+      "id": "amherst-tennis-camp",
+      "name": "Amherst Tennis Camp",
+      "organization": "Amherst College Athletics",
+      "location": {
+        "town": "Amherst",
+        "address": "Amherst College",
+        "region": "Hampshire",
+        "lat": 42.37038,
+        "lng": -72.51607,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "Amherst College, Amherst, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 8,
+        "max": 18
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": "1 week",
+        "hours": null,
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "Overnight and commuter options available",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://wilsontenniscamps.com/amherst-college"
+      },
+      "category": [
+        "sports"
+      ],
+      "description": "One of the longest-running tennis camps in the US. Directed by coach Todd Doebler. Overnight or commuter options. Contact: 413-542-8559.",
+      "source": {
+        "url": "https://athletics.amherst.edu/sports/2020/6/15/information-camps-clinics-copy.aspx",
+        "lastVerified": "2026-01-12"
+      },
+      "incomplete": [
+        "cost",
+        "dates",
+        "hours"
+      ]
+    },
+    {
+      "id": "common-school-summerfun",
+      "name": "Common School SummerFun",
+      "organization": "The Common School",
+      "location": {
+        "town": "Amherst",
+        "address": "521 S Pleasant St",
+        "region": "Hampshire",
+        "lat": 42.35961,
+        "lng": -72.52088,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "521 S Pleasant St, Amherst, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 3,
+        "max": 13
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-22",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27"
+        ],
+        "sessionLength": "1 week",
+        "hours": "8:30am-3:30pm",
+        "extendedCare": "Early bird 7:30am-8:30am available"
+      },
+      "cost": {
+        "perWeek": 475,
+        "notes": "$475/week full day, $315/week half day. Limited financial aid available.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": "2026-01-16",
+        "deadline": null,
+        "url": "https://www.commonschool.org/summer-aux-programs"
+      },
+      "category": [
+        "general",
+        "outdoor",
+        "arts",
+        "stem"
+      ],
+      "description": "Multiple programs: Down on the Farm (ages 3-4), Forest Adventures (age 5), Ecosystem Exploration (6-7), D&D, Magic the Gathering, STEAM, Clay, and more for ages 8-13.",
+      "source": {
+        "url": "https://www.commonschool.org/summer-aux-programs",
+        "lastVerified": "2026-01-15"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "nike-swim-camp-mount-holyoke",
+      "name": "Nike Swim Camp",
+      "organization": "Mount Holyoke College",
+      "location": {
+        "town": "South Hadley",
+        "address": "50 College St",
+        "region": "Hampshire",
+        "lat": 42.25226,
+        "lng": -72.57804,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "50 College St, South Hadley, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 10,
+        "max": 18
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-28",
+          "2026-07-05"
+        ],
+        "sessionLength": "4 days",
+        "hours": "Extended Day: Sun 2pm-8:30pm, Mon-Tue 8:30am-8:30pm, Wed 9am-12pm. Overnight option available.",
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": 691,
+        "notes": "Extended Day (4-day session): $741. Overnight (4-day session): $841.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://www.ussportscamps.com/swim/nike/nike-swim-camp-at-williston-northampton-school"
+      },
+      "category": [
+        "aquatics",
+        "sports"
+      ],
+      "description": "Competitive swim camp focusing on stroke refinement. Led by Mount Holyoke coach Dave Allen. Recommended for swimmers with experience in all four strokes.",
+      "source": {
+        "url": "https://www.ussportscamps.com/swim/nike/nike-swim-camp-at-williston-northampton-school",
+        "lastVerified": "2026-01-12"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "hartsbrook-farm-camp",
+      "name": "Hartsbrook Farm Camp",
+      "organization": "Hartsbrook School",
+      "location": {
+        "town": "Hadley",
+        "address": null,
+        "region": "Hampshire",
+        "lat": 42.34233,
+        "lng": -72.58912,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Hadley, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 4,
+        "max": 12
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-22",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27"
+        ],
+        "sessionLength": "1 week",
+        "hours": "8:45am-3:00pm",
+        "extendedCare": "Early Bird from 7:45am"
+      },
+      "cost": {
+        "notes": "Tiered pricing (Tiers 1-3). Scholarships available. Contact school for rates."
+      },
+      "registration": {
+        "opens": "2026-01-28",
+        "deadline": null,
+        "url": "https://www.hartsbrook.org/summer-programs/"
+      },
+      "category": [
+        "outdoor",
+        "general"
+      ],
+      "description": "Farm-based camp with animal chores (feeding goats, collecting eggs), farm crafts like wool work and cheese-making. Sprouts program for Pre-K to 1st grade.",
+      "source": {
+        "url": "https://www.hartsbrook.org/summer-programs/",
+        "lastVerified": "2026-05-05"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "hartsbrook-creativity-camp",
+      "name": "Hartsbrook Creativity Camp",
+      "organization": "Hartsbrook School",
+      "location": {
+        "town": "Hadley",
+        "address": null,
+        "region": "Hampshire",
+        "lat": 42.34233,
+        "lng": -72.58912,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Hadley, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 7,
+        "max": 14
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-22",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27"
+        ],
+        "sessionLength": "1 week",
+        "hours": "8:45am-3:00pm",
+        "extendedCare": "Early Bird from 7:45am"
+      },
+      "cost": {
+        "notes": "Tiered pricing (Tiers 1-3). Scholarships available. Contact school for rates."
+      },
+      "registration": {
+        "opens": "2026-01-28",
+        "deadline": null,
+        "url": "https://www.hartsbrook.org/summer-programs/"
+      },
+      "category": [
+        "arts"
+      ],
+      "description": "Weekly themed artmaking with open-ended creative expression. Each week has unique themed focus with showcase for families at end.",
+      "source": {
+        "url": "https://www.hartsbrook.org/summer-programs/",
+        "lastVerified": "2026-05-05"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "hartsbrook-fiddle-camp",
+      "name": "Hartsbrook Fiddle Camp",
+      "organization": "Hartsbrook School",
+      "location": {
+        "town": "Hadley",
+        "address": null,
+        "region": "Hampshire",
+        "lat": 42.34233,
+        "lng": -72.58912,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Hadley, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 9,
+        "max": 16
+      },
+      "dates": {
+        "weeks": [
+          "2026-07-13"
+        ],
+        "sessionLength": "1 week",
+        "hours": "8:45am-3:00pm",
+        "extendedCare": "Early Bird from 7:45am"
+      },
+      "cost": {
+        "notes": "Tiered pricing (Tiers 1-3). Scholarships available. Contact school for rates."
+      },
+      "registration": {
+        "opens": "2026-01-28",
+        "deadline": null,
+        "url": "https://www.hartsbrook.org/summer-programs/"
+      },
+      "category": [
+        "performing-arts",
+        "specialty"
+      ],
+      "description": "Traditional fiddle instruction by ear from Ireland, Scotland, Louisiana, and Appalachia. Welcomes multiple string instruments.",
+      "source": {
+        "url": "https://www.hartsbrook.org/summer-programs/",
+        "lastVerified": "2026-05-05"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "hartsbrook-cooking-camp",
+      "name": "Hartsbrook Cooking & Baking Camp",
+      "organization": "Hartsbrook School",
+      "location": {
+        "town": "Hadley",
+        "address": null,
+        "region": "Hampshire",
+        "lat": 42.34233,
+        "lng": -72.58912,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Hadley, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 7,
+        "max": 12
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-22",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27"
+        ],
+        "sessionLength": "1 week",
+        "hours": "8:45am-3:00pm",
+        "extendedCare": "Early Bird from 7:45am"
+      },
+      "cost": {
+        "notes": "Tiered pricing (Tiers 1-3). Scholarships available. Contact school for rates."
+      },
+      "registration": {
+        "opens": "2026-01-28",
+        "deadline": null,
+        "url": "https://www.hartsbrook.org/summer-programs/"
+      },
+      "category": [
+        "specialty"
+      ],
+      "description": "Children prepare simple, nourishing foods alongside crafts and writing projects.",
+      "source": {
+        "url": "https://www.hartsbrook.org/summer-programs/",
+        "lastVerified": "2026-05-05"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "roots-vacation-camps",
+      "name": "Roots Vacation Camps",
+      "organization": "Roots Learning Center",
+      "location": {
+        "town": "East Longmeadow",
+        "address": "129 Industrial Dr",
+        "region": "Hampden",
+        "lat": 42.04735,
+        "lng": -72.52945,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "129 Industrial Dr, East Longmeadow, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 12
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": "1 week",
+        "hours": "9am-4pm, extended care 7:30am-5pm",
+        "extendedCare": "Before care 7:30am, after care to 5:00pm (+$50/week)"
+      },
+      "cost": {
+        "perWeek": 325,
+        "notes": "$325 ages 7-12, $360 ages 5-6. 10% sibling discount. Also has Westfield location.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": "2026-02-01",
+        "deadline": null,
+        "url": "https://www.rootsvacation.com/summercamp"
+      },
+      "category": [
+        "general",
+        "sports",
+        "aquatics"
+      ],
+      "description": "Full-day camp with swimming, gymnastics, soccer, turf sports, water slide, trampoline, and crafts. CIT program for ages 13-15.",
+      "source": {
+        "url": "https://www.rootsvacation.com/summercamp",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": [
+        "dates"
+      ]
+    },
+    {
+      "id": "westfield-adventure-zone",
+      "name": "Adventure Zone",
+      "organization": "City of Westfield",
+      "location": {
+        "town": "Westfield",
+        "address": null,
+        "region": "Hampden",
+        "lat": 42.12054,
+        "lng": -72.74892,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Westfield, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 12
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": null,
+        "hours": "7:30am-5:30pm",
+        "extendedCare": "Flexible drop-off/pickup within 7:30am-5:30pm window"
+      },
+      "cost": {
+        "perWeek": 125,
+        "notes": "$125/week (ages 5-12), $35/day. Junior Leaders age 13: $45/week. Field trip fees extra.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://www.cityofwestfield.org/305/Adventure-Zone"
+      },
+      "category": [
+        "general"
+      ],
+      "description": "Full-day camp with arts & crafts, sports, field trips, weekly swimming at Agawam State Pool, spray parks, and environmental activities. Contact: 413-572-6263.",
+      "source": {
+        "url": "https://www.cityofwestfield.org/305/Adventure-Zone",
+        "lastVerified": "2026-01-12"
+      },
+      "incomplete": [
+        "dates"
+      ]
+    },
+    {
+      "id": "kamp-for-kids-westfield",
+      "name": "Kamp for Kids",
+      "organization": "Behavioral Health Network",
+      "location": {
+        "town": "Westfield",
+        "address": null,
+        "region": "Hampden",
+        "lat": 42.12054,
+        "lng": -72.74892,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Westfield, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 19
+      },
+      "dates": {
+        "weeks": [
+          "2026-07-06",
+          "2026-07-20",
+          "2026-08-03"
+        ],
+        "sessionLength": "2 weeks",
+        "hours": "9:00am-2:00pm",
+        "extendedCare": null,
+        "weeksPerSession": 2
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": null,
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://www.bhninc.org/kamp-kids"
+      },
+      "category": [
+        "special-needs",
+        "general"
+      ],
+      "description": "Fully inclusive summer camp serving children and young adults ages 3-22, with and without disabilities. Contact Anne Benoit at 413-562-5678.",
+      "source": {
+        "url": "https://www.bhninc.org/kamp-kids",
+        "lastVerified": "2026-05-05"
+      },
+      "incomplete": [
+        "cost"
+      ]
+    },
+    {
+      "id": "camp-howe",
+      "name": "Camp Howe",
+      "organization": "4-H Camp Howe",
+      "location": {
+        "town": "Goshen",
+        "address": "PO Box 326",
+        "region": "Hampshire",
+        "lat": 42.44175,
+        "lng": -72.80004,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "PO Box 326, Goshen, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 7,
+        "max": 17
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-21",
+          "2026-06-28",
+          "2026-07-05",
+          "2026-07-19",
+          "2026-07-26",
+          "2026-08-02"
+        ],
+        "sessionLength": "1-2 weeks",
+        "hours": "8:30am-5:30pm (day camp)",
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": 450,
+        "notes": "Day camp $450/week. Sleepaway: Juniors $695, Teens $725, Echo $1000. Two-week options available.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://www.camphowe.com/dates-rates"
+      },
+      "category": [
+        "outdoor",
+        "general",
+        "special-needs",
+        "overnight"
+      ],
+      "description": "Day and overnight camp with Echo program for youth with disabilities. About 140 campers per session. CIT program available. Contact: 413-549-3969.",
+      "source": {
+        "url": "https://www.camphowe.com/",
+        "lastVerified": "2026-01-12"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "pioneer-athletic-center-camps",
+      "name": "Pioneer Athletic Center Camps",
+      "organization": "Pioneer Athletic Center",
+      "location": {
+        "town": "East Longmeadow",
+        "address": null,
+        "region": "Hampden",
+        "lat": 42.06491,
+        "lng": -72.51293,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "East Longmeadow, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 4,
+        "max": 12
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": "1 week",
+        "hours": null,
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": null,
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://www.pioneerathleticcenter.com/camps/"
+      },
+      "category": [
+        "sports",
+        "general"
+      ],
+      "description": "Gymnastics and Ninja camps with themed weeks (Unicorn & Slime, Swiftie Week, Ninja Warrior). Rotating activities include gymnastics, ninja obstacles, and activity room.",
+      "source": {
+        "url": "https://www.pioneerathleticcenter.com/camps/",
+        "lastVerified": "2026-01-12"
+      },
+      "incomplete": [
+        "cost",
+        "dates",
+        "hours"
+      ]
+    },
+    {
+      "id": "pioneer-gymnastics-east-longmeadow",
+      "name": "Pioneer Gymnastics Camp",
+      "organization": "Pioneer Gymnastics",
+      "location": {
+        "town": "East Longmeadow",
+        "address": "21 Baldwin St",
+        "region": "Hampden",
+        "lat": 42.06375,
+        "lng": -72.51734,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "21 Baldwin St, East Longmeadow, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": null,
+        "hours": null,
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": null,
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://www.pioneergymnastics.com/"
+      },
+      "category": [
+        "sports"
+      ],
+      "description": "Premier gymnastics program since 1966. Offers dance, gymnastics, and taekwondo. Low student-to-teacher ratio with certified instructors. Contact: 413-525-1291.",
+      "source": {
+        "url": "https://www.pioneergymnastics.com/",
+        "lastVerified": "2026-01-12"
+      },
+      "incomplete": [
+        "ages",
+        "cost",
+        "dates",
+        "hours"
+      ]
+    },
+    {
+      "id": "western-ma-pioneers-soccer",
+      "name": "Western MA Pioneers Soccer Camp",
+      "organization": "Western MA Pioneers",
+      "location": {
+        "town": "Ludlow",
+        "address": "Lusitano Stadium",
+        "region": "Hampden",
+        "lat": 42.15791,
+        "lng": -72.46999,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "Lusitano Stadium, Ludlow, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 18
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": "varies",
+        "hours": "Full Day or Half Day options. Full Day includes morning training, lunch break 12-1pm, afternoon activities. Half Day through 12pm.",
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "30% off for Western United Pioneers players and Gremio Lusitano members",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://wmpioneers.com/camps/"
+      },
+      "category": [
+        "sports"
+      ],
+      "description": "Soccer camps for ages 5-12 (full day and half day) plus high school programs. Full day includes morning training and afternoon activities/scrimmages.",
+      "source": {
+        "url": "https://wmpioneers.com/camps/",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": [
+        "cost",
+        "dates"
+      ]
+    },
+    {
+      "id": "nike-girls-lacrosse-smith",
+      "name": "Nike Girls Lacrosse Camp",
+      "organization": "US Sports Camps / Smith College",
+      "location": {
+        "town": "Northampton",
+        "address": "Smith College",
+        "region": "Hampshire",
+        "lat": 42.31622,
+        "lng": -72.64039,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "Smith College, Northampton, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 10,
+        "max": 18
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": null,
+        "hours": null,
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "Extended overnight sessions available",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://www.ussportscamps.com/lacrosse/nike/girls-lacrosse-camp-williston-northampton-school"
+      },
+      "category": [
+        "sports"
+      ],
+      "description": "Intensive lacrosse training led by Nike Camp Director Stacey Freda. Moving to Smith College in 2026. Join priority list for updates.",
+      "source": {
+        "url": "https://www.ussportscamps.com/lacrosse/nike/girls-lacrosse-camp-williston-northampton-school",
+        "lastVerified": "2026-01-12"
+      },
+      "incomplete": [
+        "cost",
+        "dates",
+        "hours"
+      ]
+    },
+    {
+      "id": "bonnie-castle-riding-camp",
+      "name": "Bonnie Castle Riding Camp",
+      "organization": "Stoneleigh-Burnham School",
+      "location": {
+        "town": "Greenfield",
+        "address": "Stoneleigh-Burnham School",
+        "region": "Franklin",
+        "lat": 42.61569,
+        "lng": -72.58635,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "Stoneleigh-Burnham School, Greenfield, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 8,
+        "max": 16
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-21",
+          "2026-07-05",
+          "2026-07-19"
+        ],
+        "sessionLength": "2 weeks",
+        "weeksPerSession": 2
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "$3,950 per 2-week session ($500 deposit due at registration). Additional $700/session for horse boarding. Overnight residential program."
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://sbschool.org/summer-programs/bonnie-castle-riding-camp"
+      },
+      "category": [
+        "specialty",
+        "overnight"
+      ],
+      "description": "Overnight equestrian camp for intermediate/advanced riders. Ride twice daily (flat + jumping). 30+ years running. Hunters, jumpers, dressage, combined training.",
+      "source": {
+        "url": "https://sbschool.org/summer-programs/bonnie-castle-riding-camp",
+        "lastVerified": "2026-01-12"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "academy-of-music-youth",
+      "name": "Academy of Music Youth Productions",
+      "organization": "Academy of Music Theatre",
+      "location": {
+        "town": "Northampton",
+        "address": "274 Main St",
+        "region": "Hampshire",
+        "lat": 42.31772,
+        "lng": -72.63313,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "274 Main St, Northampton, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 6,
+        "max": 17
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": "seasonal productions",
+        "hours": "5:00pm-7:00pm (rehearsals)",
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "Year-round productions, not summer camp format",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://aomtheatre.com/youth-programs/"
+      },
+      "category": [
+        "performing-arts"
+      ],
+      "description": "Theater productions for ages 6-17 with rehearsals twice weekly. 2026: Frozen Jr (ages 9-16), Legally Blonde Jr (12-17), My Friend Pinocchio (6-10). Contact: education@aomtheatre.com.",
+      "source": {
+        "url": "https://aomtheatre.com/youth-programs/",
+        "lastVerified": "2026-01-12"
+      },
+      "incomplete": [
+        "cost",
+        "dates"
+      ]
+    },
+    {
+      "id": "amherst-rec-fun-in-the-sun-early-adventures",
+      "name": "Fun in the Sun: Early Adventures",
+      "organization": "Amherst Recreation Department",
+      "location": {
+        "town": "Amherst",
+        "address": "Amherst Regional Middle School",
+        "region": "Hampshire",
+        "lat": 42.38433,
+        "lng": -72.51099,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "Amherst Regional Middle School, Amherst, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 6
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-03",
+          "2026-08-10"
+        ],
+        "sessionLength": "1 week",
+        "hours": "8:30am-4:00pm",
+        "extendedCare": "Extended Day 4:00pm-5:00pm (additional fee)"
+      },
+      "cost": {
+        "perWeek": 280,
+        "notes": "$280/week (Early Adventures ages 5-6); $220 for July 4th week. Extended day (4-5pm) $30/week.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": "Mid-February",
+        "deadline": null,
+        "url": "https://secured.amherstma.gov/wbwsc/webtrac.wsc/splash.html"
+      },
+      "category": [
+        "general"
+      ],
+      "description": "Town-run day camp (Fun in the Sun) for younger kids. Activities include games, crafts, and outdoor play at Amherst Regional Middle School.",
+      "source": {
+        "url": "https://amherstmarec.org/3505/Summer-Day-Camps",
+        "lastVerified": "2026-06-11"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "amherst-rec-fun-in-the-sun-epic-explorers",
+      "name": "Fun in the Sun: Epic Explorers",
+      "organization": "Amherst Recreation Department",
+      "location": {
+        "town": "Amherst",
+        "address": "Amherst Regional Middle School",
+        "region": "Hampshire",
+        "lat": 42.38433,
+        "lng": -72.51099,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "Amherst Regional Middle School, Amherst, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 7,
+        "max": 11
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-03",
+          "2026-08-10"
+        ],
+        "sessionLength": "1 week",
+        "hours": "8:30am-4:00pm",
+        "extendedCare": "Extended Day 4:00pm-5:00pm (additional fee)"
+      },
+      "cost": {
+        "perWeek": 250,
+        "notes": "$250/week (Epic Explorers ages 7-11); $210 for July 4th week. Extended day (4-5pm) $30/week.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://secured.amherstma.gov/wbwsc/webtrac.wsc/splash.html"
+      },
+      "category": [
+        "general"
+      ],
+      "description": "Town-run day camp (Fun in the Sun) for older kids. Activities include sports, games, crafts, outdoor play, and themed weeks at Amherst Regional Middle School.",
+      "source": {
+        "url": "https://amherstmarec.org/3505/Summer-Day-Camps",
+        "lastVerified": "2026-06-11"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "easthampton-rec-camp-nonotuck",
+      "name": "Camp Nonotuck",
+      "organization": "Easthampton Parks & Recreation",
+      "location": {
+        "town": "Easthampton",
+        "address": "Nonotuck Park",
+        "region": "Hampshire",
+        "lat": 42.25347,
+        "lng": -72.66511,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "Nonotuck Park, Easthampton, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 6,
+        "max": 13
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-24",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-03",
+          "2026-08-10"
+        ],
+        "sessionLength": "1 week",
+        "hours": "9:00am-3:30pm",
+        "extendedCare": "Extended day 8:00am-4:00pm ($235/week)"
+      },
+      "cost": {
+        "perWeek": 210,
+        "notes": "$210/week regular (9am-3:30pm); $235/week extended (8am-4pm). Week 1 pro-rated (3 days $125, 4 days $170). 10% discount for full 8-week payment.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": "2026-04-28",
+        "deadline": null,
+        "url": "https://clubs.bluesombrero.com/easthamptonparksandrec"
+      },
+      "category": [
+        "general",
+        "outdoor"
+      ],
+      "description": "Weekly day camp at Nonotuck Park with Junior and Senior groups. Activities include outdoor play, games, crafts, and field trips.",
+      "source": {
+        "url": "https://easthamptonma.gov/172/Camp-Nonotuck-Summer-Day-Camp",
+        "lastVerified": "2026-06-11"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "belchertown-rec-summer-days",
+      "name": "Summer D.A.Y.S. Program",
+      "organization": "Belchertown Recreation Department",
+      "location": {
+        "town": "Belchertown",
+        "address": "Belchertown High School",
+        "region": "Hampshire",
+        "lat": 42.26601,
+        "lng": -72.41011,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "Belchertown High School, Belchertown, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 6,
+        "max": 13
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": "1 week",
+        "hours": "8:00am-4:00pm",
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "2026 rates not posted yet. 2025 was $150/week residents, $160/week non-residents.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://belchertownma.myrec.com/info/activities/program_details.aspx?ProgramID=29810"
+      },
+      "category": [
+        "general"
+      ],
+      "description": "Town recreation program for grades 1-7 with themed activities and field trips.",
+      "source": {
+        "url": "https://belchertownma.myrec.com/info/activities/program_details.aspx?ProgramID=29810",
+        "lastVerified": "2026-01-13"
+      },
+      "incomplete": [
+        "cost",
+        "dates"
+      ]
+    },
+    {
+      "id": "chicopee-rec-opee-summer-adventures",
+      "name": "OPEE Summer Adventures",
+      "organization": "Chicopee Parks & Recreation",
+      "location": {
+        "town": "Chicopee",
+        "address": null,
+        "region": "Hampden",
+        "lat": 42.14877,
+        "lng": -72.60711,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Chicopee, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 13
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": "1 week",
+        "hours": null,
+        "extendedCare": "Pre-program option starting 7:45am (additional fee)"
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "2026 rates not posted yet. Check registration portal for pricing.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": "2026-04-10",
+        "deadline": null,
+        "url": "https://chicopeema.myrec.com/info/activities/program_details.aspx?ProgramID=29871"
+      },
+      "category": [
+        "general"
+      ],
+      "description": "City-run summer day program. Registration and details in Chicopee Parks & Recreation portal.",
+      "source": {
+        "url": "https://chicopeema.myrec.com/info/activities/program_details.aspx?ProgramID=29871",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": [
+        "cost",
+        "dates",
+        "hours"
+      ]
+    },
+    {
+      "id": "springfield-parks-rec-summer-programs",
+      "name": "Springfield Parks & Recreation Summer Programs",
+      "organization": "City of Springfield Parks & Recreation",
+      "location": {
+        "town": "Springfield",
+        "address": null,
+        "region": "Hampden",
+        "lat": 42.10188,
+        "lng": -72.58867,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Springfield, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 6,
+        "max": 13
+      },
+      "dates": {
+        "weeks": [
+          "2026-07-01",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-03"
+        ],
+        "sessionLength": "Full summer program (Jul 1 - Aug 7)",
+        "hours": "8:30am-3:00pm",
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": 0,
+        "notes": "Free for Springfield families. Children must turn 6 by July 1, 2026 and may not turn 14 during the program.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://www.springfield-ma.gov/park/after-school"
+      },
+      "category": [
+        "general"
+      ],
+      "description": "Free city-run summer programs at four sites: Camp Star (all abilities), Kiley, Van Sickle, and Forest Park (ECOS). Academic enrichment, arts, fitness, and games, July 1 to August 7. Online registration required.",
+      "source": {
+        "url": "https://www.springfield-ma.gov/park/after-school",
+        "lastVerified": "2026-06-11"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "west-springfield-rec-tiny-tots",
+      "name": "Tiny Tots (Centrum)",
+      "organization": "West Springfield Park & Recreation",
+      "location": {
+        "town": "West Springfield",
+        "address": "West Springfield Middle School",
+        "region": "Hampden",
+        "lat": 42.1249,
+        "lng": -72.64665,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "West Springfield Middle School, West Springfield, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 4,
+        "max": 5
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-22",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27"
+        ],
+        "sessionLength": "1 week",
+        "hours": "9:00am-4:00pm",
+        "extendedCare": "Pre-camp 8:00am-9:00am, post-camp 4:00pm-5:00pm (additional fees)"
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "2026: $140/week West Springfield residents, $195/week non-residents for weeks 1 and 3–6; shortened week 2 (June 29–July 2, no July 3) $120 resident, $165 non-resident. Breakfast and lunch included.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": "March 14, 2026 (West Springfield residents); April 14, 2026 (non-residents), both 8:00am",
+        "deadline": null,
+        "url": "https://web1.myvscloud.com/wbwsc/mawestspringfieldwt.wsc/splash.html"
+      },
+      "category": [
+        "general"
+      ],
+      "description": "Town camp for ages 4-5 with crafts, science, nature, sports, swimming, and field trips.",
+      "source": {
+        "url": "https://www.townofwestspringfield.org/Community-Resources/Park-Recreation-Department/Summer-Day-Camps/Tiny-Tots",
+        "lastVerified": "2026-01-13"
+      },
+      "incomplete": [
+        "cost"
+      ]
+    },
+    {
+      "id": "west-springfield-rec-centrum-playground",
+      "name": "Centrum Playground",
+      "organization": "West Springfield Park & Recreation",
+      "location": {
+        "town": "West Springfield",
+        "address": "West Springfield Middle School",
+        "region": "Hampden",
+        "lat": 42.1249,
+        "lng": -72.64665,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "West Springfield Middle School, West Springfield, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 6,
+        "max": 12
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-22",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27"
+        ],
+        "sessionLength": "1 week",
+        "hours": "9:00am-4:00pm",
+        "extendedCare": "Pre-camp 8:00am-9:00am, post-camp 4:00pm-5:00pm (additional fees)"
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "2026: $140/week West Springfield residents, $195/week non-residents for weeks 1 and 3–6; shortened week 2 (June 29–July 2, no July 3) $120 resident, $165 non-resident. Breakfast and lunch included.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": "March 14, 2026 (West Springfield residents); April 14, 2026 (non-residents), both 8:00am",
+        "deadline": null,
+        "url": "https://web1.myvscloud.com/wbwsc/mawestspringfieldwt.wsc/splash.html"
+      },
+      "category": [
+        "general"
+      ],
+      "description": "Town day camp for ages 6-12 with arts & crafts, science, nature, sports, swimming, and field trips.",
+      "source": {
+        "url": "https://www.townofwestspringfield.org/Community-Resources/Park-Recreation-Department/Summer-Day-Camps/Camp-Centrum",
+        "lastVerified": "2026-01-13"
+      },
+      "incomplete": [
+        "cost"
+      ]
+    },
+    {
+      "id": "west-springfield-rec-step-teen",
+      "name": "Centrum S.T.E.P. (Teen Camp)",
+      "organization": "West Springfield Park & Recreation",
+      "location": {
+        "town": "West Springfield",
+        "address": "West Springfield Middle School",
+        "region": "Hampden",
+        "lat": 42.1249,
+        "lng": -72.64665,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "West Springfield Middle School, West Springfield, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 13,
+        "max": 15
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": "1 week",
+        "hours": "9:00am-4:00pm",
+        "extendedCare": "Pre-camp 8:00am-9:00am, post-camp 4:00pm-5:00pm (additional fees)"
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "2026 rates not posted. 2025 was $130/week residents, $185/week non-residents.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://web1.myvscloud.com/wbwsc/mawestspringfieldwt.wsc/splash.html"
+      },
+      "category": [
+        "general"
+      ],
+      "description": "Teen summer program with swimming, field trips, and leadership development.",
+      "source": {
+        "url": "https://www.townofwestspringfield.org/files/content/town/v/288/community-resources/park-recreation-department/summer-camps-booklet-2025-final.pdf",
+        "lastVerified": "2026-01-13"
+      },
+      "incomplete": [
+        "cost",
+        "dates"
+      ]
+    },
+    {
+      "id": "ymca-greater-springfield-camp-weber",
+      "name": "Camp Weber",
+      "organization": "YMCA of Greater Springfield",
+      "location": {
+        "town": "West Springfield",
+        "address": "Dewey Street",
+        "region": "Hampden",
+        "lat": 42.12559,
+        "lng": -72.66162,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "Dewey Street, West Springfield, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 6,
+        "max": 12
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": "1 week",
+        "hours": null,
+        "extendedCare": "Early Riser 6:00am-7:30am (additional fee)"
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "2025 was $245/session (members), $280 (non-members) + $15 maintenance fee. $50 deposit required. Transportation fee $90 if needed.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://springfieldy.org/camps/"
+      },
+      "category": [
+        "general",
+        "outdoor"
+      ],
+      "description": "YMCA day camp on wooded property with swimming and outdoor activities. Bus transportation available.",
+      "source": {
+        "url": "https://springfieldy.org/wp-content/uploads/2025/03/YGS_CampBrochure_2025_2026-_031325.pdf",
+        "lastVerified": "2026-01-13"
+      },
+      "incomplete": [
+        "cost",
+        "dates",
+        "hours"
+      ]
+    },
+    {
+      "id": "ymca-greater-springfield-stony-brook-acres",
+      "name": "Stony Brook Acres",
+      "organization": "YMCA of Greater Springfield",
+      "location": {
+        "town": "Wilbraham",
+        "address": "1004 Stony Hill Rd",
+        "region": "Hampden",
+        "lat": 42.106,
+        "lng": -72.45859,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "1004 Stony Hill Rd, Wilbraham, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 6,
+        "max": 12
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": "1 week",
+        "hours": null,
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "2025 was $245/session (members), $280 (non-members) + $15 maintenance fee. $50 deposit required.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://springfieldy.org/camps/"
+      },
+      "category": [
+        "general",
+        "outdoor"
+      ],
+      "description": "Outdoor YMCA day camp in Wilbraham with swimming, sports, nature, archery, and arts & crafts.",
+      "source": {
+        "url": "https://springfieldy.org/wp-content/uploads/2025/03/YGS_CampBrochure_2025_2026-_031325.pdf",
+        "lastVerified": "2026-01-13"
+      },
+      "incomplete": [
+        "cost",
+        "dates",
+        "hours"
+      ]
+    },
+    {
+      "id": "ymca-greater-springfield-fun-city",
+      "name": "Fun City Summer Day Program",
+      "organization": "YMCA of Greater Springfield",
+      "location": {
+        "town": "Springfield",
+        "address": "1500 Main St (YMCA Learning Center)",
+        "region": "Hampden",
+        "lat": 42.10344,
+        "lng": -72.59248,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "1500 Main St (YMCA Learning Center), Springfield, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 6,
+        "max": 12
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": "1 week",
+        "hours": null,
+        "extendedCare": "Early Riser 6:00am-7:30am (additional fee)"
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "2025 was $245/session (members), $280 (non-members) + $15 maintenance fee. $50 deposit required.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://springfieldy.org/camps/"
+      },
+      "category": [
+        "general"
+      ],
+      "description": "YMCA summer day program at Downtown Springfield Learning Center with indoor and outdoor activities.",
+      "source": {
+        "url": "https://springfieldy.org/wp-content/uploads/2025/03/YGS_CampBrochure_2025_2026-_031325.pdf",
+        "lastVerified": "2026-01-13"
+      },
+      "incomplete": [
+        "cost",
+        "dates",
+        "hours"
+      ]
+    },
+    {
+      "id": "ymca-greater-springfield-small-fry",
+      "name": "Small Fry Summer Day Program",
+      "organization": "YMCA of Greater Springfield",
+      "location": {
+        "town": "Springfield",
+        "address": "1500 Main St (YMCA Learning Center)",
+        "region": "Hampden",
+        "lat": 42.10344,
+        "lng": -72.59248,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "1500 Main St (YMCA Learning Center), Springfield, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 5
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": "1 week",
+        "hours": "8:00am-4:00pm",
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "2025 was $245/session (members), $280 (non-members) + $15 maintenance fee. $50 deposit required.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://springfieldy.org/camps/"
+      },
+      "category": [
+        "general"
+      ],
+      "description": "YMCA program for 5-year-olds entering kindergarten. Must be toilet trained. Includes games, science, sports, and arts & crafts.",
+      "source": {
+        "url": "https://springfieldy.org/wp-content/uploads/2025/03/YGS_CampBrochure_2025_2026-_031325.pdf",
+        "lastVerified": "2026-01-13"
+      },
+      "incomplete": [
+        "cost",
+        "dates"
+      ]
+    },
+    {
+      "id": "ymca-greater-springfield-teen-camp",
+      "name": "YMCA Teen Camp",
+      "organization": "YMCA of Greater Springfield",
+      "location": {
+        "town": "West Springfield",
+        "address": "Camp Weber / Stony Brook Acres",
+        "region": "Hampden",
+        "lat": 42.10524,
+        "lng": -72.62137,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Camp Weber / Stony Brook Acres, West Springfield, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 13,
+        "max": 15
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": "1 week",
+        "hours": null,
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "2025 was $120/session (members and non-members) + deposit/maintenance fees.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://springfieldy.org/camps/"
+      },
+      "category": [
+        "general",
+        "outdoor"
+      ],
+      "description": "Teen program with camp activities, field trips, and leadership development at Camp Weber and Stony Brook Acres.",
+      "source": {
+        "url": "https://springfieldy.org/wp-content/uploads/2025/03/YGS_CampBrochure_2025_2026-_031325.pdf",
+        "lastVerified": "2026-01-13"
+      },
+      "incomplete": [
+        "cost",
+        "dates",
+        "hours"
+      ]
+    },
+    {
+      "id": "ymca-westfield-camp-shepard",
+      "name": "Camp Shepard Day Camp",
+      "organization": "YMCA of Greater Westfield",
+      "location": {
+        "town": "Westfield",
+        "address": "370 Northwest Rd",
+        "region": "Hampden",
+        "lat": 42.12572,
+        "lng": -72.82203,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "370 Northwest Rd, Westfield, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 4,
+        "max": 14
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-29",
+          "2026-07-13",
+          "2026-07-27",
+          "2026-08-10"
+        ],
+        "sessionLength": "2-week sessions",
+        "hours": null,
+        "extendedCare": "Morning and afternoon extended care available",
+        "weeksPerSession": 2
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "Members $394-438/2-week session, Non-members $408-453/2-week session. $75 non-refundable deposit per session.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": "2026-02-16",
+        "deadline": null,
+        "url": "https://www.westfieldymca.org/camp-shepard/"
+      },
+      "category": [
+        "general",
+        "outdoor"
+      ],
+      "description": "Outdoor YMCA day camp on 155+ acres of woodlands in Westfield.",
+      "source": {
+        "url": "https://www.westfieldymca.org/camp-shepard/",
+        "lastVerified": "2026-05-05"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "montague-parks-rec-summer-camp",
+      "name": "Montague Summer Camp",
+      "organization": "Montague Parks & Recreation",
+      "location": {
+        "town": "Montague",
+        "address": null,
+        "region": "Franklin",
+        "lat": 42.59012,
+        "lng": -72.54973,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Montague, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 12
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-03",
+          "2026-08-10"
+        ],
+        "sessionLength": "1 week",
+        "hours": null,
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": 110,
+        "notes": "$110/week residents, $125/week non-residents. Family discounts available. Registration opened March 23 (residents), April 21 (non-residents).",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": "2026-03-23",
+        "deadline": null,
+        "url": "https://montagueparksrec.com/p/1029/Summer-Camp"
+      },
+      "category": [
+        "general"
+      ],
+      "description": "Town-run summer camp for elementary-age kids.",
+      "source": {
+        "url": "https://montagueparksrec.com/p/1029/Summer-Camp",
+        "lastVerified": "2026-06-11"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "montessori-school-northampton-summer",
+      "name": "Montessori School of Northampton Summer Programs",
+      "organization": "Montessori School of Northampton",
+      "location": {
+        "town": "Northampton",
+        "address": "51 Bates Street",
+        "region": "Hampshire",
+        "lat": 42.33143,
+        "lng": -72.62697,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "51 Bates Street, Northampton, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 3,
+        "max": 12
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-22",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-10"
+        ],
+        "sessionLength": "1 week",
+        "hours": null,
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "Various programs available. Contact for 2026 pricing.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": "Rolling admission",
+        "deadline": null,
+        "url": "https://msn.campintouch.com/ui/unrestricted/pricing/DatesAndRates"
+      },
+      "category": [
+        "general",
+        "arts",
+        "stem"
+      ],
+      "description": "Montessori-inspired summer programs for ages 18 months to 14 years. Theme-based sessions include LEGO Engineering, art classes, camping & foraging. Toddler, Preschool, Elementary, and Middle School tracks available.",
+      "source": {
+        "url": "https://northamptonmontessori.org/programs/",
+        "lastVerified": "2026-05-05"
+      },
+      "incomplete": [
+        "cost",
+        "hours"
+      ]
+    },
+    {
+      "id": "cushman-scott-summer",
+      "name": "Cushman Scott Summer Program",
+      "organization": "Cushman Scott Children's Center",
+      "location": {
+        "town": "Northampton",
+        "address": null,
+        "region": "Hampshire",
+        "lat": 42.3179,
+        "lng": -72.6311,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Northampton, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 1,
+        "max": 6
+      },
+      "dates": {
+        "weeks": [
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-03",
+          "2026-08-10"
+        ],
+        "sessionLength": "5 weeks",
+        "hours": "Until 1:00pm, 3:30pm, or 4:30pm (flexible)",
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "Flexible enrollment - minimum 3 days/week",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": "Early 2026",
+        "deadline": null,
+        "url": "https://www.cushmanscott.org/summer-program"
+      },
+      "category": [
+        "general"
+      ],
+      "description": "Five-week summer program starting second week of July for children ages 15 months to 5.9 years. Outdoor play, water play, nature trips. Minimum 3 days/week enrollment.",
+      "source": {
+        "url": "https://www.cushmanscott.org/summer-program",
+        "lastVerified": "2026-05-05"
+      },
+      "incomplete": [
+        "cost",
+        "weeks"
+      ]
+    },
+    {
+      "id": "childrens-ballet-movement-summer",
+      "name": "Children's Ballet & Movement Summer Camp",
+      "organization": "The Children's Ballet & Movement Co.",
+      "location": {
+        "town": "Hadley",
+        "address": "47 East Street",
+        "region": "Hampshire",
+        "lat": 42.3469,
+        "lng": -72.58226,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "47 East Street, Hadley, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 3,
+        "max": 12
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-27",
+          "2026-08-03",
+          "2026-08-10",
+          "2026-08-17"
+        ],
+        "sessionLength": "1 week",
+        "hours": null,
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "Payment plans available. No refunds policy.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": "January 2026",
+        "deadline": null,
+        "url": "http://www.childrensballetmovement.com/summercamp"
+      },
+      "category": [
+        "performing-arts",
+        "arts"
+      ],
+      "description": "Dance camp offering a variety of styles in a nurturing environment. Students learn fundamentals of movement including ballet and creative dance. Monthly payment plans available upon request.",
+      "source": {
+        "url": "http://www.childrensballetmovement.com/summercamp",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": [
+        "cost",
+        "hours"
+      ]
+    },
+    {
+      "id": "bement-day-camp",
+      "name": "Bement Day Camp",
+      "organization": "The Bement School",
+      "location": {
+        "town": "Deerfield",
+        "address": "94 Old Main St",
+        "region": "Franklin",
+        "lat": 42.54813,
+        "lng": -72.60381,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "94 Old Main St, Deerfield, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 15
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-15",
+          "2026-06-22",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-08-03"
+        ],
+        "sessionLength": "1 week",
+        "hours": "9:00am-3:30pm",
+        "extendedCare": "Before care 8:00-9:00am, After care 3:30-4:30pm"
+      },
+      "cost": {
+        "perWeek": 470,
+        "notes": "Includes lunch. $50 off per session if paid by March 2. Register 6 weeks get 7th free.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": "2026-01-23",
+        "deadline": null,
+        "url": "https://www.bement.org/community/summer-programs/summer-camp"
+      },
+      "category": [
+        "general",
+        "outdoor"
+      ],
+      "description": "Day camp on beautiful 30-acre campus for grades K-9. Jr Day Camp for K-3, Day Camp for grades 4-9. Activities include swimming, sports, arts, and outdoor adventures. Nut-free lunch included.",
+      "source": {
+        "url": "https://www.bement.org/community/summer-programs",
+        "lastVerified": "2026-01-13"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "bement-enrichment-camps",
+      "name": "Bement Enrichment Camps",
+      "organization": "The Bement School",
+      "location": {
+        "town": "Deerfield",
+        "address": "94 Old Main St",
+        "region": "Franklin",
+        "lat": 42.54813,
+        "lng": -72.60381,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "94 Old Main St, Deerfield, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 14
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-15",
+          "2026-06-22",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-03"
+        ]
+      },
+      "cost": {
+        "perWeek": 500,
+        "notes": "CIT Camp $500, PE Games $350, Visual Arts $500, Mountain Biking $1000",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": "2026-01-23",
+        "deadline": null,
+        "url": "https://www.bement.org/community/summer-programs/enrichmentcamps"
+      },
+      "category": [
+        "specialty",
+        "sports",
+        "arts"
+      ],
+      "description": "Specialty camps including CIT training (CPR/First Aid certification), PE Games, Visual Arts, Band Camp, and Mountain Biking. Various age ranges by program.",
+      "source": {
+        "url": "https://www.bement.org/community/summer-programs/enrichmentcamps",
+        "lastVerified": "2026-01-13"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "hilltown-sleddogs-camp",
+      "name": "Hilltown Sleddogs Summer Camp",
+      "organization": "Hilltown Sleddogs",
+      "location": {
+        "town": "Chesterfield",
+        "address": "27 Mt Rd, West Chesterfield",
+        "region": "Hampshire",
+        "lat": 42.41201,
+        "lng": -72.87625,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "27 Mt Rd, West Chesterfield, Chesterfield, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 8,
+        "max": 16
+      },
+      "dates": {
+        "weeks": [
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-10",
+          "2026-08-17",
+          "2026-08-24"
+        ],
+        "sessionLength": "weekly",
+        "hours": "9am-3pm (Thursdays 9am-7pm on BBQ weeks)",
+        "extendedCare": "Overnight options available"
+      },
+      "cost": {
+        "perWeek": 525,
+        "notes": "Jul 6-10 $525, Jul 13-31 $575/week, Aug 10-21 $575/week, Aug 24-25 2-day $225",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": "Early 2026",
+        "deadline": null,
+        "url": "https://www.hilltownsleddogs.com/camps"
+      },
+      "category": [
+        "outdoor",
+        "adventure",
+        "specialty"
+      ],
+      "description": "Unique sled dog camp! Kids choose an Alaskan Husky for the week and learn to care for and train sled dogs. Activities include mushing, scootering, biking with dogs, swimming. Overnight camp includes wilderness skills and campfire activities.",
+      "source": {
+        "url": "https://www.hilltownsleddogs.com/camps",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "forest-park-zoo-camp",
+      "name": "Forest Park Zoo Camp",
+      "organization": "The Zoo in Forest Park",
+      "location": {
+        "town": "Springfield",
+        "address": "293 Sumner Ave",
+        "region": "Hampden",
+        "lat": 42.08468,
+        "lng": -72.56528,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "293 Sumner Ave, Springfield, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 6,
+        "max": 13
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-22",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-03",
+          "2026-08-10",
+          "2026-08-17"
+        ],
+        "sessionLength": "weekly",
+        "hours": "9am-4pm (before-care from 8am available)",
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": 340,
+        "notes": "Non-member $340/week; member $315/week; before-care $12/day",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://www.forestparkzoo.org/zoo-camp"
+      },
+      "category": [
+        "outdoor",
+        "stem"
+      ],
+      "description": "Zoo camp for ages 6-13 to explore nature, discover wildlife and meet exotic creatures. Educational programs at the Zoo in Forest Park, a 735-acre woodland park.",
+      "source": {
+        "url": "https://www.forestparkzoo.org/",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": [
+        "registration"
+      ]
+    },
+    {
+      "id": "stoneleigh-burnham-horsemanship",
+      "name": "Stoneleigh-Burnham Horsemanship Camp",
+      "organization": "Stoneleigh-Burnham School",
+      "location": {
+        "town": "Greenfield",
+        "address": "574 Bernardston Road",
+        "region": "Franklin",
+        "lat": 42.61249,
+        "lng": -72.58261,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "574 Bernardston Road, Greenfield, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 9,
+        "max": 12
+      },
+      "dates": {
+        "weeks": [
+          "2026-08-03"
+        ],
+        "sessionLength": "1 week",
+        "hours": "8:00am-4:00pm",
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": 625,
+        "notes": "$625/week ($200 deposit due at registration).",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://sbschool.org/summer-programs/horsemanship-day-camp"
+      },
+      "category": [
+        "specialty",
+        "outdoor"
+      ],
+      "description": "Coed horsemanship day camp for beginner riders ages 9-12. Learn grooming, handling, tacking, feeding and beginner riding skills on beautiful 100-acre campus.",
+      "source": {
+        "url": "https://sbschool.org/summer-programs",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "stoneleigh-burnham-sports",
+      "name": "Stoneleigh-Burnham Sports Camp",
+      "organization": "Stoneleigh-Burnham School",
+      "location": {
+        "town": "Greenfield",
+        "address": "574 Bernardston Road",
+        "region": "Franklin",
+        "lat": 42.61249,
+        "lng": -72.58261,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "574 Bernardston Road, Greenfield, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 6,
+        "max": 14
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": "1 week",
+        "hours": null,
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "Contact school for 2026 pricing",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://sbschool.org/summer-programs/sports-camp"
+      },
+      "category": [
+        "sports",
+        "aquatics"
+      ],
+      "description": "Coed sports camp with swimming in outdoor pool, soccer, basketball, handball, plus indoor and outdoor games. Perfect for active campers who enjoy variety.",
+      "source": {
+        "url": "https://sbschool.org/summer-programs",
+        "lastVerified": "2026-01-13"
+      },
+      "incomplete": [
+        "cost",
+        "hours",
+        "weeks",
+        "registration"
+      ]
+    },
+    {
+      "id": "camp-wilder-adventure",
+      "name": "Camp Wilder Adventure Camps",
+      "organization": "Camp Wilder",
+      "location": {
+        "town": "Southampton",
+        "address": "19 Rattle Hill Rd",
+        "region": "Hampshire",
+        "lat": 42.24775,
+        "lng": -72.73094,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "19 Rattle Hill Rd, Southampton, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 15
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": "1 week",
+        "hours": null,
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "Contact for 2026 pricing",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://www.campwilder.com/"
+      },
+      "category": [
+        "outdoor",
+        "adventure"
+      ],
+      "description": "Adventure day camps in Southampton with outdoor activities and nature exploration.",
+      "source": {
+        "url": "https://springfield.macaronikid.com/",
+        "lastVerified": "2026-01-13"
+      },
+      "incomplete": [
+        "cost",
+        "hours",
+        "weeks",
+        "registration"
+      ]
+    },
+    {
+      "id": "springfield-museums-camp",
+      "name": "Springfield Museums Camp",
+      "organization": "Springfield Museums",
+      "location": {
+        "town": "Springfield",
+        "address": "21 Edwards St",
+        "region": "Hampden",
+        "lat": 42.10437,
+        "lng": -72.58706,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "21 Edwards St, Springfield, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 12
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": "1 week",
+        "hours": null,
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "Contact for 2026 pricing",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://springfieldmuseums.org/"
+      },
+      "category": [
+        "arts",
+        "stem",
+        "academic"
+      ],
+      "description": "Summer camps at the Springfield Museums complex featuring art, science, and history activities. Home to the Dr. Seuss Museum and other world-class exhibits.",
+      "source": {
+        "url": "https://springfield.macaronikid.com/",
+        "lastVerified": "2026-01-13"
+      },
+      "incomplete": [
+        "cost",
+        "hours",
+        "weeks",
+        "registration"
+      ]
+    },
+    {
+      "id": "stony-brook-acres-camp",
+      "name": "Stony Brook Acres Camp",
+      "organization": "Stony Brook Acres",
+      "location": {
+        "town": "Wilbraham",
+        "address": "1004 Stony Hill Road",
+        "region": "Hampden",
+        "lat": 42.106,
+        "lng": -72.45859,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "1004 Stony Hill Road, Wilbraham, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 14
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": "1 week",
+        "hours": null,
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "Contact for 2026 pricing",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://stonybrookacres.com/"
+      },
+      "category": [
+        "outdoor",
+        "general"
+      ],
+      "description": "Day camp in Wilbraham offering outdoor activities and summer fun.",
+      "source": {
+        "url": "https://springfield.macaronikid.com/",
+        "lastVerified": "2026-01-13"
+      },
+      "incomplete": [
+        "cost",
+        "hours",
+        "weeks",
+        "registration"
+      ]
+    },
+    {
+      "id": "miss-leticia-music-camp",
+      "name": "Miss Leticia Music Camp",
+      "organization": "Miss Leticia Music",
+      "location": {
+        "town": "Amherst",
+        "address": "41 Blue Hills Road",
+        "region": "Hampshire",
+        "lat": 42.37335,
+        "lng": -72.52867,
+        "geo": {
+          "precision": "street",
+          "approximate": true,
+          "source": "geocoder",
+          "query": "41 Blue Hills Road, Amherst, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 6,
+        "max": null
+      },
+      "dates": {
+        "weeks": [
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20"
+        ],
+        "sessionLength": "1 week",
+        "hours": "8:45am-3:00pm",
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": 450,
+        "notes": "$450/week. Payment plans available. Daily snack included; campers bring lunch. Friday recital 2-3pm.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://missleticia.com/registration"
+      },
+      "category": [
+        "performing-arts",
+        "arts"
+      ],
+      "description": "Music-focused summer camp offering instrument lessons, songwriting, and creative musical exploration for young musicians.",
+      "notes": "Songwriting week requires age 11+. Other weeks for ages 6+.",
+      "source": {
+        "url": "https://www.missleticia.com/summer-camp",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "wolf-tree-programs",
+      "name": "Wolf Tree Programs Summer Day Camp",
+      "organization": "Wolf Tree Programs",
+      "location": {
+        "town": "Montague",
+        "address": null,
+        "region": "Franklin",
+        "lat": 42.59012,
+        "lng": -72.54973,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Montague, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 7,
+        "max": 12
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-22",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27"
+        ],
+        "sessionLength": "1 week",
+        "hours": "9:00am-3:00pm",
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": 395,
+        "notes": "$395 per week. Scholarship funds available for those in financial need.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": "Rolling admission",
+        "deadline": null,
+        "url": "https://campscui.active.com/orgs/WolfTreeProgramsLLC"
+      },
+      "category": [
+        "outdoor",
+        "adventure"
+      ],
+      "description": "Outdoor adventure camp emphasizing nature exploration and wilderness skills. Activities include rope making, fire safety, shelter building, wildlife tracking, and flora identification. Unstructured, land-based learning in small groups of 12. Scholarships available.",
+      "source": {
+        "url": "https://wolftreema.com/summer-camp/",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "glover-piano-studio-summer",
+      "name": "Summer @ Glover Piano Studio",
+      "organization": "Glover Piano Studio",
+      "location": {
+        "town": "South Deerfield",
+        "address": "265 Greenfield Road, Ste 1",
+        "region": "Franklin",
+        "lat": 42.50712,
+        "lng": -72.60572,
+        "geo": {
+          "precision": "street",
+          "approximate": true,
+          "source": "geocoder",
+          "query": "265 Greenfield Road, Ste 1, South Deerfield, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 4,
+        "max": 13
+      },
+      "dates": {
+        "hours": "Full Day 9:00am-3:00pm, Half Day 9:00am-12:00pm"
+      },
+      "cost": {
+        "perWeek": 400,
+        "notes": "Full Day $400/week, Half Day $250/week. Not all weeks offer both options."
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://www.gloverpianostudio.com/summer"
+      },
+      "category": [
+        "performing-arts"
+      ],
+      "description": "Piano-focused summer camp for ages 4-13 with themed weekly programs including Musical STEM, Emotions Potions, Music & Arts, Keys for Kids, and Music Mind Games. Activities include music theory games, arts and crafts, outdoor play, duets and ensembles. Beginners through early intermediate welcome.",
+      "source": {
+        "url": "https://www.gloverpianostudio.com/summer",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "jaduke-center-summer",
+      "name": "Ja'Duke Center Summer Workshops",
+      "organization": "Ja'Duke Center for the Performing Arts",
+      "location": {
+        "town": "Turners Falls",
+        "address": null,
+        "region": "Franklin",
+        "lat": 42.60831,
+        "lng": -72.55679,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Turners Falls, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": null,
+        "hours": null,
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": null,
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://www.jadukecenter.com"
+      },
+      "category": [
+        "performing-arts"
+      ],
+      "description": "Performing arts workshops at Ja'Duke Center for the Performing Arts in Turners Falls, covering singing, dancing, and acting.",
+      "source": {
+        "url": "https://www.jadukecenter.com",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": [
+        "ages",
+        "cost",
+        "dates",
+        "hours",
+        "registration"
+      ]
+    },
+    {
+      "id": "ima-goshen-rock-camp",
+      "name": "Institute for the Musical Arts Summer Programs",
+      "organization": "The Institute for the Musical Arts",
+      "location": {
+        "town": "Goshen",
+        "address": null,
+        "region": "Hampshire",
+        "lat": 42.44175,
+        "lng": -72.80004,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Goshen, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 9,
+        "max": 18
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": "5 days (Explore Rock) or 10 days (Teen Performance)",
+        "hours": null,
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "Contact for 2026 pricing.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://ima.org"
+      },
+      "category": [
+        "performing-arts",
+        "specialty"
+      ],
+      "description": "Rock and roll summer programs for girls and young women at a working farm and recording studio in Goshen. Explore Rock (ages 9-12) is a 5-day residential preteen program. Teen Performance Program (ages 13-18) runs 10 days in July. Participants explore instruments, songwriting, and performance with veteran musicians.",
+      "source": {
+        "url": "https://ima.org",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": [
+        "cost",
+        "dates",
+        "hours",
+        "registration"
+      ]
+    },
+    {
+      "id": "necca-circus-camp",
+      "name": "NECCA Youth Circus Camps",
+      "organization": "New England Center for Circus Arts",
+      "location": {
+        "town": "Brattleboro",
+        "address": "10 Town Crier Drive",
+        "region": null,
+        "lat": 42.87091,
+        "lng": -72.55723,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "10 Town Crier Drive, Brattleboro, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 3,
+        "max": 17
+      },
+      "dates": {
+        "weeks": [
+          "2026-07-06",
+          "2026-07-13",
+          "2026-08-03"
+        ],
+        "sessionLength": "1 week",
+        "hours": "Full day",
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": 425,
+        "notes": "Full Day (ages 5-17): $85/day (~$425/week). Half Day (ages 3-5): $65/day. Advanced Performance Camp also offered July 6-10.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://necenterforcircusarts.org/youth-camps/"
+      },
+      "category": [
+        "performing-arts",
+        "adventure",
+        "specialty"
+      ],
+      "description": "Weekly youth circus camps in Brattleboro, VT (~45 min from Amherst) exploring aerials, acrobatics, juggling, clowning, trampoline, and more. Builds balance, dexterity, teamwork, and confidence. Advanced Performance Camp available for experienced campers.",
+      "source": {
+        "url": "https://necenterforcircusarts.org/youth-camps/",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "pvs-summer-workshops",
+      "name": "Pioneer Valley Symphony Summer Performing Arts Workshops",
+      "organization": "Pioneer Valley Symphony",
+      "location": {
+        "town": "Greenfield",
+        "address": "Greenfield High School, 21 Barr Ave",
+        "region": "Franklin",
+        "lat": 42.60535,
+        "lng": -72.59491,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "Greenfield High School, 21 Barr Ave, Greenfield, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "dates": {
+        "weeks": [
+          "2026-07-20",
+          "2026-07-27"
+        ],
+        "sessionLength": "1 week",
+        "hours": "9:00am-4:00pm",
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "Sliding scale. Free breakfast and lunch provided. Registration closes July 1, 2026.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": null,
+        "deadline": "2026-07-01",
+        "url": "https://www.pvsoc.org/summer"
+      },
+      "category": [
+        "performing-arts",
+        "arts"
+      ],
+      "description": "Week-long performing arts workshops in Greenfield with morning (9am-12pm) or full-day (9am-4pm) options. Afternoon adds supervised free play and unstructured arts and music activities. Sliding scale tuition with financial aid available.",
+      "source": {
+        "url": "https://www.pvsoc.org/summer",
+        "lastVerified": "2026-05-05"
+      },
+      "incomplete": [
+        "ages",
+        "cost"
+      ]
+    },
+    {
+      "id": "art-in-motion-easthampton",
+      "name": "Art In Motion Immersive Arts Program",
+      "organization": "Art In Motion",
+      "location": {
+        "town": "Easthampton",
+        "address": "Keystone Mill",
+        "region": "Hampshire",
+        "lat": 42.27088,
+        "lng": -72.67196,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Keystone Mill, Easthampton, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 13
+      },
+      "dates": {
+        "weeks": [
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-27",
+          "2026-08-10"
+        ],
+        "sessionLength": "1 week",
+        "hours": "9am-12:30pm (ages 5-7), 9am-3pm (ages 10-14)",
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": 475,
+        "notes": "$275/week (half-day ages 5-7); $475/week (full-day programs). $100 deposit at registration.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://artinmotion413.com/summer/"
+      },
+      "category": [
+        "performing-arts",
+        "arts"
+      ],
+      "description": "Immersive dance and arts summer camp at Keystone Mill in Easthampton. Themed weeks with creative crafts and Friday performances for ages 5-13. Professional sprung-floor dance studio facilities.",
+      "source": {
+        "url": "https://artinmotion413.com/summer/",
+        "lastVerified": "2026-05-05"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "camp-lion-knoll",
+      "name": "Camp Lion Knoll",
+      "organization": "The Learning Knoll / Girls Club of Greenfield",
+      "location": {
+        "town": "Greenfield",
+        "address": "77 Oak Hill Road",
+        "region": "Franklin",
+        "lat": 42.64826,
+        "lng": -72.59985,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "77 Oak Hill Road, Greenfield, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 12
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-22",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-03",
+          "2026-08-10"
+        ],
+        "sessionLength": "1 week",
+        "hours": null,
+        "extendedCare": "Before and after care available (email nhurlburt@thelearningknoll.org)"
+      },
+      "cost": {
+        "perWeek": 250,
+        "notes": "$250/week. Early enrollment discount: $25/week off with deposit in March/April. Financial aid forms available.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": null,
+        "deadline": "2026-06-01",
+        "url": "https://thelearningknoll.org/p/20/Registration"
+      },
+      "category": [
+        "outdoor",
+        "general"
+      ],
+      "description": "Day camp on 40 acres of open fields and pine forests in Leyden. Activities include swimming, nature exploration, theatre, music, arts and crafts, and special events. Established 1958.",
+      "source": {
+        "url": "https://thelearningknoll.org/p/19/Camp-Lion-Knoll",
+        "lastVerified": "2026-06-11"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "ncmc-summer-programs",
+      "name": "NCMC Summer Music Programs",
+      "organization": "Northampton Community Music Center",
+      "location": {
+        "town": "Northampton",
+        "address": "139 South Street",
+        "region": "Hampshire",
+        "lat": 42.31244,
+        "lng": -72.63397,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "139 South Street, Northampton, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": null,
+        "hours": null,
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "Contact for 2026 pricing.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://www.ncmc.net/summer"
+      },
+      "category": [
+        "performing-arts"
+      ],
+      "description": "Summer music programs at Northampton Community Music Center offering group classes, camps, and music instruction for all ages.",
+      "source": {
+        "url": "https://www.ncmc.net/summer",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": [
+        "ages",
+        "cost",
+        "dates",
+        "hours",
+        "registration"
+      ]
+    },
+    {
+      "id": "dungeon-delvers-summer-series",
+      "name": "Dungeon Delvers Summer Series",
+      "organization": "Dungeon Delvers",
+      "location": {
+        "town": "Sunderland",
+        "address": "North Star Self-Directed Learning for Teens",
+        "region": "Franklin",
+        "lat": 42.46369,
+        "lng": -72.58056,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "North Star Self-Directed Learning for Teens, Sunderland, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 10,
+        "max": 18
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-22",
+          "2026-06-29",
+          "2026-07-06"
+        ],
+        "sessionLength": "weekly",
+        "hours": null,
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "Early bird discount: $50 off when registering before March 1. Each age group has its own week: ages 16-18 (June 22-26), ages 13-15 (June 29-July 3), ages 10-12 (July 6-10).",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://www.dungeondelversma.com/"
+      },
+      "category": [
+        "specialty",
+        "academic"
+      ],
+      "description": "Dungeons & Dragons summer series for ages 10-18, with each age group attending their own dedicated week. Programs include Epic Adventures (overcome monsters and traps) and Dungeon Master Academy (learn to create and run your own adventures). No prior experience or equipment needed.",
+      "source": {
+        "url": "https://www.dungeondelversma.com/",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": [
+        "cost",
+        "hours"
+      ]
+    },
+    {
+      "id": "camp-macduffie",
+      "name": "Camp MacDuffie Summer Camp",
+      "organization": "The MacDuffie School",
+      "location": {
+        "town": "Granby",
+        "address": "1 Ames Rd",
+        "region": "Hampshire",
+        "lat": 42.25702,
+        "lng": -72.51648,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "1 Ames Rd, Granby, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 6,
+        "max": 14
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-03",
+          "2026-08-10"
+        ],
+        "sessionLength": "1 week",
+        "hours": "9:00am-3:00pm",
+        "extendedCare": "Morning care 7:30-8:45am ($70/week), Afternoon care 3:00-4:45pm ($70/week), Both ($115/week)"
+      },
+      "cost": {
+        "perWeek": 350,
+        "notes": "$350/week. Includes lunch by SAGE Dining Services and afternoon field trips. One-time $25 annual ACTIVE registration fee.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": "Thursday before each session",
+        "url": "https://campscui.active.com/orgs/TheMacDuffieSchool?orglink=camps-registration"
+      },
+      "category": [
+        "arts",
+        "sports",
+        "stem",
+        "general"
+      ],
+      "description": "Full-day summer camp at The MacDuffie School with weekly programs in theater/drama, visual arts, culinary arts, dance, sports, animation, and science. Lunch included. Friday performances and gallery exhibitions. Before and after care available.",
+      "source": {
+        "url": "https://macduffie.org/summer-camp",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "pic-kids-summer",
+      "name": "PIC Kids Summer",
+      "organization": "Play Incubation Collective",
+      "location": {
+        "town": "Florence",
+        "address": "Bombyx Center, 130 Pine Street",
+        "region": "Hampshire",
+        "lat": 42.33557,
+        "lng": -72.67195,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Bombyx Center, 130 Pine Street, Florence, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 7,
+        "max": 15
+      },
+      "dates": {
+        "weeks": [
+          "2026-07-21",
+          "2026-07-28",
+          "2026-08-04",
+          "2026-08-11"
+        ],
+        "sessionLength": "weekly",
+        "hours": "9am-3pm",
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": 350,
+        "notes": "Contact for 2026 pricing.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://www.playincubation.org/pickids"
+      },
+      "category": [
+        "performing-arts",
+        "arts"
+      ],
+      "description": "Weekly arts camp for rising 2nd-9th graders at Bombyx Center in Florence. Each themed week explores theater, movement, and visual art, culminating in a Friday sharing at 2:30pm. Limited to 14 participants with approximately 1:4 instructor ratio.",
+      "source": {
+        "url": "https://www.playincubation.org/pickids",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "ohana-performing-arts-summer",
+      "name": "Summer at Ohana School of Performing Arts",
+      "organization": "Ohana School of Performing Arts",
+      "location": {
+        "town": "Chicopee",
+        "address": null,
+        "region": "Hampden",
+        "lat": 42.14877,
+        "lng": -72.60711,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Chicopee, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 3,
+        "max": 12
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": "1 week",
+        "hours": "Full Day 8:30am-4:00pm, Half Day 8:30am-12:00pm or 12:30pm-4:00pm",
+        "extendedCare": "Early drop-off 7:30am, late pickup until 5:00pm (additional fee)"
+      },
+      "cost": {
+        "perWeek": 400,
+        "notes": "Full Day $400-450/week, Half Day $215-285/week. Daily rates: $95 full day, $55 half day. Sibling/multi-program discounts available.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://ohanaperformingarts.com/"
+      },
+      "category": [
+        "performing-arts",
+        "arts"
+      ],
+      "description": "Performing arts summer camp for ages 3-12 with themed activities, crafts, and team-building. Programs include Standard Camps, Summer Intensive, Clubhouse Experience, and Camp Broadway. Flexible half-day and full-day scheduling.",
+      "source": {
+        "url": "https://ohanaperformingarts.com/",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": [
+        "dates",
+        "registration"
+      ]
+    },
+    {
+      "id": "girl-scout-camp-lewis-perkins",
+      "name": "Girl Scout Camp Lewis Perkins",
+      "organization": "Girl Scouts of Central and Western Massachusetts",
+      "location": {
+        "town": "South Hadley",
+        "address": null,
+        "region": "Hampshire",
+        "lat": 42.25914,
+        "lng": -72.57513,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "South Hadley, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 6,
+        "max": 14
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": "1 week",
+        "hours": "9:00am-4:30pm",
+        "extendedCare": "Thursday evening option: dinner and programs, pickup at 8:00pm"
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "$75 deposit required. Non-members add $55 (includes GSCWM membership through September 2026). Campers bring own lunch. Open to all girls, no prior Girl Scout experience needed.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": "2026-01-14",
+        "deadline": null,
+        "url": "https://www.gscwm.org/SummerCamp"
+      },
+      "category": [
+        "outdoor",
+        "general"
+      ],
+      "description": "ACA-accredited Girl Scout day camp with swimming, archery, nature art, campfire building, gaga pit, and teambuilding. Weekly themed sessions for girls entering grades 1-8. Located near South Hadley with fields, woodlands, and trails.",
+      "source": {
+        "url": "https://www.gscwm.org/SummerCamp",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": [
+        "cost",
+        "dates"
+      ]
+    },
+    {
+      "id": "artplay-northampton",
+      "name": "ArtPlay Summer Camp",
+      "organization": "Northampton Center for the Arts",
+      "location": {
+        "town": "Northampton",
+        "address": null,
+        "region": "Hampshire",
+        "lat": 42.3179,
+        "lng": -72.6311,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Northampton, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 6,
+        "max": 12
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-22",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27"
+        ],
+        "sessionLength": "1 week",
+        "hours": "9:00am-4:00pm",
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": 325,
+        "notes": "$325-400/week sliding scale. Financial aid available through Community Fund.",
+        "financialAid": true
+      },
+      "registration": {
+        "opens": "2026-01-01",
+        "deadline": null,
+        "url": "mailto:programs@nohoarts.org"
+      },
+      "category": [
+        "arts",
+        "performing-arts"
+      ],
+      "description": "Interdisciplinary arts camp connecting youth ages 6-12 to local teaching artists. Explore dance, music, drama, visual arts, and collaborative play. Limited to 15 participants per session.",
+      "source": {
+        "url": "https://www.nohoarts.org/artplay",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "academy-at-charlemont-summer",
+      "name": "Academy at Charlemont Summer Programs",
+      "organization": "The Academy at Charlemont",
+      "location": {
+        "town": "Charlemont",
+        "address": null,
+        "region": "Franklin",
+        "lat": 42.62754,
+        "lng": -72.87449,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Charlemont, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 8,
+        "max": 18
+      },
+      "dates": {
+        "weeks": [
+          "2026-07-06",
+          "2026-07-13"
+        ],
+        "sessionLength": "weekly",
+        "hours": "9:00am-3:30pm",
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": 350,
+        "notes": "$350/week for most programs.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": "Rolling admission",
+        "deadline": null,
+        "url": "https://www.charlemont.org/summerprograms2026/"
+      },
+      "category": [
+        "outdoor",
+        "arts",
+        "specialty"
+      ],
+      "description": "Two-week summer programs on the Academy campus. Hiking/Art/STEM (ages 8-11) explores Mohawk State Forest and High Ledges with mosaics and Rube Goldberg activities. Songwriting Workshop (ages 8-11) covers meter, lyric writing, and harmony. Ultimate Frisbee Clinic (ages 13-18) provides athletic training and competitive play.",
+      "source": {
+        "url": "https://www.charlemont.org/summerprograms2026/",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "red-gate-farm-summer",
+      "name": "Red Gate Farm Summer Camp",
+      "organization": "Red Gate Farm",
+      "location": {
+        "town": "Ashfield",
+        "address": "4 Norman Road",
+        "region": "Franklin",
+        "lat": 42.56434,
+        "lng": -72.82604,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "4 Norman Road, Ashfield, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 6,
+        "max": 12
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": "1 week",
+        "hours": "8:30am-2:30pm",
+        "extendedCare": "Overnight program available for ages 10-15"
+      },
+      "cost": {
+        "perWeek": 559,
+        "notes": "$559/week (day camp, ages 6-12). Weekly sessions May 25 - August 7, 2026. Overnight program for ages 10-15 at separate cost.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": "Rolling admission",
+        "deadline": null,
+        "url": "https://www.linseed.works/forms/activities?background=false&department=CP&header=true&key=XMGLAVQ7bEcC&view=list"
+      },
+      "category": [
+        "outdoor",
+        "specialty"
+      ],
+      "description": "Farm and equestrian day camp with daily horseback riding lessons, horse care and horsemanship, arts and crafts, and farm picnics. Sessions end with a horse show and pizza/pool party on Fridays. Overnight program available for ages 10-15.",
+      "source": {
+        "url": "https://www.redgatefarm.org/summer",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": [
+        "weeks"
+      ]
+    },
+    {
+      "id": "biocitizen-our-place-summerschool",
+      "name": "Biocitizen: Our Place Summerschool",
+      "organization": "Biocitizen Inc.",
+      "location": {
+        "town": "Northampton",
+        "address": "Sheldon Field (drop-off/pickup)",
+        "region": "Hampshire",
+        "lat": 42.3179,
+        "lng": -72.6311,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Sheldon Field (drop-off/pickup), Northampton, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-15",
+          "2026-06-22",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-10",
+          "2026-08-17",
+          "2026-08-24"
+        ],
+        "sessionLength": "weekly",
+        "hours": "9am-3pm",
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": 400,
+        "notes": "$400 per session (Mon-Fri)",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": "Rolling admission",
+        "deadline": null,
+        "url": "https://biocitizen.org/our-place-summer-school/"
+      },
+      "category": [
+        "outdoor"
+      ],
+      "description": "Nature-based outdoor summer school exploring the Nonotuck biome and Westfield River watershed. Children learn to read land and watercourses, identify habitats, and develop ecological awareness. Drop-off/pickup at Sheldon Field in Northampton with some sessions at nearby trailheads.",
+      "source": {
+        "url": "https://biocitizen.org/our-place-summer-school/",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": [
+        "ages"
+      ]
+    },
+    {
+      "id": "roots-vacation-camp",
+      "name": "Roots Vacation Summer Camp",
+      "organization": "Roots Vacation Camps",
+      "location": {
+        "town": "Westfield",
+        "address": "181-217 Root Rd",
+        "region": "Hampden",
+        "lat": 42.17465,
+        "lng": -72.74836,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "181-217 Root Rd, Westfield, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 15
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-03",
+          "2026-08-10",
+          "2026-08-17",
+          "2026-08-24"
+        ],
+        "sessionLength": "1 week",
+        "hours": "9:00am-4:00pm",
+        "extendedCare": "Before care from 7:30am, after care until 5:00pm (additional fee)"
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "Contact for 2026 pricing.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": "2026-02-01",
+        "deadline": null,
+        "url": "https://www.rootsvacation.com/"
+      },
+      "category": [
+        "sports",
+        "general"
+      ],
+      "description": "Multi-activity summer camp with gymnastics, swimming, ninja obstacle courses, turf sports, archery, crafts, and STEM. State-of-the-art facility with gyms, pools, and turf fields. Weekly themes and CIT leadership program for ages 13-15.",
+      "source": {
+        "url": "https://www.rootsvacation.com/",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": [
+        "cost"
+      ]
+    },
+    {
+      "id": "catherine-grace-studios-summer",
+      "name": "Catherine Grace Studios Summer Dance",
+      "organization": "Catherine Grace Studios",
+      "location": {
+        "town": "Montague",
+        "address": "20 Masonic Ave",
+        "region": "Franklin",
+        "lat": 42.58466,
+        "lng": -72.57421,
+        "geo": {
+          "precision": "street",
+          "approximate": true,
+          "source": "geocoder",
+          "query": "20 Masonic Ave, Montague, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": null,
+        "hours": null,
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": null,
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://www.catherinegracestudios.com/"
+      },
+      "category": [
+        "performing-arts"
+      ],
+      "description": "Summer dance classes and programs at Catherine Grace Studios in Montague City, offering ballet, contemporary, and more for all ages.",
+      "source": {
+        "url": "https://www.catherinegracestudios.com/",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": [
+        "ages",
+        "cost",
+        "dates",
+        "hours",
+        "registration"
+      ]
+    },
+    {
+      "id": "downtown-sounds-summer",
+      "name": "Downtown Sounds Music School Summer Programs",
+      "organization": "Downtown Sounds Workers Co-op",
+      "location": {
+        "town": "Northampton",
+        "address": "21 Pleasant St",
+        "region": "Hampshire",
+        "lat": 42.31918,
+        "lng": -72.62932,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "21 Pleasant St, Northampton, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": null,
+        "hours": null,
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": null,
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://downtownsounds.com/music-school/"
+      },
+      "category": [
+        "performing-arts"
+      ],
+      "description": "Summer music programs at Downtown Sounds, a worker-owned music school in downtown Northampton. Lessons on guitar, piano, voice, bass, drums, ukulele, and more for all ages.",
+      "source": {
+        "url": "https://downtownsounds.com/music-school/",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": [
+        "ages",
+        "cost",
+        "dates",
+        "hours",
+        "registration"
+      ]
+    },
+    {
+      "id": "mass-soccer-school-umass",
+      "name": "Massachusetts Soccer School Summer Camp",
+      "organization": "Massachusetts Soccer School",
+      "location": {
+        "town": "Amherst",
+        "address": "Boyden Fields, UMass Amherst campus",
+        "region": "Hampshire",
+        "lat": 42.37319,
+        "lng": -72.51988,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Boyden Fields, UMass Amherst campus, Amherst, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 14
+      },
+      "dates": {
+        "weeks": [
+          "2026-07-06",
+          "2026-07-20",
+          "2026-07-27"
+        ],
+        "sessionLength": "1 week",
+        "hours": "Half Day 9:00am-12:00pm, Full Day 9:00am-4:00pm",
+        "extendedCare": "Early drop-off and late pickup available (additional fee)"
+      },
+      "cost": {
+        "perWeek": 400,
+        "notes": "Full Day $400/week, Half Day $275/week. Sibling discounts available.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": "Rolling admission",
+        "deadline": null,
+        "url": "https://www.masssoccerschool.com"
+      },
+      "category": [
+        "sports"
+      ],
+      "description": "Coed soccer camp for grades K-8 led by UMass Men's Soccer coaches and players. Full Day campers receive lunch at the UMass Dining Commons. Rain location at Boyden Gym. Air conditioned rooms available.",
+      "source": {
+        "url": "https://www.masssoccerschool.com",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "umass-womens-basketball-camp",
+      "name": "Coach Leflar Basketball Camp",
+      "organization": "UMass Women’s Basketball",
+      "location": {
+        "town": "Amherst",
+        "address": "UMass Champions Center, 190 Commonwealth Ave",
+        "region": "Hampshire",
+        "lat": 42.37319,
+        "lng": -72.51988,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "UMass Champions Center, 190 Commonwealth Ave, Amherst, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 6,
+        "max": 14
+      },
+      "dates": {
+        "weeks": [
+          "2026-07-13"
+        ],
+        "sessionLength": "weekly",
+        "hours": "9:00am-4:00pm (drop-off 8:30am)",
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": 400,
+        "notes": "$400 includes t-shirt; $50 early discount before April 1. 2026 camp is currently full.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": "Rolling admission",
+        "deadline": null,
+        "url": "https://register.ryzer.com/camp.cfm?sport=4&id=319284"
+      },
+      "category": [
+        "sports"
+      ],
+      "description": "Coed basketball day camp for grades 1-8 led by the UMass Women’s Basketball coaching staff (head coach Mike Leflar) at the Champions Center. Skill drills, group lectures, and individual instruction; teams divided by age. The 2026 session (July 13-17) is currently full.",
+      "source": {
+        "url": "https://www.umass.edu/lifelong/events/massachusetts-day-camp-1st-8th",
+        "lastVerified": "2026-06-12"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "morse-hill-rattlesnake-camps",
+      "name": "Rattlesnake Summer Camps",
+      "organization": "Morse Hill Outdoor Education Center",
+      "location": {
+        "town": "Shutesbury",
+        "address": null,
+        "region": "Hampshire",
+        "lat": 42.45215,
+        "lng": -72.4098,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Shutesbury, Massachusetts, USA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 6,
+        "max": 18
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": "1 week",
+        "hours": null,
+        "extendedCare": "Overnight options available"
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "Day and overnight options. Contact for 2026 pricing.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://app.campdoc.com/register/mhoec"
+      },
+      "category": [
+        "outdoor",
+        "adventure"
+      ],
+      "description": "Adventure camp in Shutesbury offering canoeing, mountain biking, caving, raft building, rock climbing, and a 30+ challenge ropes course. Day and overnight formats available for grades 1-12. Bus transportation available.",
+      "source": {
+        "url": "https://www.morsehill.com/",
+        "lastVerified": "2026-03-20"
+      },
+      "incomplete": [
+        "cost",
+        "hours",
+        "weeks",
+        "registration"
+      ]
+    },
+    {
+      "id": "river-valley-day-camp",
+      "name": "River Valley Day Camp",
+      "organization": "Frontier Regional School District / Union #38",
+      "location": {
+        "town": "South Deerfield",
+        "address": "Deerfield Elementary School, South Deerfield, MA",
+        "region": "Franklin",
+        "lat": 42.48116,
+        "lng": -72.60827,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "Deerfield Elementary School, South Deerfield, MA, South Deerfield, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 12
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-22",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-03"
+        ],
+        "sessionLength": "weekly",
+        "hours": "8:30am-4:00pm",
+        "extendedCare": "Early arrival 7:00am-8:30am; Extended day 4:00pm-5:30pm"
+      },
+      "cost": {
+        "perWeek": 200,
+        "notes": "$200–$230 per week depending on session",
+        "financialAid": false
+      },
+      "registration": {
+        "opens": "2026-02-27",
+        "deadline": "2026-05-31",
+        "url": "https://www.frsu38.org/ostp/ostp-rivervalley/"
+      },
+      "category": [
+        "outdoor",
+        "arts",
+        "stem",
+        "aquatics"
+      ],
+      "description": "Weekly themed day camp at Deerfield Elementary School. Activities include arts & crafts, PE, science, nature studies, field trips to museums and nature centers, and swimming. Morning snack provided. Registration by mail or drop-off using PDF form.",
+      "source": {
+        "url": "https://www.frsu38.org/ostp/ostp-rivervalley/",
+        "lastVerified": "2026-05-05"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "franklin-county-ymca-adventure-camp",
+      "name": "Adventure Camp",
+      "organization": "Franklin County YMCA",
+      "location": {
+        "town": "Greenfield",
+        "address": "Main Street facility",
+        "region": "Franklin",
+        "lat": 42.58763,
+        "lng": -72.60021,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "Main Street facility, Greenfield, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 5,
+        "max": 14
+      },
+      "dates": {
+        "weeks": [],
+        "sessionLength": "1 week",
+        "hours": "8:30am-3:30pm",
+        "extendedCare": "Free extended care 7:00am-6:00pm"
+      },
+      "cost": {
+        "perWeek": 260,
+        "notes": "$260/week members, $305/week non-members. Free breakfast and lunch via Greenfield Summer Eats program.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://your-y.org/camps"
+      },
+      "category": [
+        "sports",
+        "general"
+      ],
+      "description": "Combines gymnastics and ninja rotations with gym sports like soccer, kickball, and relay races. For campers entering first grade and up, at the Main Street facility in Greenfield.",
+      "source": {
+        "url": "https://your-y.org/camps",
+        "lastVerified": "2026-06-12"
+      },
+      "incomplete": [
+        "dates"
+      ]
+    },
+    {
+      "id": "umass-discovery-camp",
+      "name": "UMass Discovery Camp",
+      "organization": "UMass Recreation & Wellbeing (RecWell)",
+      "location": {
+        "town": "Amherst",
+        "address": "UMass Amherst campus",
+        "region": "Hampshire",
+        "lat": 42.39195,
+        "lng": -72.52742,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "UMass Amherst campus, Amherst, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 7,
+        "max": 13
+      },
+      "dates": {
+        "weeks": [
+          "2026-08-03",
+          "2026-08-10"
+        ],
+        "sessionLength": "1 week",
+        "hours": "8:30am-3:30pm",
+        "extendedCare": "Extended care 3:30-5:30pm (+$50 per session)"
+      },
+      "cost": {
+        "perWeek": 350,
+        "notes": "$350 per session; $25 off each additional sibling; lunch at UMass dining commons included. Registration closes June 30 or when full.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": "2026-06-30",
+        "url": "https://www.umass.edu/lifelong/youth/recwell"
+      },
+      "category": [
+        "general",
+        "stem"
+      ],
+      "description": "Hands-on day camp across the UMass campus: science, art, nature exploration, athletics, and team-building in small groups of up to 10. Also listed as the RecWell Multi-activities Camp.",
+      "source": {
+        "url": "https://www.umass.edu/lifelong/youth/recwell",
+        "lastVerified": "2026-06-12"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "brains-and-motion-umass",
+      "name": "Brains & Motion (BAM!) Summer Camp",
+      "organization": "Brains & Motion Education",
+      "location": {
+        "town": "Amherst",
+        "address": "UMass Amherst campus",
+        "region": "Hampshire",
+        "lat": 42.39195,
+        "lng": -72.52742,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "UMass Amherst campus, Amherst, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 7,
+        "max": 14
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-15",
+          "2026-06-22",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20"
+        ],
+        "sessionLength": "1 week",
+        "hours": "8:30am-3:00pm",
+        "extendedCare": "After-care 3:00-6:00pm available"
+      },
+      "cost": {
+        "perWeek": 595,
+        "notes": "$595/week for most courses; some shorter sessions $475.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://www.brains-and-motion.com/collections/summer-camps-university-of-massachusetts"
+      },
+      "category": [
+        "stem",
+        "sports"
+      ],
+      "description": "STEM-plus-sports day camp at UMass Amherst: coding, robotics, LEGO engineering, and Minecraft game design paired with daily outdoor sports and games. Grades 2-8 in three age bands.",
+      "source": {
+        "url": "https://www.brains-and-motion.com/collections/summer-camps-university-of-massachusetts",
+        "lastVerified": "2026-06-12"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "id-tech-umass",
+      "name": "iD Tech Camps at UMass Amherst",
+      "organization": "iD Tech",
+      "location": {
+        "town": "Amherst",
+        "address": "UMass Amherst campus",
+        "region": "Hampshire",
+        "lat": 42.39195,
+        "lng": -72.52742,
+        "geo": {
+          "precision": "street",
+          "approximate": false,
+          "source": "geocoder",
+          "query": "UMass Amherst campus, Amherst, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 7,
+        "max": 17
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27"
+        ],
+        "sessionLength": "1 week",
+        "hours": "8:30am-4:30pm",
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": 1109,
+        "notes": "Starting at $1,109/week depending on course; payment plans available.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://www.idtech.com/locations/massachusetts-summer-camps/umass-amherst"
+      },
+      "category": [
+        "stem",
+        "specialty",
+        "overnight"
+      ],
+      "description": "Tech camp with day and overnight options: coding in Scratch, Python, and Unity, Minecraft and Roblox game development, robotics and BattleBots, AI, and 3D printing. Beginner to advanced, ages 7-17.",
+      "source": {
+        "url": "https://www.idtech.com/locations/massachusetts-summer-camps/umass-amherst",
+        "lastVerified": "2026-06-12"
+      },
+      "incomplete": []
+    },
+    {
+      "id": "young-singers-in-harmony",
+      "name": "Young Singers in Harmony",
+      "organization": "Heart of the Valley Chorus",
+      "location": {
+        "town": "Florence",
+        "address": "BOMBYX Center, 130 Pine St",
+        "region": "Hampshire",
+        "lat": 42.33557,
+        "lng": -72.67195,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "BOMBYX Center, 130 Pine St, Florence, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 9,
+        "max": 14
+      },
+      "dates": {
+        "weeks": [
+          "2026-07-13"
+        ],
+        "weeksPerSession": 1,
+        "sessionLength": "1 week",
+        "hours": "8:30am-12:30pm (Mon-Thu), 8:30am-3:00pm (Fri)",
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "Check website for 2026 tuition.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://bombyx.live/events/young-singers-in-harmony/"
+      },
+      "category": [
+        "performing-arts",
+        "specialty"
+      ],
+      "description": "Half-day a cappella and vocal music program for singers entering grades 4-9. Explores the science of sound through musical games, art and science projects, and ensemble singing, ending in a family showcase. All ability levels welcome.",
+      "source": {
+        "url": "https://bombyx.live/events/young-singers-in-harmony/",
+        "lastVerified": "2026-06-16"
+      },
+      "incomplete": [
+        "cost"
+      ]
+    },
+    {
+      "id": "college-for-kids-stcc",
+      "name": "College for Kids at STCC",
+      "organization": "Springfield Technical Community College",
+      "location": {
+        "town": "Springfield",
+        "address": "STCC campus, 1 Armory Sq",
+        "region": "Hampden",
+        "lat": 42.10188,
+        "lng": -72.58867,
+        "geo": {
+          "precision": "town",
+          "approximate": true,
+          "source": "nominatim",
+          "query": "STCC campus, 1 Armory Sq, Springfield, MA",
+          "geocodedAt": "2026-06-16"
+        }
+      },
+      "ages": {
+        "min": 11,
+        "max": 16
+      },
+      "dates": {
+        "weeks": [
+          "2026-06-22",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20",
+          "2026-07-27",
+          "2026-08-03",
+          "2026-08-10"
+        ],
+        "weeksPerSession": 1,
+        "sessionLength": "1 week",
+        "hours": "9:00am-3:00pm",
+        "extendedCare": null
+      },
+      "cost": {
+        "perWeek": null,
+        "notes": "Check STCC for 2026 course pricing.",
+        "financialAid": null
+      },
+      "registration": {
+        "opens": null,
+        "deadline": null,
+        "url": "https://www.stcc.edu/explore/summer-youth-programs/college-for-kids/"
+      },
+      "category": [
+        "academic",
+        "stem"
+      ],
+      "description": "Weeklong academic enrichment for ages 11-16 on the STCC campus: hands-on courses in science, technology, engineering, arts, business, and leadership, with technology and computer science a large part of the 2026 curriculum.",
+      "source": {
+        "url": "https://www.stcc.edu/explore/summer-youth-programs/college-for-kids/",
+        "lastVerified": "2026-06-16"
+      },
+      "incomplete": [
+        "cost"
+      ]
+    }
+  ]
+}

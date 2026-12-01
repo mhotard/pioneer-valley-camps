@@ -1,0 +1,81 @@
+{
+  "seasonYear": 2027,
+  "lastUpdated": "2026-11-29",
+  "totalCamps": 3,
+  "camps": [
+    {
+      "id": "three-week",
+      "name": "Three Week Studio",
+      "organization": "Synthetic Arts Collective",
+      "location": {
+        "town": "Amherst"
+      },
+      "category": [
+        "arts"
+      ],
+      "dates": {
+        "weeks": [
+          "2027-07-05"
+        ],
+        "weeksPerSession": 3,
+        "hours": "9am-3pm"
+      },
+      "cost": {
+        "perWeek": 100
+      },
+      "description": null,
+      "lastSeason": {
+        "year": 2026,
+        "dates": {
+          "weeks": [
+            "2026-07-06"
+          ],
+          "weeksPerSession": 5
+        },
+        "description": "Historical pottery and clay workshops",
+        "cost": {
+          "perWeek": 50
+        }
+      }
+    },
+    {
+      "id": "current-description",
+      "name": "Current Program",
+      "organization": "Synthetic Science Collective",
+      "location": {
+        "town": "Hadley"
+      },
+      "category": [
+        "stem"
+      ],
+      "dates": {},
+      "cost": {},
+      "description": "Current robotics workshops",
+      "lastSeason": {
+        "year": 2026,
+        "description": "Retired fossil expedition"
+      }
+    },
+    {
+      "id": "absent-description",
+      "name": "Description Withheld",
+      "organization": "Synthetic Outdoor Collective",
+      "location": {
+        "town": "Pelham"
+      },
+      "category": [
+        "outdoor"
+      ],
+      "dates": {},
+      "cost": {},
+      "description": null,
+      "confirmedAbsent": [
+        "description"
+      ],
+      "lastSeason": {
+        "year": 2026,
+        "description": "Retired canoe expedition"
+      }
+    }
+  ]
+}

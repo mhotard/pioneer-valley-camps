@@ -1,0 +1,25 @@
+{
+  "sources": [
+    {
+      "sourceId": "example-2027",
+      "supportedSeason": 2027,
+      "evidenceType": "downloaded_original_html",
+      "requestedUrl": "https://example.org/camp",
+      "method": "synthetic direct-capture fixture; no request made",
+      "capturedAtUTC": "2026-12-01T12:00:00+00:00",
+      "requestUserAgent": "SyntheticTest/1.0",
+      "originalFile": "original.html",
+      "extractedTextFile": "text.txt"
+    }
+  ],
+  "files": [
+    {
+      "path": "original.html",
+      "sha256": "7fc80e9ef2478e1d2c94d0a900bbfbfe42e8917db6f505436bc1d36d1ace9334"
+    },
+    {
+      "path": "text.txt",
+      "sha256": "1763ea54b115569c20de42977b35d339fa454baa4a311835c763d66cec4a412e"
+    }
+  ]
+}

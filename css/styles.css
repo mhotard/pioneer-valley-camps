@@ -1136,3 +1136,31 @@ body[data-view="map"] .results-section {
         flex-direction: column;
     }
 }
+
+/* Y01-U: adjacent provenance, import preview and recoverable seasonal plans. */
+.season-year { font-weight: 600; white-space: nowrap; }
+.season-historical { color: #744b12; }
+.season-pending { color: #545b68; }
+.camp-season-detail { font-size: .88rem; line-height: 1.5; margin: .65rem 0; }
+.season-filter-note { font-size: .9rem; line-height: 1.5; margin: 1rem 0; }
+.app-notices { padding: 1rem; margin: 1rem 0; background: #fff8e8; border: 1px solid #b9852c; border-radius: .5rem; overflow-wrap: anywhere; }
+.app-notices[hidden] { display: none; }
+.app-notices button { margin: .3rem .3rem .3rem 0; }
+.import-preview h2 { font-size: 1.15rem; }
+#planner-season { margin: .5rem; padding: .4rem; }
+.archive-plan { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+.archive-plan th, .archive-plan td { padding: .6rem; border: 1px solid #d1d5db; text-align: left; overflow-wrap: anywhere; }
+.map-popup { max-width: 290px; overflow-wrap: anywhere; }
+.planner-actions { flex-wrap: wrap; }
+
+/* U02: keyboard details and recoverable map feedback. */
+.camp-title-btn:focus-visible,
+#retry-map:focus-visible {
+    outline: 3px solid var(--primary, #4f46e5);
+    outline-offset: 3px;
+}
+.map-status {
+    padding: 1.5rem;
+    text-align: center;
+}
+.map-status p { margin-bottom: 1rem; }
