@@ -3,6 +3,13 @@ from pathlib import Path
 
 # Destination -> source. Keep every inclusion reviewable; no recursive copying.
 FILES = {p: p for p in '''index.html
+archive.html
+js/archive-data.js
+js/archive.js
+data/archives.json
+scripts/check_archives.py
+scripts/test_archives.py
+scripts/test_archive_ui.js
 css/styles.css
 js/app.js
 favicon.svg
@@ -62,7 +69,7 @@ FILES.update({
     '.gitignore': 'scripts/release_templates/gitignore',
 })
 NODE_SUITES = ('test_planner_migration.js', 'test_season_ui.js',
-               'test_ui_care_sort.js', 'test_ui_release.js')
+               'test_ui_care_sort.js', 'test_ui_release.js', 'test_archive_ui.js')
 LOCAL_ONLY_TESTS = frozenset({
     'test_check_evidence.EvidenceTests.test_actual_pending_dataset_passes_empty_ledger',
     'test_rollover_season.RolloverTests.test_real_99_record_copy_only',

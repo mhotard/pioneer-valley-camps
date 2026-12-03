@@ -1164,3 +1164,40 @@ body[data-view="map"] .results-section {
     text-align: center;
 }
 .map-status p { margin-bottom: 1rem; }
+
+/* U03a: full qualifications and calm, bottom-only factual attribution. */
+.camp-card-body .camp-meta { display: block; }
+.camp-card-body .camp-meta > span { display: block; margin-top: .5rem; }
+.camp-card-body .camp-meta strong { font-size: 1rem; }
+.camp-qualification { font-weight: normal; color: var(--text-color, #334155); line-height: 1.6; font-size: .95rem; }
+.camp-card p, .modal-section p { overflow-wrap: anywhere; }
+.camp-season-detail { line-height: 1.6; font-size: .95rem; }
+.season-attribution { border-top: 1px solid #cbd5e1; padding-top: .75rem; margin-top: 1rem; color: #475569; font-size: .875rem; line-height: 1.5; }
+.season-attribution p { margin: .5rem 0; }
+.season-attribution summary, .data-disclosure summary, .source-details summary { cursor: pointer; }
+.data-disclosure { margin: 1rem 0; }
+.source-details { margin-top: 1rem; }
+.details-cue { display: block; font-size: .875rem; margin-top: .5rem; text-align: left; text-decoration: underline; }
+.map-popup { overflow-wrap: anywhere; }
+.map-popup .season-attribution { font-size: .8rem; }
+.camp-card-body .camp-description { display: block; -webkit-line-clamp: unset; overflow: visible; }
+
+.camp-price { font-weight: 600; color: var(--text-primary); }
+
+/* Read-only historical archive */
+.archive-viewer { padding-top: 1.5rem; padding-bottom: 3rem; }
+.archive-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: 1.5rem 0; }
+.archive-controls input { flex: 1 1 16rem; min-width: 0; padding: .7rem; }
+.archive-controls select { padding: .7rem; }
+.archive-card { padding: 1.25rem; overflow-wrap: anywhere; }
+.archive-card h2 { font-size: 1.25rem; }
+.archive-card dl { margin: 1rem 0; }
+.archive-card dt { font-weight: 600; margin-top: .7rem; }
+.archive-card dd { margin-left: 0; white-space: pre-wrap; }
+@media (max-width: 600px) {
+    .archive-controls { align-items: stretch; flex-direction: column; }
+    .archive-controls input { flex: auto; }
+}
+
+.archive-page .header a { color: white; text-decoration: underline; }
+.archive-single .archive-card { grid-column: 1 / -1; width: 100%; }

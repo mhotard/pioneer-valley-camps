@@ -16,6 +16,7 @@ let storageNotice = '';
 let storageReadFailed = false;
 let linkNotice = '';
 let pendingPlanImport = null;
+const archiveHandoffs = new Map();
 
 // DOM Elements
 const searchInput = document.getElementById('search-input');
@@ -99,10 +100,11 @@ async function init() {
 
         allCamps = campsData.camps || [];
         categories = categoriesData.categories || [];
-        campById = new Map(allCamps.map(c => [c.id, c]));
         categoryById = new Map(categories.map(c => [c.id, c]));
 
         configureSeason(campsData);
+        allCamps = allCamps.filter(c => currentEligible(c));
+        campById = new Map(allCamps.map(c => [c.id, c]));
 
         // Update last updated date
         if (campsData.lastUpdated) {
@@ -139,9 +141,8 @@ async function init() {
         const linkedCamp = getCamp(linkedId);
         if (linkedCamp) {
             openModal(linkedCamp, true);
-        } else if (linkedId && linkedId !== 'suggest-form') {
-            linkNotice = `Camp “${linkedId}” is unavailable. The original link is retained; saved entries remain exportable.`;
         }
+        refreshArchiveHandoffs();
         renderNotices();
 
     } catch (error) {
@@ -512,7 +513,7 @@ function setupEventListeners() {
     modal.addEventListener('keydown', (e) => {
         if (e.key !== 'Tab') return;
         const focusables = modal.querySelectorAll(
-            'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+            'button, a[href], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])');
         if (focusables.length === 0) return;
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
@@ -544,6 +545,7 @@ function setupEventListeners() {
             toggleStar(star.dataset.starId);
             return;
         }
+        if (e.target.closest('details')) return;
         const opener = e.target.closest('.camp-title-btn, .map-details-btn, tr[data-camp-id]');
         if (opener) {
             const camp = getCamp(opener.dataset.campId);
@@ -867,10 +869,10 @@ function applyFilters() {
         }
 
         // Age filter - camp must accept children in the selected age range
-        if (ageMin !== null && typeof camp.ages?.max === 'number' && Number.isFinite(camp.ages.max) && camp.ages.max < ageMin) {
+        if (ageMin !== null && Number.isFinite(resolvedValue(camp, 'ages.max', strict)) && resolvedValue(camp, 'ages.max', strict) < ageMin) {
             return false;
         }
-        if (ageMax !== null && typeof camp.ages?.min === 'number' && Number.isFinite(camp.ages.min) && camp.ages.min > ageMax) {
+        if (ageMax !== null && Number.isFinite(resolvedValue(camp, 'ages.min', strict)) && resolvedValue(camp, 'ages.min', strict) > ageMax) {
             return false;
         }
 
@@ -901,7 +903,7 @@ function applyFilters() {
         }
 
         // Financial aid filter
-        if (needsFinancialAid && !camp.cost?.financialAid) {
+        if (needsFinancialAid && resolvedValue(camp, 'cost.financialAid', strict) !== true) {
             return false;
         }
 
@@ -985,9 +987,7 @@ function getSortValue(camp, column) {
             return name || null;
         }
         case 'cost': {
-            const result = resolveField(camp, 'cost.perWeek');
-            const cost = result.absent || (currentOnlyCheckbox.checked && result.state !== 'current') ? null : result.value;
-            return typeof cost === 'number' && Number.isFinite(cost) ? cost : null;
+            return weeklyMinimum(resolvePricing(camp, currentOnlyCheckbox.checked));
         }
         case 'ages': {
             const result = resolveField(camp, 'ages.min');
@@ -1113,6 +1113,7 @@ function importPlanFromParam(planParam) {
     if (stated && (!/^\d{4}$/.test(stated) || Number(stated) < 2000 || Number(stated) > 2100 || parsed.years.some(y => y !== Number(stated)))) parsed.issues.push({ entry: stated, reason: 'Declared season does not match assignment dates; actual dates determine seasons' });
     if (!planParam && !parsed.stars.length) parsed.issues.push({ entry: '', reason: 'No recoverable assignments or stars' });
     pendingPlanImport = parsed;
+    refreshArchiveHandoffs();
     return true;
 }
 
@@ -1150,18 +1151,19 @@ function toggleAssignment(week, campId) {
 }
 
 function renderPlanner() {
+    refreshArchiveHandoffs();
     const container = document.getElementById('planner-body');
     if (!container) return;
     const years = Array.from(new Set([seasonYear, ...Object.keys(plannerState.plans).map(Number)])).sort();
     const selector = `<h2>Summer planner</h2><label for="planner-season">Plan season</label>
-        <select id="planner-season">${years.map(y => `<option value="${y}"${y === plannerYear ? ' selected' : ''}>${y}${y === seasonYear ? '' : y < seasonYear ? ' — saved history' : ' — saved other season'}</option>`).join('')}</select>`;
+        <select id="planner-season">${years.map(y => `<option value="${y}"${y === plannerYear ? ' selected' : ''}>${y}${y === seasonYear ? '' : y === seasonYear - 1 ? ' — saved history' : ' — saved other season'}</option>`).join('')}</select>`;
     const recovery = `<div class="planner-actions"><button id="copy-recovery" class="btn-secondary">Export recovery copy</button></div>
         <p class="planner-note">Recovery includes all saved years, unresolved IDs, original v1 text and imported links. Copy and save it as JSON. Historical plans are kept separately; dates are never shifted.</p>`;
     if (plannerYear !== seasonYear) {
         const assignments = plannerState.plans[String(plannerYear)]?.assignments || {};
         const rows = Object.keys(assignments).sort().flatMap(w => assignments[w].map(id => `<tr><td>${escapeHtml(w)}</td><td>${escapeHtml(getCamp(id)?.name || id)}${getCamp(id) ? '' : ' (unavailable ID)'}</td></tr>`)).join('');
         container.innerHTML = selector + `<p>Saved ${plannerYear} assignments. This plan is kept in its own season; availability and costs are not confirmed for ${seasonYear}.</p>
-            ${plannerYear < seasonYear ? `<p><a href="data/${plannerYear}/camps.json" target="_blank" rel="noopener">Open ${plannerYear} data archive</a> (where available).</p>` : ''}
+            ${plannerYear < seasonYear ? `<p><a href="${ArchiveData.link(null, plannerYear)}">Open ${plannerYear} archive</a> (where available).</p>` : ''}
             <table class="archive-plan"><thead><tr><th>Week</th><th>Saved camp</th></tr></thead><tbody>${rows || '<tr><td colspan="2">No saved assignments.</td></tr>'}</tbody></table>
             <div class="planner-actions"><button id="copy-plan" class="btn-primary">Copy plan link</button><button id="copy-table" class="btn-secondary">Copy for spreadsheet</button></div>` + recovery;
         return;
@@ -1211,17 +1213,20 @@ function plannerSummaryHtml(weeks) {
 }
 
 function planTotals() {
-    let cost = 0;
-    let tbd = 0;
-    Object.entries(plannerState.assignments).forEach(([week, ids]) => ids.forEach(id => {
-        if (!campRunsWeek(id, week)) return;
-        const price = getCamp(id)?.cost?.perWeek;
-        if (typeof price === 'number' && Number.isFinite(price)) cost += price;
-        else tbd++;
-    }));
-    let text = `$${cost.toLocaleString()}`;
-    if (tbd) text += ` plus ${tbd} camp week${tbd !== 1 ? 's' : ''} TBD`;
-    return { cost, tbd, text };
+    let cost = 0, maxCost = 0, tbd = 0;
+    for (const [week, ids] of Object.entries(plannerState.assignments)) {
+        for (const id of ids) {
+            if (!campRunsWeek(id, week)) continue;
+            const price = resolvePricing(getCamp(id), true);
+            const min = weeklyMinimum(price);
+            if (min === null) { tbd++; continue; }
+            cost += min;
+            maxCost += price.cost.perWeekMax ?? min;
+        }
+    }
+    let text = cost === maxCost ? `$${cost.toLocaleString()}` : `$${cost.toLocaleString()}–$${maxCost.toLocaleString()} (option-dependent)`;
+    if (tbd) text += ` + ${tbd} variable/TBD camp-week${tbd === 1 ? '' : 's'}`;
+    return { cost, maxCost, tbd, text };
 }
 
 // Include the year, original IDs and unavailable assignments in historical exports.
@@ -1287,12 +1292,13 @@ function plannerGridHtml(camps, weeks) {
                 </td>`;
         }).join('');
 
-        const meta = [escapeHtml(camp.location?.town || ''), fieldDisplayHtml(camp, 'cost.perWeek'), fieldDisplayHtml(camp, 'cost.notes'), fieldDisplayHtml(camp, 'dates.sessionLength')].join(' &middot; ');
+        const meta = [escapeHtml(camp.location?.town || ''), escapeHtml(pricingText(resolvePricing(camp, true)))].filter(Boolean).join(' &middot; ');
+        const cue = compactCue(camp, true);
 
         return `<tr>
             <th scope="row" class="planner-camp-col">
                 <button class="camp-title-btn" data-camp-id="${escapeAttr(camp.id)}">${escapeHtml(camp.name)}</button>
-                <span class="planner-camp-meta">${meta}</span>
+                <span class="planner-camp-meta">${meta}</span>${cue}
                 <button class="unstar-btn" data-star-id="${escapeAttr(camp.id)}">Remove</button>
             </th>
             ${cells}
@@ -1518,8 +1524,8 @@ function formatCost(perWeek, suffix = '/week') {
 // "6-12 yrs" (either bound may be "?"); null when no ages are known
 function ageRangeText(camp) {
     const { min, max } = camp.ages || {};
-    if (!min && !max) return null;
-    return `${min || '?'}-${max || '?'} yrs`;
+    if (!Number.isFinite(min) && !Number.isFinite(max)) return null;
+    return `${Number.isFinite(min) ? min : '?'}–${Number.isFinite(max) ? max : '?'} yrs`;
 }
 
 // Category tag spans for a camp; limit caps how many are shown (cards use 2)
@@ -1563,14 +1569,13 @@ function configureSeason(data) {
     }
     idAliases = new Map(Object.entries(data.aliases || {}).filter(([from, to]) => typeof from === 'string' && from.length > 0 && typeof to === 'string' && to.length > 0));
     const heading = document.getElementById('season-heading');
-    if (heading) heading.textContent = `${seasonYear} summer camps`;
+    if (heading) heading.textContent = `Planning for ${seasonYear}`;
     const note = document.getElementById('season-filter-note');
-    const historicalYears = Array.from(new Set(allCamps.map(c => c.lastSeason?.year).filter(y => Number.isInteger(y) && y < seasonYear))).sort();
-    if (note) note.textContent = historicalYears.length
-        ? `Price and care filters and description search include labeled ${historicalYears.join(', ')} facts where the corresponding ${seasonYear} field is pending. Choose confirmed-current-only to exclude historical matches; name, organization and town search still work. Care without times does not prove early or 4pm+ pickup.`
-        : `Price and care filters and description search use ${seasonYear} facts. Care without times does not prove early or 4pm+ pickup.`;
+    if (note) note.textContent = `Age, aid, price, care and description search use ${seasonYear} or previous-season facts by default. Weekly caps match the lowest weekly option; higher options may cost more. Weeks and planner availability/costs always use ${seasonYear}. Name, organization and town search work in either mode.`;
+    const strictLabel = document.getElementById('current-only-label');
+    if (strictLabel) strictLabel.textContent = `${seasonYear} info only`;
     const archiveNote = document.getElementById('archive-limitations');
-    if (archiveNote) archiveNote.hidden = !historicalYears.length;
+    if (archiveNote) archiveNote.hidden = false;
 }
 
 // Optional alias map is infrastructure only; D02 IDs are not merged or chosen here.
@@ -1586,6 +1591,10 @@ function resolveCampId(id) {
 }
 function getCamp(id) { return campById.get(resolveCampId(id)); }
 function valueAt(object, path) { return path.split('.').reduce((value, key) => value?.[key], object); }
+function currentEligible(camp) {
+    const useful = block => Object.keys(FIELD_LABELS).some(path => factPresent(valueAt(block, path)) || block?.confirmedAbsent?.includes(path));
+    return useful(camp) || (camp.lastSeason?.year === seasonYear - 1 && useful(camp.lastSeason));
+}
 function factPresent(value) {
     if (value == null) return false;
     if (typeof value === 'string') return value.trim().length > 0;
@@ -1599,7 +1608,7 @@ function resolveField(camp, path) {
     if (factPresent(value)) return { state: 'current', year: seasonYear, value, absent: false };
     if (camp.confirmedAbsent?.includes(path)) return { state: 'current', year: seasonYear, value: null, absent: true };
     const history = camp.lastSeason;
-    if (Number.isInteger(history?.year) && history.year >= 2000 && history.year < seasonYear) {
+    if (Number.isInteger(history?.year) && history.year >= 2000 && history.year === seasonYear - 1) {
         const previous = valueAt(history, path);
         if (factPresent(previous)) return { state: 'historical', year: history.year, value: previous, absent: false };
         if (history.confirmedAbsent?.includes(path)) return { state: 'historical', year: history.year, value: null, absent: true };
@@ -1607,13 +1616,54 @@ function resolveField(camp, path) {
     return { state: 'unknown', year: seasonYear, value: null, absent: false };
 }
 
+// Canonical paths match Python ABSENCE_PATHS; sessionPrice is atomic evidence.
 const FIELD_LABELS = {
-    'cost.perWeek': 'Price', 'cost.notes': 'Price details', 'cost.financialAid': 'Financial aid',
+    'cost.perWeek': 'Weekly price', 'cost.perWeekMin': 'Weekly price minimum', 'cost.perWeekMax': 'Weekly price maximum',
+    'cost.sessionPrice': 'Session price', 'cost.notes': 'Price details', 'cost.financialAid': 'Financial aid',
     'dates.weeks': 'Sessions', 'dates.hours': 'Regular hours', 'dates.extendedCare': 'Extended care',
     'dates.sessionLength': 'Session length', 'dates.weeksPerSession': 'Weeks per session',
     'registration.opens': 'Registration opens', 'registration.deadline': 'Registration deadline',
-    'ages.min': 'Minimum age', 'ages.max': 'Maximum age', description: 'Description', notes: 'Notes', waitlist: 'Waitlist status'
+    'ages.min': 'Minimum age', 'ages.max': 'Maximum age', description: 'Overview', notes: 'Eligibility / program notes', waitlist: 'Waitlist status'
 };
+const PRICE_PATHS = ['cost.perWeek', 'cost.perWeekMin', 'cost.perWeekMax', 'cost.sessionPrice', 'cost.notes'];
+function resolvedValue(camp, path, strict = false) {
+    const r = resolveField(camp, path);
+    return r.absent || (strict && r.state !== 'current') ? null : r.value;
+}
+// Select the price group first: current notes alone suppress every old headline.
+function resolvePricing(camp, strict = false) {
+    const current = PRICE_PATHS.some(path => factPresent(valueAt(camp, path)));
+    const block = current ? camp : !strict && camp.lastSeason?.year === seasonYear - 1 ? camp.lastSeason : null;
+    const cost = {}, fields = [];
+    if (block) for (const path of PRICE_PATHS) {
+        if (camp.confirmedAbsent?.includes(path) || block.confirmedAbsent?.includes(path)) continue;
+        const value = valueAt(block, path);
+        if (factPresent(value)) { cost[path.split('.')[1]] = value; fields.push(path); }
+    }
+    // A blocked endpoint must not create a partial historical range.
+    if (!Number.isFinite(cost.perWeekMin) || !Number.isFinite(cost.perWeekMax)) {
+        delete cost.perWeekMin; delete cost.perWeekMax;
+        for (const path of ['cost.perWeekMin', 'cost.perWeekMax']) {
+            const i = fields.indexOf(path); if (i >= 0) fields.splice(i, 1);
+        }
+    }
+    return { cost, fields, year: current ? seasonYear : fields.length ? block.year : undefined, state: current ? 'current' : fields.length ? 'historical' : 'unknown' };
+}
+function weeklyMinimum(price) {
+    const value = price.cost.perWeek ?? price.cost.perWeekMin;
+    return typeof value === 'number' && Number.isFinite(value) ? value : null;
+}
+function amountRange(min, max) {
+    if (min === max) return min === 0 ? 'Free' : `$${min.toLocaleString()}`;
+    return `$${min.toLocaleString()}–$${max.toLocaleString()}`;
+}
+function pricingText(price) {
+    const c = price.cost, parts = [];
+    if (Number.isFinite(c.perWeek)) parts.push(formatCost(c.perWeek));
+    else if (Number.isFinite(c.perWeekMin) && Number.isFinite(c.perWeekMax)) parts.push(`${amountRange(c.perWeekMin, c.perWeekMax)}${c.perWeekMax === 0 ? '' : '/week'}`);
+    if (c.sessionPrice) parts.push(`${amountRange(c.sessionPrice.min, c.sessionPrice.max)} / ${c.sessionPrice.basis}`);
+    return parts.join('; ') || (c.notes ? 'Variable pricing — see details' : 'Price not available');
+}
 function negativeFactText(path) {
     if (path === 'dates.extendedCare') return 'No extended care';
     if (path === 'cost.financialAid') return 'No financial aid';
@@ -1624,101 +1674,141 @@ function waitlistText(value) {
     if (value === false) return 'No waitlist reported';
     if (value === true) return 'Waitlist reported; contact provider';
     if (typeof value === 'string') return value;
-    if (value && typeof value === 'object') {
-        const parts = [];
-        if (typeof value.status === 'string' && value.status.trim()) parts.push(`Status: ${value.status}`);
-        if (typeof value.notes === 'string' && value.notes.trim()) parts.push(value.notes);
-        return parts.join('; ') || 'Availability uncertain; contact provider';
-    }
+    if (value && typeof value === 'object') return [typeof value.status === 'string' && value.status.trim() ? `Status: ${value.status}` : '', value.notes].filter(v => typeof v === 'string' && v.trim()).join('; ') || 'Availability uncertain; contact provider';
     return 'Availability unknown';
+}
+function sessionDates(value, compact = false) {
+    const weeks = value.filter(validISODate).sort();
+    if (!weeks.length) return 'Dates not available';
+    if (compact && weeks.length === 1) return `1 session start (${formatWeekShort(weeks[0])})`;
+    return compact ? `${weeks.length} session starts (${formatWeekShort(weeks[0])} – ${formatWeekShort(weeks[weeks.length - 1])})` : weeks.map(formatDate).join('; ');
 }
 function factText(path, value) {
     if (path === 'waitlist') return waitlistText(value);
-    if (path === 'cost.perWeek') return formatCost(value) || 'Price unknown';
+    if (path === 'cost.perWeek') return formatCost(value) || 'Price not available';
+    if (path === 'dates.extendedCare' && value === false) return 'No extended care';
     if (path === 'cost.financialAid') return value === true ? 'Financial aid available' : value === false ? 'No financial aid' : String(value);
-    if (path === 'dates.weeks') return value.filter(validISODate).join(', ');
+    if (path === 'dates.weeks') return sessionDates(value);
     if (path.startsWith('registration.')) return formatDate(value);
     return typeof value === 'object' ? 'Details require provider confirmation' : String(value);
 }
 function fieldDisplayHtml(camp, path) {
-    const result = resolveField(camp, path);
-    const label = FIELD_LABELS[path] || path;
-    if (result.state === 'unknown') return `<span class="season-pending">${seasonYear} ${escapeHtml(label.toLowerCase())} pending</span>`;
-    const text = result.absent ? negativeFactText(path) : factText(path, result.value);
-    if (result.state === 'historical') return `<span class="season-historical">${seasonYear} ${escapeHtml(label.toLowerCase())} pending; ${escapeHtml(text)} <span class="season-year">in ${result.year}</span></span>`;
-    return `<span class="season-current">${escapeHtml(text)} <span class="season-year">(${result.year})</span></span>`;
+    const r = resolveField(camp, path);
+    return r.state === 'unknown' ? '' : escapeHtml(r.absent ? negativeFactText(path) : factText(path, r.value));
 }
 function matchesCost(camp, cap, strict = false) {
-    const result = resolveField(camp, 'cost.perWeek');
-    return !result.absent && (!strict || result.state === 'current') && typeof result.value === 'number' && Number.isFinite(result.value) && result.value <= cap;
+    const min = weeklyMinimum(resolvePricing(camp, strict));
+    return min !== null && min <= cap;
 }
 function careMatches(camp, kind, strict = false) {
     const predicate = kind === 'early' ? hasEarlyDropoff : hasLatePickup;
     return ['hours', 'extendedCare'].map(key => ({ key, ...resolveField(camp, `dates.${key}`) }))
-        .filter(result => !result.absent && result.state !== 'unknown' && (!strict || result.state === 'current') &&
-            typeof result.value === 'string' && predicate({ dates: { [result.key]: result.value } }));
+        .filter(r => !r.absent && r.state !== 'unknown' && (!strict || r.state === 'current') &&
+            typeof r.value === 'string' && predicate({ dates: { [r.key]: r.value } }));
 }
-function careProvenance(matches) {
-    return Array.from(new Set(matches.map(match => `${match.year}${match.state === 'historical' ? ' historical' : ''} ${match.key === 'hours' ? 'regular hours' : 'extended care'}`))).join('; ');
+function careBadges(camp, strict = currentOnlyCheckbox.checked) {
+    return [['early', 'Early drop-off'], ['late', 'Late pickup (4pm+)']].map(([kind, label]) =>
+        careMatches(camp, kind, strict).length ? `<span class="badge badge-early">${label}</span>` : '').join('');
 }
-function careBadges(camp) {
-    return [['early', 'Early drop-off'], ['late', 'Late pickup (4pm+)']].map(([kind, label]) => {
-        const matches = careMatches(camp, kind);
-        if (!matches.length) return '';
-        return `<span class="badge badge-early">${label} (${careProvenance(matches)})</span>`;
-    }).join('');
+// Each surface records only the facts it actually renders, then emits its footer.
+function seasonalView(camp) {
+    const used = new Map(), strict = currentOnlyCheckbox.checked;
+    const record = (path, year) => used.set(path, year);
+    const get = path => {
+        const r = resolveField(camp, path);
+        if (r.state === 'unknown' || (strict && r.state !== 'current')) return null;
+        record(path, r.year); return r;
+    };
+    const field = (path, label = true, compact = false) => {
+        const r = resolveField(camp, path);
+        if (r.state === 'unknown' || (strict && r.state !== 'current')) return '';
+        const text = r.absent ? negativeFactText(path) : path === 'dates.weeks' ? sessionDates(r.value, compact) : factText(path, r.value);
+        if (compact && text.length > 85) return '';
+        record(path, r.year);
+        return `${label ? `<strong>${FIELD_LABELS[path]}:</strong> ` : ''}${escapeHtml(text)}`;
+    };
+    const ages = () => {
+        const lo = get('ages.min'), hi = get('ages.max');
+        const min = lo?.value, max = hi?.value;
+        const text = ageRangeText({ages:{min,max}});
+        const parts = text ? [`Ages ${escapeHtml(text.replace(' yrs',''))}`] : [];
+        if (lo?.absent) parts.push(escapeHtml(negativeFactText('ages.min')));
+        if (hi?.absent) parts.push(escapeHtml(negativeFactText('ages.max')));
+        return parts.join('; ');
+    };
+    const price = (full = false) => {
+        const p = resolvePricing(camp, strict);
+        p.fields.filter(path => full || path !== 'cost.notes' || !Number.isFinite(weeklyMinimum(p)) && !p.cost.sessionPrice).forEach(path => record(path, p.year));
+        return escapeHtml(pricingText(p)) + (full && p.cost.notes ? `<p class="camp-qualification">${escapeHtml(p.cost.notes)}</p>` : '');
+    };
+    const footer = () => {
+        const years = [...new Set(used.values())].filter(Number.isInteger).sort();
+        if (!years.length) return '';
+        const breakdown = years.length > 1 ? `<details><summary>Information by year</summary>${[...years].reverse().map(year => `<p>${year}: ${escapeHtml([...used].filter(([, y]) => y === year).map(([path]) => FIELD_LABELS[path].toLowerCase()).join(', '))}</p>`).join('')}</details>` : '';
+        return `<div class="season-attribution">Info from ${years.join(', ')}${breakdown}</div>`;
+    };
+    return {field, ages, price, footer};
+}
+function compactCue(camp, strict = currentOnlyCheckbox.checked) {
+    const pricing = resolvePricing(camp, strict);
+    const notes = resolvedValue(camp, 'notes', strict);
+    const longCare = ['dates.hours','dates.extendedCare'].some(path => String(resolvedValue(camp,path,strict) || '').length > 85);
+    return pricing.cost.notes || notes || longCare ? `<button class="camp-title-btn details-cue" data-camp-id="${escapeAttr(camp.id)}">See details for price/age restrictions${longCare ? ' and care' : ''}</button>` : '';
 }
 function seasonalCampCard(camp) {
+    const v = seasonalView(camp);
+    const optional = ['notes','description','dates.hours','dates.extendedCare','cost.financialAid'].map(path => {
+        const text = v.field(path, !['description','notes','cost.financialAid'].includes(path));
+        return text ? `<p class="camp-season-detail">${text}</p>` : '';
+    }).join('');
+    const registration = factPresent(camp.registration?.opens) ? v.field('registration.opens') : '';
+    const ages = v.ages(), price = v.price(true);
     return `<article class="camp-card"><div class="camp-card-header">${createStarButton(camp)}
         <h3><button class="camp-title-btn" data-camp-id="${escapeAttr(camp.id)}">${escapeHtml(camp.name)}</button></h3>
         <p class="camp-organization">${escapeHtml(camp.organization || '')}</p></div>
-        <div class="camp-card-body"><div class="camp-meta"><span>${fieldDisplayHtml(camp, 'cost.perWeek')}</span><span>${escapeHtml(camp.location?.town || 'Location TBD')}</span></div>
-        <p class="camp-season-detail"><strong>Minimum age:</strong> ${fieldDisplayHtml(camp, 'ages.min')}; <strong>Maximum age:</strong> ${fieldDisplayHtml(camp, 'ages.max')}</p>
-        <p class="camp-description">${fieldDisplayHtml(camp, 'description')}</p>
-        <p class="camp-season-detail">${fieldDisplayHtml(camp, 'cost.notes')}</p>
-        <div class="camp-badges">${careBadges(camp)}</div>
-        <p class="camp-season-detail"><strong>Regular hours:</strong> ${fieldDisplayHtml(camp, 'dates.hours')}<br><strong>Extended care:</strong> ${fieldDisplayHtml(camp, 'dates.extendedCare')}</p>
-        <p class="camp-season-detail">${fieldDisplayHtml(camp, 'cost.financialAid')}</p>
-        <div class="camp-tags">${categoryTagsHtml(camp, 2)}</div></div></article>`;
+        <div class="camp-card-body"><div class="camp-meta"><div class="camp-price">${price}</div><span>${escapeHtml(camp.location?.town || 'Location TBD')}</span></div>
+        ${ages ? `<p>${ages}</p>` : ''}${optional}${registration ? `<p>${registration}</p>` : ''}
+        <div class="camp-badges">${careBadges(camp)}</div><div class="camp-tags">${categoryTagsHtml(camp, 2)}</div>${v.footer()}</div></article>`;
 }
 function seasonalCampRow(camp) {
+    const v = seasonalView(camp);
+    const price = v.price(), ages = v.ages();
+    const dates = v.field('dates.weeks', false, true) || 'Dates not available';
+    const care = ['dates.hours','dates.extendedCare'].map(path => v.field(path, true, true)).filter(Boolean).join('<br>');
     return `<tr data-camp-id="${escapeAttr(camp.id)}"><td class="star-col">${createStarButton(camp)}</td>
-        <td><strong><button class="camp-title-btn" data-camp-id="${escapeAttr(camp.id)}">${escapeHtml(camp.name)}</button></strong><br><span class="camp-row-org">${escapeHtml(camp.organization || '')}</span></td>
-        <td>${fieldDisplayHtml(camp, 'cost.perWeek')}<br><small>${fieldDisplayHtml(camp, 'cost.notes')}</small></td>
-        <td>${fieldDisplayHtml(camp, 'ages.min')}<br>${fieldDisplayHtml(camp, 'ages.max')}</td>
-        <td>${escapeHtml(camp.location?.town || 'TBD')}</td><td>${campCoveredWeeks(camp).size} confirmed ${seasonYear} weeks<br>${fieldDisplayHtml(camp, 'dates.weeks')}</td></tr>`;
+        <td><strong><button class="camp-title-btn" data-camp-id="${escapeAttr(camp.id)}">${escapeHtml(camp.name)}</button></strong><br><span class="camp-row-org">${escapeHtml(camp.organization || '')}</span>${compactCue(camp)}</td>
+        <td>${price}</td><td>${ages || 'Ages not available'}</td><td>${escapeHtml(camp.location?.town || 'TBD')}</td><td>${dates}${care ? `<br>${care}` : ''}${v.footer()}</td></tr>`;
 }
 function seasonalMapPopup(camp, approximate) {
-    return `<div class="map-popup"><strong>${escapeHtml(camp.name)}</strong><br>${escapeHtml(camp.location?.town || '')}<br>
-        ${fieldDisplayHtml(camp, 'cost.perWeek')}<br>${fieldDisplayHtml(camp, 'cost.notes')}<br>
-        <strong>Regular hours:</strong> ${fieldDisplayHtml(camp, 'dates.hours')}<br><strong>Extended care:</strong> ${fieldDisplayHtml(camp, 'dates.extendedCare')}
+    const v = seasonalView(camp);
+    const content = [v.ages(),v.price(),v.field('dates.hours',true,true),v.field('dates.extendedCare',true,true)].filter(Boolean).join('<br>');
+    return `<div class="map-popup"><strong>${escapeHtml(camp.name)}</strong><br>${escapeHtml(camp.location?.town || '')}<br>${content}${compactCue(camp)}
         ${approximate ? '<br><em>Approximate location (town center)</em>' : ''}
-        <br><button class="map-details-btn" data-camp-id="${escapeAttr(camp.id)}">View details</button></div>`;
+        <br><button class="map-details-btn" data-camp-id="${escapeAttr(camp.id)}">View details</button>${v.footer()}</div>`;
 }
 function seasonalModalContent(camp) {
-    const section = (title, paths, extra = '') => `<div class="modal-section"><h3>${title}</h3><ul>${paths.map(path => `<li><strong>${FIELD_LABELS[path]}:</strong> ${fieldDisplayHtml(camp, path)}</li>`).join('')}${extra}</ul></div>`;
+    const v = seasonalView(camp);
+    const section = (title, content) => content ? `<section class="modal-section"><h3>${title}</h3>${content}</section>` : '';
+    const rows = paths => paths.map(path => v.field(path)).filter(Boolean).map(text => `<p>${text}</p>`).join('');
     const rawUrl = camp.registration?.url || camp.source?.url || '';
     const url = /^https?:\/\//i.test(rawUrl) ? escapeAttr(rawUrl) : '#';
-    // Retain the accepted U01 early-care markup; attach its provenance immediately.
-    const early = careMatches(camp, 'early');
-    const earlyLine = early.length ? `<li><strong>Early drop-off:</strong> Available (${careProvenance(early)})</li>` : '';
-    return `<div class="modal-header">${createStarButton(camp)}<h2>${escapeHtml(camp.name)}</h2><p class="organization">${escapeHtml(camp.organization || '')}</p></div>
-        ${section('Program description', ['description', 'notes', 'waitlist'])}
-        ${section('Age range', ['ages.min', 'ages.max'])}
-        <div class="modal-section"><h3>Location</h3><p>${escapeHtml([camp.location?.town, camp.location?.address].filter(Boolean).join(' — '))}</p></div>
-        ${section('Hours & Extended Care', ['dates.hours', 'dates.extendedCare'], earlyLine)}
-        ${section('Cost & Financial Aid', ['cost.perWeek', 'cost.notes', 'cost.financialAid'])}
-        ${section('Dates', ['dates.weeks', 'dates.sessionLength', 'dates.weeksPerSession'])}
-        ${section('Registration', ['registration.opens', 'registration.deadline'])}
-        <div class="modal-tags">${categoryTagsHtml(camp)}</div>
-        <p class="modal-incomplete">Confirm pending information with the provider. Historical descriptions, eligibility, aid and session details describe their labeled year.</p>
-        <a href="${url}" target="_blank" rel="noopener" class="modal-link">Visit Camp Website &rarr;</a>
-        <p class="modal-verified">Source last verified: ${escapeHtml(camp.source?.lastVerified || 'Unknown')}. This source date does not verify every field or a new season.</p>`;
+    const early = careMatches(camp,'early',currentOnlyCheckbox.checked).length ? '<p><strong>Early drop-off:</strong> Available</p>' : '';
+    const ages = v.ages();
+    const body = section('Age range & eligibility', (ages ? `<p>${ages}</p>` : '') + rows(['notes'])) +
+        section('Cost & Financial Aid', `<div class="modal-price">${v.price(true)}</div>${rows(['cost.financialAid'])}`) +
+        section('Dates, Hours & Extended Care', `<p>${v.field('dates.weeks') || 'Dates not available'}</p>` + rows(['dates.sessionLength','dates.weeksPerSession','dates.hours','dates.extendedCare']) + early) +
+        section('Registration',rows(['registration.opens','registration.deadline'])) +
+        section('Program overview',rows(['description','waitlist']));
+    return `<div class="modal-header">${createStarButton(camp)}<h2>${escapeHtml(camp.name)}</h2><p class="organization">${escapeHtml(camp.organization || '')}</p></div>${body}
+        <div class="modal-section"><h3>Location</h3><p>${escapeHtml([camp.location?.town,camp.location?.address].filter(Boolean).join(' — '))}</p></div>
+        <div class="modal-tags">${categoryTagsHtml(camp)}</div><p>Confirm details with the camp before registering.</p>
+        <a href="${url}" target="_blank" rel="noopener" class="modal-link">Visit Camp Website</a>
+        <details class="source-details"><summary>About the source</summary><p>Source last verified: ${escapeHtml(camp.source?.lastVerified || 'Unknown')}. This date does not verify every field or a new season.</p></details>${v.footer()}`;
 }
 function renderNotices() {
     const container = document.getElementById('app-notices');
     if (!container) return;
-    let html = '';
+    let html = archiveHandoffHtml();
     if (Object.prototype.hasOwnProperty.call(plannerState.recovery, 'unreadableV2')) html += '<p>The saved v2 plan could not be read. Its complete original text is in Export recovery copy.</p>';
     if (!storageNotice && Object.prototype.hasOwnProperty.call(plannerState.recovery, 'unreadableV2')) html += '<button id="export-recovery" class="btn-secondary">Export recovery copy</button>';
     if (storageNotice) html += `<p>${escapeHtml(storageNotice)} <button id="retry-storage" class="btn-secondary">Retry saving</button> <button id="export-recovery" class="btn-secondary">Export recovery copy</button></p>`;
@@ -1734,6 +1824,44 @@ function renderNotices() {
     container.innerHTML = html;
     container.hidden = !html;
 }
+
+function missingArchiveIds() {
+    const ids = new Set(plannerState.starred);
+    for (const plan of Object.values(plannerState.plans)) for (const values of Object.values(plan.assignments || {})) values.forEach(id => ids.add(id));
+    if (pendingPlanImport) {
+        pendingPlanImport.stars.forEach(id => ids.add(id));
+        Object.values(pendingPlanImport.assignments).forEach(values => values.forEach(id => ids.add(id)));
+    }
+    const hash = location.hash.slice(1);
+    if (hash && hash !== 'suggest-form') ids.add(hash);
+    return [...ids].filter(id => !getCamp(id));
+}
+function refreshArchiveHandoffs() {
+    for (const id of missingArchiveIds()) if (!archiveHandoffs.has(id)) requestArchiveHandoff(id);
+}
+async function requestArchiveHandoff(id) {
+    archiveHandoffs.set(id, { status: 'loading' });
+    renderNotices();
+    try {
+        const found = await ArchiveData.lookup(resolveCampId(id));
+        archiveHandoffs.set(id, found ? { status: 'found', ...found } : { status: 'unknown' });
+    } catch (error) { archiveHandoffs.set(id, { status: 'error' }); }
+    renderNotices();
+}
+function archiveHandoffHtml() {
+    return missingArchiveIds().map(id => {
+        const result = archiveHandoffs.get(id);
+        const text = result?.status === 'found' ? `${result.camp.name} — historical ${result.year} listing.`
+            : result?.status === 'error' ? 'Archive could not be loaded.'
+            : result?.status === 'unknown' ? 'No matching archived listing found.' : 'Looking for archived information…';
+        return `<p>Saved or linked ID: <strong>${escapeHtml(id)}</strong>. ${escapeHtml(text)} <a href="${escapeAttr(ArchiveData.link(resolveCampId(id), result?.year ?? null))}">Open archive</a>. Entries and original links are retained; use the planner’s Export recovery copy.
+            ${['error', 'unknown'].includes(result?.status) ? `<button class="btn-secondary" data-archive-retry="${escapeAttr(id)}">Retry archive lookup</button>` : ''}</p>`;
+    }).join('');
+}
+document.addEventListener('click', event => {
+    const button = event.target.closest('[data-archive-retry]');
+    if (button) requestArchiveHandoff(button.dataset.archiveRetry);
+});
 
 // Start the app
 document.addEventListener('DOMContentLoaded', init);

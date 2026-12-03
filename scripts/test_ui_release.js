@@ -9,7 +9,7 @@ function fail(script) { script.onerror(new Error('Synthetic dependency failure')
 
 test('F1 map counts and no-match feedback update immediately with filters', () => {
     const a = ready(); startMap(a);
-    assert.equal(a.element('results-count').textContent, '8 camps found');
+    assert.equal(a.element('results-count').textContent, '7 camps found');
     a.element('has-late-pickup').checked = true;
     a.element('confirmed-current-only').checked = true; a.run('applyFilters()');
     assert.equal(a.element('results-count').textContent, '1 camp found');
@@ -89,6 +89,19 @@ test('F3 details dispatch opens camp once and star dispatch stays separate', () 
     assert.deepEqual(a.json('opened'), ['free-full']);
     a.clickClosest('.star-btn', { dataset:{starId:'free-full'} });
     assert.deepEqual(a.json('opened'), ['free-full']); assert.deepEqual(a.json('saved'), ['free-full']);
+});
+test('U03a review F1 expanded table attribution body never opens the row modal', () => {
+    const a = ready(); a.run('setupEventListeners(); globalThis.opened=[]; openModal=c=>opened.push(c.id)');
+    function rowClick(inDetails) {
+        const event = { target: { closest: selector => {
+            if (selector === 'details' && inDetails) return { open: true };
+            if (selector === '.camp-title-btn, .map-details-btn, tr[data-camp-id]') return { dataset: { campId: 'free-full' } };
+            return null;
+        } } };
+        for (const handler of a.listeners.get('click') || []) handler(event);
+    }
+    rowClick(true); assert.deepEqual(a.json('opened'), []);
+    rowClick(false); assert.deepEqual(a.json('opened'), ['free-full']);
 });
 test('F4 known zero age maximum excludes ages starting at three', () => {
     const a = ready(); a.run("getCamp('free-full').ages={min:0,max:0}; allCamps=[getCamp('free-full')]");

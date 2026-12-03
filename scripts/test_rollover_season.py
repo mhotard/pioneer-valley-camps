@@ -58,7 +58,8 @@ class RolloverTests(unittest.TestCase):
                            ("registration-only", "registration"), ("dates-only", "dates"),
                            ("age-aid-prose", "description"), ("absence-only", "confirmedAbsent")]:
             self.assertIn(field, camps[cid]["lastSeason"])
-        self.assertNotIn("lastSeason", camps["unknown"])
+        self.assertNotIn("unknown", camps)
+        self.assertIn("unknown", report["retiredIds"])
         source = fixture()["camps"][0]
         current = camps["free-full"]
         for field in rollover.SEASONAL_FIELDS:
@@ -69,6 +70,15 @@ class RolloverTests(unittest.TestCase):
         self.assertEqual(current["source"], source["source"])
         self.assertEqual(current["lastSeason"]["dates"]["weeks"], ["2026-07-06"])
         self.assertEqual(check_data.validate_data(result)[0], [])
+
+    def test_u03b_variable_pricing_preserved_and_reset_with_pruning(self):
+        data=fixture('partial-2027.json')
+        for price in [{'perWeekMin':325,'perWeekMax':425}, {'sessionPrice':{'min':694,'max':794,'basis':'4-day session'}}]:
+            data['camps'][0]['cost']=price
+            result,_=rollover.prepare(data,2028)
+            self.assertEqual(result['camps'][0]['lastSeason']['cost'],price)
+            self.assertEqual(result['camps'][0]['cost'],{})
+            self.assertNotIn('unknown',[c['id'] for c in result['camps']])
 
     def test_invalid_and_mixed_seasons_never_mutate(self):
         variants = []
@@ -147,7 +157,7 @@ class RolloverTests(unittest.TestCase):
         self.assertEqual(result, partial)
         empty = fixture("empty-2027.json")
         result, _ = rollover.prepare(empty, 2028)
-        self.assertEqual(result["camps"][0]["lastSeason"], empty["camps"][0]["lastSeason"])
+        self.assertEqual(result["camps"], [])
 
     def test_legacy_context_ignores_missing_or_2027_edit_date(self):
         for edit_date in (None, "2027-01-05"):
@@ -208,10 +218,11 @@ class RolloverTests(unittest.TestCase):
         result, report = rollover.prepare(fixture("partial-2027.json"), 2028)
         rows = {r["id"]: r for r in report["review"]}
         camps = {c["id"]: c for c in result["camps"]}
-        self.assertEqual(camps["care-only"]["lastSeason"]["year"], 2026)
+        self.assertNotIn("care-only", camps)
+        self.assertIn("care-only", report["retiredIds"])
         self.assertEqual(rows["care-only"]["historicalFields"], ["dates"])
         self.assertEqual(rows["free-full"]["historicalFields"], ["confirmedAbsent", "cost", "dates"])
-        self.assertEqual(rows["unknown"]["historicalFields"], [])
+        self.assertNotIn("unknown", rows)
         self.assertEqual(rows["absence-only"]["historicalFields"], ["confirmedAbsent"])
         # Empty keys remain in the historical object for fidelity, but not the report.
         self.assertEqual(camps["free-full"]["lastSeason"]["ages"], {})
@@ -236,7 +247,7 @@ class RolloverTests(unittest.TestCase):
                 data = {"seasonYear": 2026, "totalCamps": 1,
                         "camps": [{"id": "waitlist-shape", "waitlist": value}]}
                 result, report = rollover.prepare(data, 2027)
-                retained = result["camps"][0].get("lastSeason")
+                retained = result["camps"][0].get("lastSeason") if result["camps"] else None
                 if check_data.present(value):
                     self.assertEqual(retained["waitlist"], value)
                     self.assertEqual(report["review"][0]["historicalFields"], ["waitlist"])

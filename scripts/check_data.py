@@ -28,12 +28,19 @@ def confirmed_absent_gaps(camp):
     return {field for field, path in GAP_PATHS.items() if path in absent}
 
 
+def pricing_known(cost):
+    """Structured session prices count as pricing, never as a weekly rate."""
+    return (cost.get('perWeek') is not None or
+            (cost.get('perWeekMin') is not None and cost.get('perWeekMax') is not None) or
+            cost.get('sessionPrice') is not None)
+
+
 def missing_fields(camp):
     """Ages are incomplete when the minimum is missing; zero is known."""
     dates = camp.get("dates") or {}
     checks = {
         "dates": bool(dates.get("weeks")),
-        "cost": (camp.get("cost") or {}).get("perWeek") is not None,
+        "cost": pricing_known(camp.get("cost") or {}),
         "hours": nonblank(dates.get("hours")),
         "ages": (camp.get("ages") or {}).get("min") is not None,
         "registration": nonblank((camp.get("registration") or {}).get("opens")),
@@ -58,7 +65,7 @@ def missing_queue(camps):
 # Confirmed absence is per field; it never suppresses sibling fallback.
 ABSENCE_PATHS = frozenset({
     "dates.weeks", "dates.hours", "dates.extendedCare", "dates.sessionLength",
-    "dates.weeksPerSession", "cost.perWeek", "cost.notes", "cost.financialAid",
+    "dates.weeksPerSession", "cost.perWeek", "cost.perWeekMin", "cost.perWeekMax", "cost.sessionPrice", "cost.notes", "cost.financialAid",
     "registration.opens", "registration.deadline", "ages.min", "ages.max",
     "description", "notes", "waitlist",
 })
@@ -117,9 +124,27 @@ def validate_structure(data):
                 if value is not None and (type(value) not in (int, float) or not 0 <= value <= 100):
                     errors.append(f"{prefix}.ages.{field}: must be a number from 0 to 100 or null")
             cost = block.get("cost")
-            value = cost.get("perWeek") if isinstance(cost, dict) else None
-            if value is not None and (type(value) not in (int, float) or not 0 <= value < float("inf")):
-                errors.append(f"{prefix}.cost.perWeek: must be a finite nonnegative number or null")
+            if isinstance(cost, dict):
+                def amount(v):
+                    return type(v) in (int, float) and 0 <= v < float('inf')
+                for key in ('perWeek', 'perWeekMin', 'perWeekMax'):
+                    if cost.get(key) is not None and not amount(cost[key]):
+                        errors.append(f"{prefix}.cost.{key}: must be a finite nonnegative number or null")
+                low, high = cost.get('perWeekMin'), cost.get('perWeekMax')
+                if (low is None) != (high is None):
+                    errors.append(f"{prefix}.cost: weekly range endpoints must be paired")
+                if amount(low) and amount(high) and low > high:
+                    errors.append(f"{prefix}.cost: weekly range minimum exceeds maximum")
+                if cost.get('perWeek') is not None and (low is not None or high is not None):
+                    errors.append(f"{prefix}.cost: exact weekly price and weekly range are mutually exclusive")
+                session = cost.get('sessionPrice')
+                if session is not None:
+                    if (not isinstance(session, dict) or set(session) != {'min','max','basis'} or
+                            not amount(session.get('min')) or not amount(session.get('max')) or
+                            session['min'] > session['max'] or not isinstance(session.get('basis'), str) or
+                            not session['basis'].strip() or len(session['basis']) > 80 or
+                            any(ord(ch) < 32 for ch in session['basis']) or '<' in session['basis'] or '>' in session['basis']):
+                        errors.append(f"{prefix}.cost.sessionPrice: expected atomic min/max nonnegative range and concise plain-text basis")
             source = block.get("source")
             value = source.get("lastVerified") if isinstance(source, dict) else None
             if value is not None:
@@ -317,6 +342,13 @@ def main():
     if active_input or (valid_year(data.get("seasonYear")) and data["seasonYear"] >= 2027):
         from check_evidence import check_dataset
         errors.extend(check_dataset(data, args.root, args.evidence))
+
+    if active_input:
+        from check_archives import check_archives
+        try:
+            check_archives(args.root, data)
+        except (OSError, ValueError) as exc:
+            errors.append(str(exc))
 
     # Staleness summary
     buckets = collections.Counter()

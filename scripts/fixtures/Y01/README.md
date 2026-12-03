@@ -220,3 +220,15 @@ for a tracked path is known rather than an unresearched gap; it does not imply
 completeness of the other members of that object. Legacy saved queue bytes are
 unchanged. Staleness still uses untouched source verification dates and does
 not certify any newly current facts.
+
+## U03b retention update (December 3)
+
+The legacy source still contains all eight IDs, including zero-fact `unknown`.
+Incoming 2027 fixtures have seven: `unknown` remains in the exact outgoing
+archive and is pruned from current browsing. At 2028 rollover, 2026-only
+context expires and records without canonical 2027 values/absences retire.
+Pricing paths, zero and false qualify; metadata and registration URLs do not.
+Canonical rollover uses `--manifest data/archives.json` with
+`--archive data/SOURCE_YEAR/camps.json`. Archive creation precedes index
+replacement and active replacement. Failure before active commit restores the
+prior index; an exact immutable archive can safely remain for retry.

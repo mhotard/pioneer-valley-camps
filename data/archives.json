@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "archives": [
+    {"seasonYear": 2026, "path": "data/2026/camps.json"}
+  ]
+}

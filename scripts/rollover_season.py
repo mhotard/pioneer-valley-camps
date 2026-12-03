@@ -17,6 +17,7 @@ sys.dont_write_bytecode = True
 
 from check_data import missing_fields, present, valid_year, validate_data
 from common import CAMPS_FILE
+from check_archives import seasonal_fact, eligible, manifest_entries, check_aliases
 
 SEASONAL_FIELDS = ("ages", "dates", "cost", "description", "notes", "waitlist")
 REGISTRATION_FIELDS = ("opens", "deadline")
@@ -50,7 +51,7 @@ def historical_snapshot(camp, year):
     if camp.get("confirmedAbsent"):
         history["confirmedAbsent"] = copy.deepcopy(camp["confirmedAbsent"])
     # registration.url is a retained contact endpoint, not itself a seasonal fact.
-    if not historical_fields(camp):
+    if not seasonal_fact(camp):
         return None
     if "source" in camp:
         history["source"] = copy.deepcopy(camp["source"])
@@ -72,6 +73,7 @@ def prepare(data, target, *, legacy_2026=False):
         extra = set(camp.get("registration") or {}) - {"opens", "deadline", "url"}
         if extra:
             raise ValueError(f"{camp['id']}: unsupported registration fields: {sorted(extra)}")
+    check_aliases(data)
     source = data.get("seasonYear", 2026)
     if target == source:
         if "seasonYear" not in data:
@@ -108,14 +110,17 @@ def prepare(data, target, *, legacy_2026=False):
         review.append({"id": camp["id"], "cleared": cleared,
                        "historicalFields": historical_fields(camp.get("lastSeason") or {}),
                        "reason": "Reconfirm seasonal facts and prose; review identity/location/category/source URL before use."})
+    retired = [c["id"] for c in result["camps"] if not eligible(c, target)]
+    result["camps"] = [c for c in result["camps"] if eligible(c, target)]
+    result["totalCamps"] = len(result["camps"])
     errors, _ = validate_data(result)
     if errors:
         raise ValueError("Invalid converted result: " + "; ".join(errors))
     return result, {"status": "prepared", "sourceSeason": source, "targetSeason": target,
-                    "records": len(data["camps"]), "review": review, "warnings": warnings,
-                    "preserved": ["IDs/order", "name", "organization", "location", "category",
+                    "records": len(result["camps"]), "retiredIds": retired, "review": review, "warnings": warnings,
+                    "preserved": ["retained IDs/order; all IDs in exact outgoing archive", "name", "organization", "location", "category",
                                   "source (including lastVerified)", "registration.url", "version"],
-                    "historicalPolicy": "All seasonal facts moved; no dates shifted; Older context retained when no source-season facts exist; otherwise in source archive."}
+                    "historicalPolicy": "All seasonal facts moved; no dates shifted; Only records with canonical source-season facts retained; all older context remains in the exact source archive."}
 
 
 def encode(data):
@@ -137,7 +142,7 @@ def staged_file(path, content):
         raise
 
 
-def rollover(input_path, archive_path, target, *, dry_run=False, legacy_2026=False):
+def rollover(input_path, archive_path, target, *, dry_run=False, legacy_2026=False, manifest_path=None):
     """Validate all input first; protect archives; atomically replace the active copy."""
     input_path, archive_path = Path(input_path), Path(archive_path)
     if input_path.resolve() == archive_path.resolve():
@@ -149,6 +154,36 @@ def rollover(input_path, archive_path, target, *, dry_run=False, legacy_2026=Fal
     if report["status"] == "already-complete":
         # No writes even when a target-season dataset is partially populated.
         return report
+    manifest_original = None
+    manifest_content = None
+    if archive_path.name == 'camps.json' and archive_path.parent.name == str(report['sourceSeason']):
+        if manifest_path is None:
+            raise ValueError('canonical archive requires --manifest')
+    if manifest_path is not None:
+        manifest_path = Path(manifest_path)
+        expected = manifest_path.parent / str(report['sourceSeason']) / 'camps.json'
+        if archive_path.resolve() != expected.resolve() or input_path.resolve() == manifest_path.resolve():
+            raise ValueError('manifest and archive must use canonical data/Y/camps.json layout')
+        # Trust caller-selected ancestors (e.g. macOS /tmp -> /private/tmp),
+        # but reject the shared data directory itself and every component below it.
+        files = [Path(os.path.abspath(p)) for p in (manifest_path, archive_path, input_path)]
+        boundary = Path(os.path.commonpath([str(p.parent) for p in files]))
+        for file in files:
+            component = file
+            while True:
+                if component.is_symlink():
+                    raise ValueError('symlinks forbidden in rollover data directory')
+                if component == boundary:
+                    break
+                component = component.parent
+        manifest_original = manifest_path.read_bytes()
+        manifest_mode = manifest_path.stat().st_mode & 0o777
+        manifest = json.loads(manifest_original)
+        entries = manifest_entries(manifest)
+        year = report['sourceSeason']
+        if not any(e['seasonYear'] == year for e in entries):
+            manifest['archives'].append({'seasonYear': year, 'path': f'data/{year}/camps.json'})
+        manifest_content = encode(manifest)
     exists = archive_path.exists()
     if exists and archive_path.read_bytes() != original:
         raise ValueError("existing archive differs from source bytes; refusing to overwrite it")
@@ -159,7 +194,11 @@ def rollover(input_path, archive_path, target, *, dry_run=False, legacy_2026=Fal
         return report
     temporary = staged_file(input_path, encode(result))
     archive_temp = None
+    manifest_temp = None
+    manifest_written = False
     try:
+        if manifest_content is not None:
+            manifest_temp = staged_file(manifest_path, manifest_content)
         source_mode = input_path.stat().st_mode & 0o777
         os.chmod(temporary, source_mode)
         if not exists:
@@ -173,9 +212,24 @@ def rollover(input_path, archive_path, target, *, dry_run=False, legacy_2026=Fal
         # Check again after staging; do not erase a changed source/archive.
         if input_path.read_bytes() != original or archive_path.read_bytes() != original:
             raise ValueError("source or archive changed during rollover")
-        os.replace(temporary, input_path)
+        if manifest_temp is not None:
+            os.chmod(manifest_temp, manifest_mode)
+            if manifest_path.read_bytes() != manifest_original:
+                raise ValueError('manifest changed during rollover')
+            os.replace(manifest_temp, manifest_path)
+            manifest_written = True
+        try:
+            os.replace(temporary, input_path)
+        except BaseException:
+            if manifest_written:
+                rollback = staged_file(manifest_path, manifest_original)
+                os.chmod(rollback, manifest_mode)
+                os.replace(rollback, manifest_path)
+            raise
     finally:
         temporary.unlink(missing_ok=True)
+        if manifest_temp is not None:
+            manifest_temp.unlink(missing_ok=True)
         if archive_temp is not None:
             archive_temp.unlink(missing_ok=True)
     report["status"] = "completed"
@@ -187,6 +241,7 @@ def main():
     parser.add_argument("--input", type=Path, default=CAMPS_FILE)
     parser.add_argument("--archive", type=Path, required=True,
                         help="exact source archive; parent must already exist")
+    parser.add_argument("--manifest", type=Path, help="canonical data/archives.json manifest")
     parser.add_argument("--target-season", type=int, required=True)
     parser.add_argument("--legacy-2026", action="store_true",
                         help="explicitly attribute a validated metadata-free input to 2026")
@@ -194,7 +249,7 @@ def main():
     args = parser.parse_args()
     try:
         report = rollover(args.input, args.archive, args.target_season,
-                          dry_run=args.dry_run, legacy_2026=args.legacy_2026)
+                          dry_run=args.dry_run, legacy_2026=args.legacy_2026, manifest_path=args.manifest)
     except (OSError, ValueError, TypeError) as exc:
         print(f"Rollover refused: {exc}", file=sys.stderr)
         return 1

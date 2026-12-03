@@ -21,7 +21,7 @@ test('legacy reading is explicitly 2026 and rejects incompatible dates', () => {
 });
 test('all accepted paths resolve current, current absent, historical, historical absent, unknown independently', () => {
     const values = { 'dates.weeks': ['2027-07-05'], 'dates.hours': '9am-4pm', 'dates.extendedCare': '8am-5pm', 'dates.sessionLength': '1 week', 'dates.weeksPerSession': 1,
-        'cost.perWeek': 0, 'cost.notes': 'Resident price', 'cost.financialAid': false, 'registration.opens': 'Rolling admission', 'registration.deadline': '2027-06-01',
+        'cost.perWeek': 0, 'cost.perWeekMin': 100, 'cost.perWeekMax': 200, 'cost.sessionPrice': {min:694,max:794,basis:'4-day session'}, 'cost.notes': 'Resident price', 'cost.financialAid': false, 'registration.opens': 'Rolling admission', 'registration.deadline': '2027-06-01',
         'ages.min': 0, 'ages.max': 12, description: 'Program description', notes: 'Notes', waitlist: false };
     for (const [path, value] of Object.entries(values)) {
         function record(v) { const result = {}; let target = result; const keys = path.split('.'); for (const key of keys.slice(0, -1)) target = target[key] = {}; target[keys.at(-1)] = v; return result; }
@@ -45,7 +45,7 @@ test('accepted partial fixtures retain mixed provenance and current known zero',
 test('known current prices never fall back for a cheaper match and unknowns fail caps', () => {
     assert.equal(run(`matchesCost(${camp('free-full')}, 50)`), false);
     assert.equal(run(`matchesCost(${camp('hours-only')}, 0, true)`), true);
-    assert.equal(run(`matchesCost(${camp('unknown')}, 500)`), false);
+    assert.equal(run(`matchesCost({}, 500)`), false);
     const empty = loadApp({ dataset: fixture('empty-2027') });
     assert.equal(empty.run("matchesCost(getCamp('free-full'), 0)"), true);
     assert.equal(empty.run("matchesCost(getCamp('free-full'), 0, true)"), false);
@@ -69,7 +69,7 @@ test('actual filter application supports default late care, strict late care and
     assert.deepEqual(app.json('filteredCamps'), []);
     app.element('week-select').value = '2027-07-05'; run('applyFilters()');
     assert.deepEqual(app.json('filteredCamps.map(c => c.id)'), ['free-full']);
-    run('clearFilters()'); assert.equal(app.json('filteredCamps').length, 8);
+    run('clearFilters()'); assert.equal(app.json('filteredCamps').length, 7);
 });
 test('strict filter survives bookmark round trip and original shared plan is retained', () => {
     const a = loadApp({ url: 'http://localhost/?current=1&late=1&plan=broken' });
@@ -83,14 +83,17 @@ test('current weeks never borrow the historical session span', () => {
     assert.equal(run("validISODate('2027-02-30')"), false);
     assert.equal(run("validISODate('2028-02-29')"), true);
 });
-test('every surface labels price provenance and preserves qualified price notes', () => {
+test('bottom attribution and full qualifications on cards/details; compact views and current-only planner', () => {
     const data = fixture('empty-2027'); const c = data.camps[0]; c.lastSeason.cost.notes = '$210 half-day member session; $310 full-day nonmember session';
     const a = loadApp({ dataset: data });
-    for (const expression of ["createCampCard(getCamp('free-full'))", "createCampRow(getCamp('free-full'))", "createModalContent(getCamp('free-full'))", "mapPopupHtml(getCamp('free-full'), true)", "plannerGridHtml([getCamp('free-full')], [])"]) {
-        const html = a.run(expression); assert.match(html, /2027 price pending; Free/); assert.match(html, /in 2026/);
-        if (!expression.startsWith('plannerGridHtml')) assert.match(html, /\$210 half-day member session; \$310 full-day nonmember session/);
+    for (const expression of ["createCampCard(getCamp('free-full'))", "createCampRow(getCamp('free-full'))", "createModalContent(getCamp('free-full'))", "mapPopupHtml(getCamp('free-full'), true)"]) {
+        const html = a.run(expression); assert.match(html, /Info from 2026/); assert.doesNotMatch(html, /season-year|price pending/);
+        if (expression.includes('Card') || expression.includes('Modal')) assert.match(html, /\$210 half-day member session; \$310 full-day nonmember session/);
+        else { assert.doesNotMatch(html, /\$210 half-day/); assert.match(html, /See details for price\/age restrictions/); }
     }
-    assert.match(run("createModalContent(getCamp('free-full'))"), /\$100\/week.*2027/);
+    const planner = a.run("plannerGridHtml([getCamp('free-full')], [])");
+    assert.doesNotMatch(planner, /half-day|>Free<|Info from 2026/); assert.match(planner, /Price not available/);
+    assert.match(run("createModalContent(getCamp('free-full'))"), /\$100\/week/);
 });
 test('boolean negatives and uncertain waitlist objects never assert positive availability', () => {
     for (const [value, expected] of [[false, /No waitlist reported/], [true, /Waitlist reported/], ['2026 full', /2026 full/], [{ status: 'unknown', notes: 'Contact provider' }, /Status: unknown; Contact provider/], [{ status: null, notes: '' }, /Availability uncertain/]]) {
@@ -102,7 +105,7 @@ test('boolean negatives and uncertain waitlist objects never assert positive ava
 test('current totals count current free prices and leave historical prices TBD', () => {
     const a = loadApp();
     a.run("allCamps.push({id:'pending', name:'Pending', dates:{weeks:['2027-07-05']}, lastSeason:{year:2026,cost:{perWeek:300}}}); campById=new Map(allCamps.map(c=>[c.id,c])); plannerState.assignments['2027-07-05']=['free-full','pending','unknown-id'];");
-    assert.deepEqual(a.json('planTotals()'), { cost: 100, tbd: 1, text: '$100 plus 1 camp week TBD' });
+    assert.deepEqual(a.json('planTotals()'), { cost: 100, maxCost: 100, tbd: 1, text: '$100 + 1 variable/TBD camp-week' });
     a.run("getCamp('free-full').cost.perWeek=0"); assert.equal(a.run('planTotals().cost'), 0);
     a.run("toggleAssignment('2026-07-06','free-full')"); assert.equal(a.run("plannerState.assignments['2026-07-06']"), undefined);
 });
@@ -111,15 +114,15 @@ test('pending camps stay discoverable and historical prose keeps its own year', 
     a.run("plannerState.starred=['free-full']; renderPlanner()");
     assert.match(a.element('planner-body').innerHTML, /Dates unknown/);
     assert.match(a.element('planner-body').innerHTML, /2027/);
-    assert.match(a.run("createCampCard(getCamp('free-full'))"), /2026 program for ages 0-12.*in 2026/);
+    assert.match(a.run("createCampCard(getCamp('free-full'))"), /2026 program for ages 0-12[\s\S]*Info from 2026/);
 });
 test('mixed care provenance labels each year and stays within the hours section', () => {
     const a = loadApp();
     a.run("getCamp('free-full').dates.hours='8am-4pm'; delete getCamp('free-full').confirmedAbsent");
     const badges = a.run("careBadges(getCamp('free-full'))");
-    assert.match(badges, /2027 regular hours; 2026 historical extended care/);
+    assert.match(badges, /Early drop-off/); assert.doesNotMatch(badges, /2026|2027|historical/);
     const modal = a.run("seasonalModalContent(getCamp('free-full'))");
-    assert.match(modal, /<strong>Early drop-off:<\/strong> Available \(2027 regular hours; 2026 historical extended care\)<\/li><\/ul><\/div>/);
+    assert.match(modal, /<strong>Early drop-off:<\/strong> Available/); assert.match(modal, /Info from 2026, 2027/);
     assert.doesNotMatch(modal, /<\/div><ul>|<ul><\/ul>/);
 });
 test('cards and map popups label regular hours, extended care and age bounds', () => {
@@ -127,8 +130,7 @@ test('cards and map popups label regular hours, extended care and age bounds', (
         assert.match(run(expr), /<strong>Regular hours:<\/strong>/);
         assert.match(run(expr), /<strong>Extended care:<\/strong>/);
     }
-    assert.match(run("seasonalCampCard(getCamp('free-full'))"), /Minimum age:/);
-    assert.match(run("seasonalCampCard(getCamp('free-full'))"), /Maximum age:/);
+    assert.match(run("seasonalCampCard(getCamp('free-full'))"), /Ages 0–12/);
 });
 test('cost and age sorting use displayed fallback only outside strict mode', () => {
     const a = loadApp();
@@ -206,7 +208,7 @@ test('Y01-F week dropdown/filter, planner grid, eligibility and totals agree on 
     }
     a.run("plannerState.starred=['three-week'];renderPlanner()");
     for(const week of options) assert.match(a.element('planner-body').innerHTML,new RegExp('data-week="'+week+'"'));
-    assert.deepEqual(a.json('planTotals()'),{cost:300,tbd:0,text:'$300'});
+    assert.deepEqual(a.json('planTotals()'),{cost:300,maxCost:300,tbd:0,text:'$300'});
     a.run("toggleAssignment('2027-07-26','three-week')");
     assert.equal(a.run("plannerState.assignments['2027-07-26']"),undefined);
 });
@@ -245,5 +247,77 @@ test('Y01-F stable identity search survives strict mode and bookmarked historica
     assert.match(a.context.lastURL,/current=1/);assert.match(a.context.lastURL,/plan=broken/);
     a.element('confirmed-current-only').checked=false;a.run('applyFilters()');
     assert.deepEqual(a.json('filteredCamps.map(c=>c.id)'),['three-week']);
+});
+// U03a contract regressions, using the real application in isolated VM contexts.
+test('U03a canonical path parity and Y−2 expiry across resolver, search, filters and renderers', () => {
+    const a=loadApp();
+    assert.equal(a.run('Object.keys(FIELD_LABELS).length'),18);
+    const cp=require('node:child_process');
+    const paths=JSON.parse(cp.execFileSync('python3',['-c','import sys,json;sys.path.insert(0,"scripts");from check_data import ABSENCE_PATHS;print(json.dumps(sorted(ABSENCE_PATHS)))'],{encoding:'utf8'}));
+    assert.deepEqual(a.json('Object.keys(FIELD_LABELS).sort()'),paths);
+    a.run("allCamps=[{id:'expired',name:'Expired',lastSeason:{year:2025,ages:{min:0,max:2},description:'expiredkeyword',cost:{perWeek:0,financialAid:true},dates:{hours:'8am-5pm'}}}];campById=new Map(allCamps.map(c=>[c.id,c]));configureSeason({seasonYear:2027})");
+    for(const path of paths) assert.equal(a.run(`resolveField(allCamps[0],${JSON.stringify(path)}).state`),'unknown');
+    assert.doesNotMatch(a.run("seasonalCampCard(getCamp('expired'))"),/2025|expiredkeyword|Free/);
+    assert.equal(a.run("matchesCost(getCamp('expired'),500)"),false);
+    assert.equal(a.run("careMatches(getCamp('expired'),'late').length"),0);
+    a.element('search-input').value='expiredkeyword';a.run('applyFilters()');assert.equal(a.run('filteredCamps.length'),0);
+});
+test('U03a pricing group precedence, ranges, non-weekly fees, zero and path absence', () => {
+    const a=loadApp();
+    const history={year:2026,cost:{perWeek:450,notes:'OLD QUALIFIER'}};
+    for(const cost of [{notes:'Current variable fee'},{perWeek:0},{perWeekMin:325,perWeekMax:425},{sessionPrice:{min:694,max:794,basis:'4-day session'}}]) {
+        a.context.c={id:'price',name:'Price',cost,lastSeason:history};
+        for(const expr of ['seasonalCampCard(c)','seasonalCampRow(c)','seasonalMapPopup(c,false)','seasonalModalContent(c)']) {
+            const html=a.run(expr); assert.doesNotMatch(html,/450|OLD QUALIFIER|Info from 2026/);assert.match(html,/Info from 2027/);
+        }
+    }
+    a.context.c={cost:{perWeekMin:325,perWeekMax:425}};
+    assert.equal(a.run('matchesCost(c,325)'),true);assert.equal(a.run('matchesCost(c,324)'),false);
+    assert.equal(a.run('pricingText(resolvePricing(c))'),'$325–$425/week');
+    a.context.c={cost:{sessionPrice:{min:694,max:794,basis:'4-day session'}}};
+    assert.equal(a.run('matchesCost(c,1000)'),false);assert.match(a.run('pricingText(resolvePricing(c))'),/4-day session/);
+    a.context.c={confirmedAbsent:['cost.perWeekMin'],lastSeason:{year:2026,cost:{perWeekMin:325,perWeekMax:425}}};
+    assert.equal(a.run('matchesCost(c,500)'),false);assert.equal(a.run('weeklyMinimum(resolvePricing(c))'),null);
+    a.context.c={confirmedAbsent:['cost.perWeek'],lastSeason:history};assert.equal(a.run('matchesCost(c,500)'),false);
+});
+test('U03a split ages, zero, registration and actual displayed-field footers', () => {
+    const a=loadApp();a.context.c={id:'split',name:'Split',ages:{min:0},registration:{opens:'Winter 2027'},lastSeason:{year:2026,ages:{min:3,max:13},description:'Overview',cost:{perWeek:400},waitlist:true}};
+    const card=a.run('seasonalCampCard(c)');assert.match(card,/Ages 0–13/);assert.match(card,/Registration opens:<\/strong> Winter 2027/);
+    assert.match(card,/2027: registration opens, minimum age/);assert.match(card,/2026:.*maximum age/);assert.doesNotMatch(card,/waitlist status/);
+    const map=a.run('seasonalMapPopup(c,false)');assert.doesNotMatch(map,/overview|registration opens|waitlist status/);
+    a.element('confirmed-current-only').checked=true;
+    assert.match(a.run('seasonalCampCard(c)'),/Ages 0–\?/);assert.doesNotMatch(a.run('seasonalCampCard(c)'),/Info from 2026|400|Overview/);
+});
+test('U03a age/aid filters align with historical display, false, absence and strict mode', () => {
+    const a=loadApp();a.run("allCamps=[{id:'old',name:'Old',lastSeason:{year:2026,ages:{min:0,max:2},cost:{financialAid:true}}},{id:'negative',name:'Negative',cost:{financialAid:false},lastSeason:{year:2026,cost:{financialAid:true}}},{id:'absent',name:'Absent',confirmedAbsent:['cost.financialAid'],lastSeason:{year:2026,cost:{financialAid:true}}},{id:'unknown',name:'Unknown'}];campById=new Map(allCamps.map(c=>[c.id,c]))");
+    a.element('age-min').value='3';a.run('applyFilters()');assert.deepEqual(a.json('filteredCamps.map(c=>c.id)'),['absent','negative','unknown']);
+    a.element('age-min').value='';a.element('has-financial-aid').checked=true;a.run('applyFilters()');assert.deepEqual(a.json('filteredCamps.map(c=>c.id)'),['old']);
+    a.element('confirmed-current-only').checked=true;a.run('applyFilters()');assert.equal(a.run('filteredCamps.length'),0);
+    a.element('has-financial-aid').checked=false;a.element('age-min').value='3';a.run('applyFilters()');assert.equal(a.run('filteredCamps.length'),4);
+});
+test('U03a weekly ranges sort by minimum and unknown/session fees stay last both directions', () => {
+    const a=loadApp();a.run("allCamps=[{id:'s',name:'Session',cost:{sessionPrice:{min:1,max:1,basis:'2 days'}}},{id:'r',name:'Range',cost:{perWeekMin:325,perWeekMax:425}},{id:'f',name:'Free',cost:{perWeek:0}},{id:'u',name:'Unknown'}]");
+    assert.deepEqual(a.json("allCamps.slice().sort((a,b)=>compareCamps(a,b,'cost','asc')).map(c=>c.id)"),['f','r','s','u']);
+    assert.deepEqual(a.json("allCamps.slice().sort((a,b)=>compareCamps(a,b,'cost','desc')).map(c=>c.id)"),['r','f','s','u']);
+});
+test('U03a planner sums only current weekly exact/range facts and marks non-weekly costs TBD', () => {
+    const a=loadApp();a.run("allCamps=[{id:'r',name:'Range',dates:{weeks:['2027-07-05']},cost:{perWeekMin:325,perWeekMax:425,notes:'LONG QUALIFICATION'}},{id:'s',name:'Session',dates:{weeks:['2027-07-05']},cost:{sessionPrice:{min:694,max:794,basis:'4-day session'}}},{id:'h',name:'History',dates:{weeks:['2027-07-05']},lastSeason:{year:2026,cost:{perWeek:100}}},{id:'f',name:'Free',dates:{weeks:['2027-07-05']},cost:{perWeek:0}}];campById=new Map(allCamps.map(c=>[c.id,c]));plannerState.assignments={'2027-07-05':['r','s','h','f']}");
+    assert.deepEqual(a.json('planTotals()'),{cost:325,maxCost:425,tbd:2,text:'$325–$425 (option-dependent) + 2 variable/TBD camp-weeks'});
+    const html=a.run("plannerGridHtml(allCamps,['2027-07-05'])");assert.doesNotMatch(html,/LONG QUALIFICATION|100\/week/);assert.match(html,/4-day session/);assert.match(html,/See details/);
+});
+test('U03a review F2 planner cue has no dangling separator and modal ages are a paragraph', () => {
+    const a=loadApp();a.context.c={id:'session',name:'Session',location:{town:'Amherst'},ages:{min:0,max:12},cost:{sessionPrice:{min:694,max:794,basis:'4-day session'},notes:'Extended day or overnight options'}};
+    const planner=a.run('plannerGridHtml([c],[])');
+    assert.match(planner, /<span class="planner-camp-meta">Amherst &middot; \$694–\$794 \/ 4-day session<\/span><button class="camp-title-btn details-cue"/);
+    assert.doesNotMatch(planner,/&middot; <\/span>/);
+    assert.match(a.run('seasonalModalContent(c)'),/<h3>Age range & eligibility<\/h3><p>Ages 0–12<\/p>/);
+});
+test('U03a review F4 fully blocked historical pricing has unknown provenance', () => {
+    const a=loadApp();a.context.c={confirmedAbsent:['cost.perWeek','cost.notes'],lastSeason:{year:2026,cost:{perWeek:450,notes:'Old rate'}}};
+    assert.equal(a.run('resolvePricing(c).state'),'unknown');
+    assert.equal(a.run('resolvePricing(c).year'),undefined);
+    assert.deepEqual(a.json('resolvePricing(c).fields'),[]);
+    assert.equal(a.run('pricingText(resolvePricing(c))'),'Price not available');
+    assert.doesNotMatch(a.run('seasonalCampCard(c)'),/Info from 2026/);
 });
 console.log(`All ${passed} Y01 seasonal UI tests passed.`);

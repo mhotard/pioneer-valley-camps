@@ -32,6 +32,8 @@ def public_suite():
 def main():
     public_inventory(ROOT)
     data = json.loads((ROOT / 'data/camps.json').read_text())
+    from check_archives import check_archives
+    check_archives(ROOT, data)
     errors, warnings = validate_data(data, require_explicit=True)
     if errors:
         raise ValueError('\n'.join(errors))

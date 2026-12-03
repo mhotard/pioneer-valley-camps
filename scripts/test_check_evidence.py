@@ -107,18 +107,68 @@ class EvidenceTests(unittest.TestCase):
         self.write("sources/manifest.json", obj)
         self.entry["sources"][0]["manifest"].update(self.ref("sources/manifest.json"))
 
-    def test_valid_partial_and_all_fifteen_paths(self):
+    def test_valid_partial_and_all_eighteen_paths(self):
         values = {"dates.weeks": ["2027-07-05"], "dates.sessionLength": "1 week",
                   "dates.weeksPerSession": 1, "dates.hours": "9–3", "dates.extendedCare": "8–5",
                   "ages.min": 0, "ages.max": 12, "cost.perWeek": 0,
+                  "cost.perWeekMin": 325, "cost.perWeekMax": 425, "cost.sessionPrice": {"min":694,"max":794,"basis":"4-day session"},
                   "cost.notes": "$350 member; $400 nonmember", "cost.financialAid": False,
                   "registration.opens": "December 2026 for summer 2027", "registration.deadline": "2027-06-01",
                   "description": "Camp activities", "notes": "Holiday exclusion", "waitlist": False}
         self.assertEqual(set(values), check_data.ABSENCE_PATHS)
         for field, value in values.items():
             with self.subTest(field=field):
-                self.build(field, value)
+                if field in ('cost.perWeekMin', 'cost.perWeekMax'):
+                    self.build_weekly_range()
+                else:
+                    self.build(field, value)
                 self.assertEqual(self.errors(), [])
+
+    def build_weekly_range(self):
+        self.build('cost.perWeekMin', 325)
+        report = gate.read_json(self.root / 'report.json')
+        review = gate.read_json(self.root / 'decisions.json')
+        proposal = copy.deepcopy(report['camps'][0]['fields'][0])
+        proposal.update(fieldPath='cost.perWeekMax', proposedValue=425)
+        report['camps'][0]['fields'].append(proposal)
+        self.write('report.json', report)
+        self.entry['proposal'].update(self.ref('report.json'))
+        decision = review['decisions'][0]
+        decision['proposal'] = copy.deepcopy(self.entry['proposal'])
+        upper = copy.deepcopy(decision)
+        upper.update(fieldPath='cost.perWeekMax', value=425)
+        upper['proposal']['pointer'] = '/camps/0/fields/1'
+        review['decisions'].append(upper)
+        self.write('decisions.json', review)
+        self.entry['review'].update(self.ref('decisions.json'))
+        entry = copy.deepcopy(self.entry)
+        entry.update(fieldPath='cost.perWeekMax', value=425)
+        entry['proposal']['pointer'] = '/camps/0/fields/1'
+        entry['review']['pointer'] = '/decisions/1'
+        self.ledger['entries'].append(entry)
+        self.data['camps'][0]['cost']['perWeekMax'] = 425
+
+    def test_structured_price_coverage_is_path_specific_and_atomic(self):
+        self.build_weekly_range()
+        self.assertEqual(self.errors(), [])
+        self.ledger['entries'][1]['sources'][0]['excerpt'] = 'price and hours are test data.'
+        self.assertEqual(self.errors(), [])  # path-specific excerpts may differ within the same source
+        self.ledger['entries'].pop()
+        self.fails('cost.perWeekMax: missing accepted')
+        self.build_weekly_range()
+        self.ledger['entries'][1]['review']['path'] = 'other-decisions.json'
+        self.fails('coupled review artifact')
+        self.build('cost.sessionPrice', {'min':694,'max':794,'basis':'4-day session'})
+        self.assertEqual(self.errors(), [])
+        self.ledger['entries'] = []
+        self.fails('cost.sessionPrice: missing accepted')
+        self.build('cost.sessionPrice', {'min':694,'max':794,'basis':'4-day session'})
+        self.entry['value']['min'] = 650
+        # The proposal/review still bind the original atomic object.
+        self.fails('proposedValue')
+        for field in ('cost.perWeekMin','cost.perWeekMax','cost.sessionPrice'):
+            self.build(field, kind='absent')
+            self.assertEqual(self.errors(), [])
 
     def test_actual_pending_dataset_passes_empty_ledger(self):
         data = gate.read_json(ROOT / "data/camps.json")

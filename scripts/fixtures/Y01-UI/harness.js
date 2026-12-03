@@ -29,11 +29,12 @@ function loadApp(options = {}) {
         }, URLSearchParams, console, confirm: () => { throw new Error('Unexpected destructive confirmation'); }
     };
     const context = vm.createContext(sandbox);
+    vm.runInContext(fs.readFileSync(path.join(root, 'js/archive-data.js'), 'utf8'), context);
     vm.runInContext(fs.readFileSync(path.join(root, 'js/app.js'), 'utf8'), context, { filename: 'js/app.js' });
     const run = expression => vm.runInContext(expression, context);
     const data = options.dataset || fixture('partial-2027');
     sandbox.inputDataset = data;
-    run('allCamps = inputDataset.camps; campById = new Map(allCamps.map(c => [c.id, c])); configureSeason(inputDataset); loadPlannerState();');
+    run('allCamps = inputDataset.camps; campById = new Map(allCamps.map(c => [c.id, c])); configureSeason(inputDataset); allCamps=allCamps.filter(currentEligible); campById=new Map(allCamps.map(c=>[c.id,c])); loadPlannerState();');
     return { context, run, storage, flags, element, json: expression => JSON.parse(run(`JSON.stringify(${expression})`)) };
 }
 module.exports = { loadApp, fixture };

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Historical camp archive · Pioneer Valley Kids Camps</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body class="archive-page">
+<header class="header"><div class="container"><h1>Historical camp archive</h1><p>Past information for reference. Dates, prices and availability are historical.</p><a href="index.html">Return to current camps</a></div></header>
+<main class="container archive-viewer">
+    <p>These records may be incomplete. Conflicting Brains &amp; Motion listings and suspected Stony Brook duplicates remain separate; no canonical ID has been chosen. An archive preserves past records and does not certify their accuracy.</p>
+    <div class="archive-controls"><label for="archive-season">Archive season</label><select id="archive-season"></select>
+    <label for="archive-search">Search historical names, towns and descriptions</label><input id="archive-search" type="search" placeholder="Search this archive"></div>
+    <p id="archive-status" role="status" aria-live="polite">Loading archive index…</p>
+    <button id="archive-retry" class="btn-secondary" hidden>Retry loading archive</button>
+    <p id="archive-navigation"></p>
+    <section id="archive-results" aria-label="Historical camp records" class="camps-grid"></section>
+    <noscript>JavaScript is needed to load the archive. <a href="data/2026/camps.json">Download the 2026 historical data</a>.</noscript>
+</main>
+<script src="js/archive-data.js"></script>
+<script src="js/archive.js"></script>
+</body>
+</html>

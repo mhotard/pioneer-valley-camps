@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-11-28",
-  "totalCamps": 8,
+  "totalCamps": 7,
   "camps": [
     {
       "id": "free-full",
@@ -249,30 +249,6 @@
           "lastVerified": "2026-06-16"
         }
       }
-    },
-    {
-      "id": "unknown",
-      "name": "Unknown",
-      "organization": "Synthetic Example",
-      "location": {
-        "town": "Amherst"
-      },
-      "category": [
-        "general"
-      ],
-      "source": {
-        "url": "https://example.invalid/camps",
-        "lastVerified": "2026-06-16"
-      },
-      "incomplete": [
-        "dates",
-        "cost",
-        "hours",
-        "ages",
-        "registration"
-      ],
-      "dates": {},
-      "cost": {}
     },
     {
       "id": "absence-only",

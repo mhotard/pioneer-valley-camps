@@ -4,6 +4,8 @@ A static summer-camp directory for the Amherst, Massachusetts area. Open `index.
 
 2027 information is partial. Pending fields may show explicitly labeled historical 2026 information. Dates, prices, eligibility and availability should be confirmed with the provider. Existing duplicate/conflicting listings remain separate to preserve saved plans and links.
 
+Browse `archive.html` for historical records. The archive loads canonical datasets from `data/archives.json` on demand and never adds historical facts to current results or planner totals. Active browsing retains records with seasonal facts in the planning year or previous year; older IDs stay recoverable through saved plans and archive links.
+
 ## Public checks
 
 Run `python3 scripts/public_checks.py` with Python 3.9+ and Node.js 22+. This checks the explicit public-file boundary, data structure and seasons, Python regressions using synthetic evidence, and UI/planner regressions. GitHub Actions runs the same checks.

@@ -23,8 +23,8 @@
 <body>
     <header>
         <div class="container">
-            <h1>Pioneer Valley Kids Camps</h1>
-            <p class="subtitle"><span id="season-heading">Summer camps</span> within 45 minutes of Amherst, MA</p>
+            <h1>Summer camps near Amherst</h1>
+            <p class="subtitle"><span id="season-heading">Planning for summer</span> · Within 45 minutes of Amherst, MA</p>
         </div>
     </header>
 
@@ -92,12 +92,12 @@
                     <label for="cost-max">Max Cost/Week</label>
                     <select id="cost-max">
                         <option value="">Any</option>
-                        <option value="200">Under $200</option>
-                        <option value="300">Under $300</option>
-                        <option value="400">Under $400</option>
-                        <option value="500">Under $500</option>
-                        <option value="600">Under $600</option>
-                        <option value="750">Under $750</option>
+                        <option value="200">Up to $200</option>
+                        <option value="300">Up to $300</option>
+                        <option value="400">Up to $400</option>
+                        <option value="500">Up to $500</option>
+                        <option value="600">Up to $600</option>
+                        <option value="750">Up to $750</option>
                     </select>
                 </div>
 
@@ -125,9 +125,11 @@
                 </label>
             </div>
 
-            <p id="season-filter-note" class="season-filter-note"></p>
-            <label class="checkbox-label"><input type="checkbox" id="confirmed-current-only"> Confirmed current season only (price, care and description search)</label>
-            <p id="archive-limitations" class="season-filter-note" hidden>Historical records remain incomplete. Conflicting Brains &amp; Motion listings and suspected Stony Brook duplicates are preserved separately; no canonical ID has been chosen. <a href="data/2026/README.md">2026 archive limitations</a>.</p>
+            <details class="data-disclosure"><summary>About the data</summary><p>Each listing identifies the years its information comes from. Confirm details with the camp before registering.</p><p id="season-filter-note" class="season-filter-note"></p>
+
+            <p id="archive-limitations" class="season-filter-note" hidden>Historical records remain incomplete. Conflicting Brains &amp; Motion listings and suspected Stony Brook duplicates are preserved separately; no canonical ID has been chosen. <a href="archive.html?season=2026">Browse the 2026 archive</a>.</p>
+            </details>
+            <label class="checkbox-label"><input type="checkbox" id="confirmed-current-only" aria-describedby="season-filter-note"> <span id="current-only-label">Current season info only</span></label>
             <div class="filter-actions">
                 <button id="clear-filters" class="btn-secondary">Clear Filters</button>
                 <span id="results-count" aria-live="polite">0 camps found</span>
@@ -185,10 +187,10 @@
                         <tr>
                             <th class="star-col"><span class="sr-only">Save</span></th>
                             <th class="sortable" data-sort="name">Camp Name</th>
-                            <th class="sortable" data-sort="cost">Cost/Week</th>
+                            <th class="sortable" data-sort="cost">Price</th>
                             <th class="sortable" data-sort="ages">Ages</th>
                             <th class="sortable" data-sort="town">Town</th>
-                            <th>Weeks</th>
+                            <th>Sessions &amp; care</th>
                         </tr>
                     </thead>
                     <tbody id="camps-table-body">
@@ -284,6 +286,7 @@
         </div>
     </div>
 
+    <script src="js/archive-data.js"></script>
     <script src="js/app.js"></script>
 
     <!-- GoatCounter Analytics -->

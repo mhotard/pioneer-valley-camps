@@ -101,6 +101,42 @@ class ValidatorTests(unittest.TestCase):
         self.assertIn("ages.min 12 > ages.max 5", output)
 
 
+class U03aPricingTests(unittest.TestCase):
+    def test_structured_pricing_validation_and_completeness(self):
+        valid = [{'perWeek':0},{'perWeekMin':0,'perWeekMax':425},
+                 {'sessionPrice':{'min':694,'max':794,'basis':'4-day session'}},
+                 {'perWeekMin':325,'perWeekMax':425,'sessionPrice':{'min':225,'max':225,'basis':'2-day session'}}]
+        invalid = [{'perWeek':True},{'perWeekMin':325},{'perWeekMax':425},
+                   {'perWeekMin':425,'perWeekMax':325},{'perWeek':350,'perWeekMin':325,'perWeekMax':425},
+                   {'perWeekMin':False,'perWeekMax':425},{'perWeekMin':0,'perWeekMax':float('inf')},
+                   {'sessionPrice':{'min':0,'max':1,'basis':' '}},
+                   {'sessionPrice':{'min':1,'max':0,'basis':'4 days'}},
+                   {'sessionPrice':{'min':True,'max':1,'basis':'4 days'}},
+                   {'sessionPrice':{'min':-1,'max':1,'basis':'4 days'}},
+                   {'sessionPrice':{'min':0,'max':float('nan'),'basis':'4 days'}},
+                   {'sessionPrice':{'min':0,'basis':'4 days'}},
+                   {'sessionPrice':{'min':0,'max':1,'basis':'4 days','extra':1}},
+                   {'sessionPrice':'$694 for 4 days'}]
+        for cost in valid:
+            for historical in (False, True):
+                c=camp();c['cost']=cost
+                if historical:c={'id':'sample','lastSeason':{'year':2026,'cost':cost}}
+                self.assertEqual(check_data.validate_structure({'camps':[c]}),[],cost)
+            self.assertNotIn('cost',check_data.missing_fields({'cost':cost}))
+        for cost in invalid:
+            for historical in (False, True):
+                c={'id':'sample','cost':cost} if not historical else {'id':'sample','lastSeason':{'year':2026,'cost':cost}}
+                self.assertTrue(check_data.validate_structure({'camps':[c]}),cost)
+        self.assertIn('cost',check_data.missing_fields({'cost':{'notes':'Variable fees'}}))
+
+    def test_new_price_absences_and_populated_conflicts(self):
+        for path, value in [('cost.perWeekMin',325),('cost.perWeekMax',425),('cost.sessionPrice',{'min':694,'max':794,'basis':'4 days'})]:
+            data={'seasonYear':2027,'camps':[{'id':'sample','confirmedAbsent':[path]}]}
+            self.assertEqual(check_data.validate_seasons(data)[0],[])
+            data['camps'][0]['cost']={path.split('.')[1]:value}
+            self.assertIn('conflicts',';'.join(check_data.validate_seasons(data)[0]))
+
+
 class ExplicitSeasonTests(unittest.TestCase):
     def fixture(self, name="partial-2027.json"):
         return json.loads((Path(__file__).parent / "fixtures/Y01" / name).read_text())

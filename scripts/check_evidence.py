@@ -256,6 +256,22 @@ def validate_evidence(data, evidence, root):
                     errors.append(f"{cid}.{field}: missing accepted {year} evidence")
                 if absent and present(path_value(camp, field)):
                     errors.append(f"{cid}.{field}: absence conflicts with populated value")
+    # Weekly endpoint facts are one reviewed proposal set, with two path-specific entries.
+    for cid, camp in camps.items():
+        if present(path_value(camp, 'cost.perWeekMin')) and present(path_value(camp, 'cost.perWeekMax')):
+            pair = [next((e for e in evidence['entries'] if isinstance(e, dict) and e.get('campId') == cid and e.get('fieldPath') == path), None)
+                    for path in ('cost.perWeekMin', 'cost.perWeekMax')]
+            if all(pair):
+                for key in ('proposal', 'review'):
+                    refs = [entry.get(key) if isinstance(entry.get(key), dict) else {} for entry in pair]
+                    if any(refs[0].get(k) != refs[1].get(k) for k in ('path','sha256')):
+                        errors.append(f"{cid}: weekly endpoints require a coupled {key} artifact")
+                def source_refs(entry):
+                    sources = entry.get('sources')
+                    return [{k: source.get(k) for k in ('sourceId','manifest','original','text')}
+                            for source in sources if isinstance(source, dict)] if isinstance(sources, list) else None
+                if source_refs(pair[0]) != source_refs(pair[1]):
+                    errors.append(f"{cid}: weekly endpoints require the same supporting sources")
     # Retired entries are retained through immutable old-ledger references, never coverage.
     for i, ref in enumerate(evidence["superseded"]):
         try:
