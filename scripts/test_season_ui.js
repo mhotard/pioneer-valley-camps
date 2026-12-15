@@ -320,4 +320,19 @@ test('U03a review F4 fully blocked historical pricing has unknown provenance', (
     assert.equal(a.run('pricingText(resolvePricing(c))'),'Price not available');
     assert.doesNotMatch(a.run('seasonalCampCard(c)'),/Info from 2026/);
 });
+test('weekly overview without exact starts is displayed without an invented schedule or unknown age placeholder', () => {
+    const a = loadApp();
+    a.context.c = { id: 'summer-example', name: 'Example', category: [], location: {}, ages: { min: 3 },
+        notes: 'Each program has different age limits.', dates: { sessionLength: 'Weekly programs, June 21–July 30' } };
+    for (const strict of [true, false]) {
+        a.run('currentOnlyCheckbox.checked=' + strict);
+        for (const fn of ['seasonalModalContent', 'seasonalCampRow']) {
+            const html = a.run(fn + '(c)');
+            assert.match(html, /June 21–July 30/);
+            assert.match(html, /Minimum age 3/);
+            assert.doesNotMatch(html, /Dates not available|3–[?]/);
+        }
+        assert.equal(a.run('campCoveredWeeks(c).size'), 0);
+    }
+});
 console.log(`All ${passed} Y01 seasonal UI tests passed.`);

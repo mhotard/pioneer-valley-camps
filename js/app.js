@@ -1731,7 +1731,9 @@ function seasonalView(camp) {
         const lo = get('ages.min'), hi = get('ages.max');
         const min = lo?.value, max = hi?.value;
         const text = ageRangeText({ages:{min,max}});
-        const parts = text ? [`Ages ${escapeHtml(text.replace(' yrs',''))}`] : [];
+        const detailedAges = Number.isFinite(min) && !hi && factPresent(camp.notes);
+        const parts = detailedAges ? [`Minimum age ${min} · See program ages`] :
+            text ? [`Ages ${escapeHtml(text.replace(' yrs',''))}`] : [];
         if (lo?.absent) parts.push(escapeHtml(negativeFactText('ages.min')));
         if (hi?.absent) parts.push(escapeHtml(negativeFactText('ages.max')));
         return parts.join('; ');
@@ -1747,7 +1749,16 @@ function seasonalView(camp) {
         const breakdown = years.length > 1 ? `<details><summary>Information by year</summary>${[...years].reverse().map(year => `<p>${year}: ${escapeHtml([...used].filter(([, y]) => y === year).map(([path]) => FIELD_LABELS[path].toLowerCase()).join(', '))}</p>`).join('')}</details>` : '';
         return `<div class="season-attribution">Info from ${years.join(', ')}${breakdown}</div>`;
     };
-    return {field, ages, price, footer};
+    // A published session description may be the only timing information.
+    const sessions = (compact = false) => {
+        const dates = field('dates.weeks', !compact, compact);
+        if (dates) return dates;
+        if (!factPresent(camp.lastSeason?.dates?.weeks) && factPresent(camp.dates?.sessionLength)) {
+            return compact ? field('dates.sessionLength', false) : '';
+        }
+        return 'Dates not available';
+    };
+    return {field, ages, price, footer, sessions};
 }
 function compactCue(camp, strict = currentOnlyCheckbox.checked) {
     const pricing = resolvePricing(camp, strict);
@@ -1773,7 +1784,7 @@ function seasonalCampCard(camp) {
 function seasonalCampRow(camp) {
     const v = seasonalView(camp);
     const price = v.price(), ages = v.ages();
-    const dates = v.field('dates.weeks', false, true) || 'Dates not available';
+    const dates = v.sessions(true);
     const care = ['dates.hours','dates.extendedCare'].map(path => v.field(path, true, true)).filter(Boolean).join('<br>');
     return `<tr data-camp-id="${escapeAttr(camp.id)}"><td class="star-col">${createStarButton(camp)}</td>
         <td><strong><button class="camp-title-btn" data-camp-id="${escapeAttr(camp.id)}">${escapeHtml(camp.name)}</button></strong><br><span class="camp-row-org">${escapeHtml(camp.organization || '')}</span>${compactCue(camp)}</td>
@@ -1794,9 +1805,10 @@ function seasonalModalContent(camp) {
     const url = /^https?:\/\//i.test(rawUrl) ? escapeAttr(rawUrl) : '#';
     const early = careMatches(camp,'early',currentOnlyCheckbox.checked).length ? '<p><strong>Early drop-off:</strong> Available</p>' : '';
     const ages = v.ages();
+    const sessionDatesText = v.sessions();
     const body = section('Age range & eligibility', (ages ? `<p>${ages}</p>` : '') + rows(['notes'])) +
         section('Cost & Financial Aid', `<div class="modal-price">${v.price(true)}</div>${rows(['cost.financialAid'])}`) +
-        section('Dates, Hours & Extended Care', `<p>${v.field('dates.weeks') || 'Dates not available'}</p>` + rows(['dates.sessionLength','dates.weeksPerSession','dates.hours','dates.extendedCare']) + early) +
+        section('Dates, Hours & Extended Care', (sessionDatesText ? `<p>${sessionDatesText}</p>` : '') + rows(['dates.sessionLength','dates.weeksPerSession','dates.hours','dates.extendedCare']) + early) +
         section('Registration',rows(['registration.opens','registration.deadline'])) +
         section('Program overview',rows(['description','waitlist']));
     return `<div class="modal-header">${createStarButton(camp)}<h2>${escapeHtml(camp.name)}</h2><p class="organization">${escapeHtml(camp.organization || '')}</p></div>${body}

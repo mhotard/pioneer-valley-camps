@@ -36,7 +36,7 @@
         "outdoor",
         "stem"
       ],
-      "description": null,
+      "description": "Student-led inquiry nature camp at the Hitchcock Center exploring the natural world from insects to raptors through outdoor play, model-building, and creative problem solving. Five summer 2027 sessions run June 28–August 13 for entering grades 1–6 (plus Leadership Training Camp for entering grades 7–9).",
       "source": {
         "url": "https://www.hitchcockcenter.org/camp-programs/",
         "lastVerified": "2026-05-05"
@@ -768,28 +768,33 @@
           "geocodedAt": "2026-06-16"
         }
       },
-      "ages": {},
-      "dates": {},
-      "cost": {},
+      "ages": {
+        "min": 5
+      },
+      "dates": {
+        "sessionLength": "1-week+ flexible sessions (June 21–August 13, 2027; individual week dates and rates coming soon)",
+        "extendedCare": "Pre- and post-camp extended care available (2027 hours coming soon)."
+      },
+      "cost": {
+        "financialAid": true
+      },
       "registration": {
-        "opens": null,
+        "opens": "Coming soon",
         "deadline": null,
-        "url": "https://www.springfieldjcc.org/camp-registration/"
+        "url": "https://www.springfieldjcc.org/camp-offseason/"
       },
       "category": [
         "general"
       ],
-      "description": null,
+      "description": "ACA-accredited full-day outdoor summer camp on the Springfield/Longmeadow line (June 21–August 13, 2027) for ages 5+ (plus CIT ages 14–15). Offers Traditional Camp, Inclusion Camp, and 2-4-1 Sports Camp with pool swimming, ropes course, archery, sports, arts & crafts, and Jewish values—open to all backgrounds.",
       "source": {
-        "url": "https://www.springfieldjcc.org/camp/",
-        "lastVerified": "2026-05-05"
+        "url": "https://www.springfieldjcc.org/camp-offseason/",
+        "lastVerified": "2026-12-15"
       },
       "incomplete": [
         "dates",
         "cost",
-        "hours",
-        "ages",
-        "registration"
+        "hours"
       ],
       "lastSeason": {
         "year": 2026,
@@ -968,16 +973,28 @@
           "geocodedAt": "2026-06-16"
         }
       },
-      "ages": {},
+      "ages": {
+        "min": 5,
+        "max": 14
+      },
       "dates": {
         "weeks": [
           "2027-06-28",
           "2027-07-19"
         ],
         "weeksPerSession": 3,
-        "sessionLength": "Three weeks per session. June 28–July 15 or July 19–August 5. Both sessions together run six weeks."
+        "sessionLength": "Three weeks per session. June 28–July 15 or July 19–August 5. Both sessions together run six weeks.",
+        "hours": "8:30 AM–3:00 PM, Monday–Friday"
       },
-      "cost": {},
+      "cost": {
+        "sessionPrice": {
+          "min": 660,
+          "max": 660,
+          "basis": "3-week session"
+        },
+        "notes": "$660 per 3-week session or $1,320 for both sessions (6 weeks); $250 non-refundable deposit due at enrollment. Full-rate discounts: $50 off 6-week tuition when paid in full at enrollment, additional $25 off per family if paid in full by March 15, and $25 off per additional sibling per session. Income-based sliding-scale scholarships ($460–$660 per 3-week session; $920–$1,320 for 2 sessions) available first-come, first-served with Form 1040; vouchers not accepted.",
+        "financialAid": true
+      },
       "registration": {
         "opens": null,
         "deadline": null,
@@ -989,13 +1006,10 @@
       ],
       "description": null,
       "source": {
-        "url": "https://www.campkeewanee.com/",
-        "lastVerified": "2026-05-05"
+        "url": "https://www.campkeewanee.com/rates-dates/",
+        "lastVerified": "2026-12-15"
       },
       "incomplete": [
-        "cost",
-        "hours",
-        "ages",
         "registration"
       ],
       "lastSeason": {
@@ -1029,7 +1043,8 @@
           "url": "https://www.campkeewanee.com/",
           "lastVerified": "2026-05-05"
         }
-      }
+      },
+      "notes": "Entering grades K–9 (ages 5–14). Session 1 runs June 28–July 15, 2027; Session 2 runs July 19–August 5, 2027; both sessions together run June 28–August 5, 2027."
     },
     {
       "id": "greenfield-recreation-discovery-camp",
@@ -1586,14 +1601,16 @@
           "2027-08-09"
         ],
         "sessionLength": "1 week (Monday–Friday)",
-        "weeksPerSession": 1
+        "weeksPerSession": 1,
+        "extendedCare": "Bonus Camp (Aftercare) available 3:00–6:00 PM, Monday–Thursday (fee not listed on UMass page)."
       },
       "cost": {
         "perWeek": 598,
-        "notes": "UMass courses start at $598 per week. Check with the provider about optional care fees and discounts."
+        "notes": "UMass courses start at $598 per week. Check with the provider about optional care fees and discounts.",
+        "financialAid": true
       },
       "registration": {
-        "opens": null,
+        "opens": "Open now",
         "deadline": null,
         "url": "https://www.brains-and-motion.com/collections/summer-camps-university-of-massachusetts"
       },
@@ -1601,14 +1618,13 @@
         "stem",
         "specialty"
       ],
-      "description": null,
+      "description": "Weeklong STEM day camps at UMass Amherst for ages 7–14 across three age-tiered tracks (Jr. ages 7–9, regular ages 10–12, Pro ages 13–14): Maker Lab, Game Design Studio, and Engineering & Robotics Workshop, paired with structured recess, sports/project blocks, and a Friday Family Showcase.",
       "source": {
         "url": "https://www.brains-and-motion.com/collections/summer-camps-university-of-massachusetts",
         "lastVerified": "2026-05-05"
       },
       "incomplete": [
-        "hours",
-        "registration"
+        "hours"
       ],
       "lastSeason": {
         "year": 2026,
@@ -1807,12 +1823,20 @@
       "ages": {
         "min": 3
       },
-      "dates": {},
-      "cost": {},
+      "dates": {
+        "hours": "8:30 a.m.–3:30 p.m. (full day)",
+        "sessionLength": "Weekly sessions, June 21–July 30. Check individual program dates with the school because some session listings differ from the season overview."
+      },
+      "cost": {
+        "financialAid": true,
+        "perWeekMin": 315,
+        "perWeekMax": 475,
+        "notes": "Full day $475 per week. Down on the Farm offers half days for ages 3–4 at $315 per week. Clay in Nature adds $15 per week for materials. The school requires a $100 nonrefundable deposit per session. Balance due May 15. Limited aid applications are due February 15."
+      },
       "registration": {
-        "opens": "January 15, 2027: 9:00am for Common School families; 12:00pm for the wider community",
+        "opens": "January 15, 2027. The school lists 9 a.m. for Common School families and noon for the wider community. Check the registration portal for your access time.",
         "deadline": null,
-        "url": "https://www.commonschool.org/summer-aux-programs"
+        "url": "https://www.commonschool.org/summerfun"
       },
       "category": [
         "general",
@@ -1820,34 +1844,22 @@
         "arts",
         "stem"
       ],
-      "description": null,
+      "description": "Summerfun runs June 21–July 30, 2027, at The Common School. Younger campers explore the farm and forest. Older campers can choose art, clay, STEAM and tabletop games.",
       "source": {
-        "url": "https://www.commonschool.org/summer-aux-programs",
-        "lastVerified": "2026-01-15"
+        "url": "https://www.commonschool.org/summerfun",
+        "lastVerified": "2026-12-15"
       },
       "incomplete": [
-        "dates",
-        "cost",
-        "hours"
+        "dates"
       ],
       "lastSeason": {
         "year": 2026,
         "ages": {
-          "min": 3,
-          "max": 13
+          "min": 3
         },
         "dates": {
-          "weeks": [
-            "2026-06-22",
-            "2026-06-29",
-            "2026-07-06",
-            "2026-07-13",
-            "2026-07-20",
-            "2026-07-27"
-          ],
           "sessionLength": "1 week",
-          "hours": "8:30am-3:30pm",
-          "extendedCare": "Early bird 7:30am-8:30am available"
+          "hours": "8:30am-3:30pm"
         },
         "cost": {
           "perWeek": 475,
@@ -1864,7 +1876,8 @@
           "url": "https://www.commonschool.org/summer-aux-programs",
           "lastVerified": "2026-01-15"
         }
-      }
+      },
+      "notes": "Down on the Farm is for ages 3–4, Forest Adventures for age 5 and Ecosystem Exploration for ages 6–7. Art, STEAM and Summer Olympics serve ages 8–12. Dungeons & Dragons and Magic serve ages 8–13. Counselor-in-training options cover ages 12–16 on the farm and 14–16 for Dungeons & Dragons. Confirm eligibility by program."
     },
     {
       "id": "nike-swim-camp-mount-holyoke",
@@ -1912,7 +1925,7 @@
         "aquatics",
         "sports"
       ],
-      "description": null,
+      "description": "Competitive stroke technique swim camp at Mount Holyoke College's Kendall Sports and Dance Complex Natatorium led by Head Coach Dave Allen. Coed overnight and extended-day (commuter) formats for ages 10–18 focusing on stroke refinement and small-group/individual stroke analysis, with an optional July 8–9 Extra Night Starts & Turns Clinic.",
       "source": {
         "url": "https://www.ussportscamps.com/swim/nike/nike-swim-camp-at-williston-northampton-school",
         "lastVerified": "2026-01-12"
@@ -1951,7 +1964,8 @@
           "url": "https://www.ussportscamps.com/swim/nike/nike-swim-camp-at-williston-northampton-school",
           "lastVerified": "2026-01-12"
         }
-      }
+      },
+      "notes": "Overnight (McGregor Hall dorm) and extended-day (commuter) formats; all meals included for overnight campers and lunch/dinner included for extended-day campers. Competitive swimming experience recommended (able to swim at least 50 meters in all four competitive strokes). 1:10 staff-to-camper ratio."
     },
     {
       "id": "hartsbrook-farm-camp",
@@ -2488,7 +2502,8 @@
       },
       "ages": {},
       "dates": {
-        "sessionLength": "Day camp: 1 week. Sleepaway: 1 or 2 weeks. CIT: 2 weeks."
+        "sessionLength": "Day camp: 1 week. Sleepaway: 1 or 2 weeks. CIT: 2 weeks.",
+        "hours": "8:30 AM–5:45 PM, Monday–Friday (day camp); Sunday drop-off and Friday pick-up (sleepaway)"
       },
       "cost": {
         "notes": "2027 day camp per one-week session: Juniors $475; ECHO $600. One-week sleepaway: Juniors $745, Teens $775, ECHO $1,050. Two-week sleepaway: Juniors $1,450, Teens $1,480, ECHO $2,100; CIT $850 per two-week session. ECHO fee includes an additional adult. Deposits: $100 for each one-week session, $200 for each two-week session, non-refundable. Day camp includes lunch.",
@@ -2518,7 +2533,6 @@
       },
       "incomplete": [
         "dates",
-        "hours",
         "ages",
         "registration"
       ],
@@ -2556,7 +2570,8 @@
           "url": "https://www.camphowe.com/",
           "lastVerified": "2026-01-12"
         }
-      }
+      },
+      "notes": "2027 Day Camp runs eight 1-week Mon–Fri sessions (June 28, July 5, 12, 19, 26, August 2, 9, 16). 1-week Sleepaway runs Sun–Fri (June 27–July 2, July 4–9, July 25–30, August 1–6). 2-week Sleepaway runs July 11–23 and August 8–20. 2-week CIT-only runs June 27–July 9, July 11–23, and July 25–August 6."
     },
     {
       "id": "pioneer-athletic-center-camps",
@@ -2788,24 +2803,34 @@
         }
       },
       "ages": {},
-      "dates": {},
-      "cost": {},
+      "dates": {
+        "weeks": [
+          "2027-07-19"
+        ],
+        "sessionLength": "4-day camp (July 19–22, 2027)"
+      },
+      "cost": {
+        "sessionPrice": {
+          "min": 744,
+          "max": 844,
+          "basis": "4-day session"
+        },
+        "notes": "$744 extended day or $844 overnight per 4-day session, including fees (deposit available; pricing may vary with availability and additional fees may apply). Team discount: $25 refund per camper when five or more register together. No weekly rate established."
+      },
       "registration": {
         "opens": null,
         "deadline": null,
-        "url": "https://www.ussportscamps.com/lacrosse/nike/girls-lacrosse-camp-williston-northampton-school"
+        "url": "https://www.ussportscamps.com/lacrosse/nike/girls-lacrosse-camp-smith-college"
       },
       "category": [
         "sports"
       ],
-      "description": null,
+      "description": "Girls lacrosse skills camp at Smith College in Northampton (July 19–22, 2027) for field players and goalies in extended-day and overnight formats, covering stick skills, position play, team concepts, and daily game play.",
       "source": {
-        "url": "https://www.ussportscamps.com/lacrosse/nike/girls-lacrosse-camp-williston-northampton-school",
-        "lastVerified": "2026-01-12"
+        "url": "https://www.ussportscamps.com/lacrosse/nike/girls-lacrosse-camp-smith-college",
+        "lastVerified": "2026-12-15"
       },
       "incomplete": [
-        "dates",
-        "cost",
         "hours",
         "ages",
         "registration"
@@ -2837,7 +2862,8 @@
           "url": "https://www.ussportscamps.com/lacrosse/nike/girls-lacrosse-camp-williston-northampton-school",
           "lastVerified": "2026-01-12"
         }
-      }
+      },
+      "notes": "Check-in Monday, July 19, 1:00–2:30 PM at Lawrence House (orientation 2:30 PM); closing ceremony Thursday, July 22 at 11:30 AM. All meals included for overnight campers; lunch and dinner included for extended-day campers. Note: booking cards and 2027 overview specify ages 10–18 while one program paragraph mentions ages 9–18."
     },
     {
       "id": "bonnie-castle-riding-camp",
@@ -5516,9 +5542,13 @@
         "max": 17
       },
       "dates": {
-        "hours": "Summer Youth Camps: drop-off 8:30–9:00am; half-day ages 3–5 pickup at 12:30pm; full-day ages 5–17 pickup 3:00–3:30pm."
+        "hours": "Summer Youth Camps: drop-off 8:30–9:00am; half-day ages 3–5 pickup at 12:30pm; full-day ages 5–17 pickup 3:00–3:30pm.",
+        "sessionLength": "1-week sessions (June–August 2027; exact dates coming soon)",
+        "weeksPerSession": 1
       },
-      "cost": {},
+      "cost": {
+        "notes": "2027 Summer Youth Camps pricing varies by week (check registration site). Full-day Teen Summer Camp (ages 11–17), Advanced Performance Camp (ages 8–17), and Flying Trapeze Camps list $410 per week per student."
+      },
       "registration": {
         "opens": null,
         "deadline": null,
@@ -5529,7 +5559,7 @@
         "adventure",
         "specialty"
       ],
-      "description": null,
+      "description": "Week-long circus arts summer camps in Brattleboro for ages 3–17 blending aerials, acrobatics, juggling, balancing, and clowning, with half-day (ages 3–5) and full-day (ages 5–17) Summer Youth Camps plus July/August Teen, Advanced Performance, and Flying Trapeze specialty camps.",
       "source": {
         "url": "https://necenterforcircusarts.org/youth-camps/",
         "lastVerified": "2026-03-20"
@@ -5570,7 +5600,8 @@
           "url": "https://necenterforcircusarts.org/youth-camps/",
           "lastVerified": "2026-03-20"
         }
-      }
+      },
+      "notes": "2027 summer dates coming soon (Summer Youth Camps June–August 2027; Teen Camp and invitation/application-only Advanced Performance Camp July 2027; Flying Trapeze Camps July–August 2027). Friday camp shows vary by track: Summer Youth Camps half-day 11:45 AM–12:30 PM and full-day 2:10–3:00 PM; Teen Camp 2:35–3:00 PM; Advanced Performance Camp 6:30–7:30 PM; Flying Trapeze 2:10–3:00 PM."
     },
     {
       "id": "pvs-summer-workshops",
@@ -6302,7 +6333,7 @@
         "arts",
         "performing-arts"
       ],
-      "description": null,
+      "description": "Interdisciplinary arts camp at 33 Hawley connecting ages 6–12 with local teaching artists for dance, music, drama, visual arts, collaborative play, and youth-initiated projects shared on Friday afternoons at 3:00 PM. Summer 2027 runs six one-week sessions from June 21–July 30.",
       "source": {
         "url": "https://www.nohoarts.org/artplay",
         "lastVerified": "2026-03-20"
@@ -6345,7 +6376,8 @@
           "url": "https://www.nohoarts.org/artplay",
           "lastVerified": "2026-03-20"
         }
-      }
+      },
+      "notes": "Summer 2027 runs six 1-week sessions between June 21 and July 30 (individual week start dates not listed separately). Limited to 15 participants per session. Initial registration is limited to 1–2 weeks of Summer ArtPlay (additional weeks allowed if spots remain after May 15). Register via programs@nohoarts.org or (413) 584-7327."
     },
     {
       "id": "academy-at-charlemont-summer",
@@ -6377,22 +6409,22 @@
         "hours": "9:00am–3:30pm"
       },
       "cost": {
-        "notes": "The 2027 program page lists “Cost: $350” without specifying whether this covers one session or both listed weeks. No weekly price proposed."
+        "notes": "The 2027 program and registration pages list Cost: $350 (including a $50 nonrefundable deposit; remaining balance refundable until May 1, 2027) without specifying whether $350 covers one session or both listed weeks. No weekly price proposed."
       },
       "registration": {
         "opens": null,
         "deadline": null,
-        "url": "https://www.charlemont.org/summerprograms2026/"
+        "url": "https://secure.qgiv.com/for/2027summerprogramregistration/event/register/"
       },
       "category": [
         "outdoor",
         "arts",
         "specialty"
       ],
-      "description": null,
+      "description": "Hiking, Art, and STEM day program at The Academy at Charlemont (June 28–July 2 and July 5–9, 2027). Daily blocks include morning hikes (such as Mohawk State Forest and High Ledges), visual art (such as mosaics), and afternoon STEM engineering and technology activities (such as creating Rube Goldberg machines).",
       "source": {
-        "url": "https://www.charlemont.org/summerprograms2026/",
-        "lastVerified": "2026-03-20"
+        "url": "https://www.charlemont.org/summerprograms2027/",
+        "lastVerified": "2026-12-15"
       },
       "incomplete": [
         "cost",
@@ -6453,12 +6485,15 @@
         "min": 5,
         "max": 10
       },
-      "dates": {},
+      "dates": {
+        "hours": "8:00 AM–3:00 PM (day program; Friday family gathering at 2:00 PM)",
+        "extendedCare": "Optional Extended Day (Lucky Duckies): 3:00–5:00 PM, Monday–Thursday ($100 for four days; day program)."
+      },
       "cost": {
         "financialAid": true
       },
       "registration": {
-        "opens": null,
+        "opens": "Open now",
         "deadline": null,
         "url": "https://www.linseed.works/forms/activities?background=false&department=CP&header=true&key=XMGLAVQ7bEcC&view=list"
       },
@@ -6466,16 +6501,14 @@
         "outdoor",
         "specialty"
       ],
-      "description": null,
+      "description": "Hands-on working farm day camp in Ashfield for ages 5–10. Day campers care for chickens, pigs, and other farm animals, tend the garden, work on farm projects, hike in the forest, and play in the stream.",
       "source": {
         "url": "https://www.redgatefarm.org/summer",
         "lastVerified": "2026-03-20"
       },
       "incomplete": [
         "dates",
-        "cost",
-        "hours",
-        "registration"
+        "cost"
       ],
       "lastSeason": {
         "year": 2026,
@@ -6976,7 +7009,7 @@
       "dates": {},
       "cost": {},
       "registration": {
-        "opens": null,
+        "opens": "January 2027",
         "deadline": null,
         "url": "https://app.campdoc.com/register/mhoec"
       },
@@ -6993,8 +7026,7 @@
         "dates",
         "cost",
         "hours",
-        "ages",
-        "registration"
+        "ages"
       ],
       "lastSeason": {
         "year": 2026,
@@ -7284,14 +7316,16 @@
           "2027-08-09"
         ],
         "sessionLength": "1 week (Monday–Friday)",
-        "weeksPerSession": 1
+        "weeksPerSession": 1,
+        "extendedCare": "Bonus Camp (Aftercare) available 3:00–6:00 PM, Monday–Thursday (fee not listed on UMass page)."
       },
       "cost": {
         "perWeek": 598,
-        "notes": "UMass courses start at $598 per week. Check with the provider about optional care fees and discounts."
+        "notes": "UMass courses start at $598 per week. Check with the provider about optional care fees and discounts.",
+        "financialAid": true
       },
       "registration": {
-        "opens": null,
+        "opens": "Open now",
         "deadline": null,
         "url": "https://www.brains-and-motion.com/collections/summer-camps-university-of-massachusetts"
       },
@@ -7299,14 +7333,13 @@
         "stem",
         "sports"
       ],
-      "description": null,
+      "description": "Weeklong STEM day camps at UMass Amherst for ages 7–14 across three age-tiered tracks (Jr. ages 7–9, regular ages 10–12, Pro ages 13–14): Maker Lab, Game Design Studio, and Engineering & Robotics Workshop, paired with structured recess, sports/project blocks, and a Friday Family Showcase.",
       "source": {
         "url": "https://www.brains-and-motion.com/collections/summer-camps-university-of-massachusetts",
         "lastVerified": "2026-06-12"
       },
       "incomplete": [
-        "hours",
-        "registration"
+        "hours"
       ],
       "lastSeason": {
         "year": 2026,
@@ -7368,11 +7401,14 @@
       },
       "dates": {
         "sessionLength": "1 week",
-        "weeksPerSession": 1
+        "weeksPerSession": 1,
+        "hours": "9:00 AM–4:30 PM Mon–Thu (check-in 8:30–9:00 AM, pick-up 4:30–5:00 PM); Friday ends after 2:00–3:00 PM Family Showcase (day camp); Sunday 6:00 PM check-in to Friday 2:00–3:00 PM pick-up (overnight)"
       },
-      "cost": {},
+      "cost": {
+        "notes": "Starting at $1,109 per 1-week session (day and overnight options; upper rate varies by course and format). Monthly installment plan available (register for as little as $410 per student up front); $50 multi-session discount. No single weekly upper bound published."
+      },
       "registration": {
-        "opens": null,
+        "opens": "Open now",
         "deadline": null,
         "url": "https://www.idtech.com/locations/massachusetts-summer-camps/umass-amherst"
       },
@@ -7381,16 +7417,14 @@
         "specialty",
         "overnight"
       ],
-      "description": null,
+      "description": "Weeklong on-campus STEM summer camps at UMass Amherst (June 28–August 6, 2027) for ages 7–17 teaching coding, game development, robotics, and 3D printing in day (ages 7–17) and overnight (ages 10+) formats with an 8:1 average student-to-instructor ratio.",
       "source": {
         "url": "https://www.idtech.com/locations/massachusetts-summer-camps/umass-amherst",
         "lastVerified": "2026-06-12"
       },
       "incomplete": [
         "dates",
-        "cost",
-        "hours",
-        "registration"
+        "cost"
       ],
       "lastSeason": {
         "year": 2026,
@@ -7425,7 +7459,8 @@
           "url": "https://www.idtech.com/locations/massachusetts-summer-camps/umass-amherst",
           "lastVerified": "2026-06-12"
         }
-      }
+      },
+      "notes": "Summer 2027 runs June 28–August 6 (individual week start dates not listed separately on landing page). Day camp for ages 7–17; overnight camp for ages 10+. Day campers bring lunch or add an optional lunch plan; all meals included for overnight campers. 8:1 average student-to-instructor ratio."
     },
     {
       "id": "young-singers-in-harmony",
