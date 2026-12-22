@@ -335,4 +335,77 @@ test('weekly overview without exact starts is displayed without an invented sche
         assert.equal(a.run('campCoveredWeeks(c).size'), 0);
     }
 });
+// U04: synthetic facts exercise the reviewed season-specific display rules.
+test('weekend Elite starts stay visible without counting as weekly care', () => {
+    const id = 'nike-basketball-amherst-college';
+    const dates = { weeks: ['2027-06-19', '2027-06-20', '2027-06-28', '2027-07-11', '2027-07-18'] };
+    const a = loadApp({dataset: {seasonYear: 2027, camps: [{id, name:'Basketball', dates}]}});
+    a.context.id = id;
+    const options = [];
+    a.element('week-select').appendChild = option => options.push(option.value);
+    a.run('populateFilters()');
+    assert.deepEqual(options, ['2027-06-28', '2027-07-12', '2027-07-19']);
+    const modal = a.run('seasonalModalContent(getCamp(id))');
+    assert.match(modal, /June 19, 2027; June 20, 2027/);
+    assert.match(modal, /Weekend only/);
+    for (const week of ['2027-06-14','2027-06-21']) {
+        a.context.week = week;
+        a.element('week-select').value = week;
+        a.run('applyFilters()');
+        assert.deepEqual(a.json('filteredCamps'), []);
+        assert.equal(a.run('toggleAssignment(week,id)'), false);
+        a.run('plannerState.assignments[week]=[id]');
+    }
+    a.run('plannerState.starred=[id];renderPlanner()');
+    const grid = a.element('planner-body').innerHTML;
+    assert.doesNotMatch(grid, /data-week="2027-06-(14|21)"/);
+    assert.match(grid, /Entries retained for recovery/);
+    assert.match(grid, /0 of 3 weeks covered/);
+    assert.equal(a.run('planTotals().tbd'),0);
+    assert.match(a.run('buildPlanTable()'), /Dates unconfirmed; retained/);
+    assert.deepEqual(a.json("Array.from(campCoveredWeeks({id:'other', dates:{weeks:['2027-06-20']}}))"), ['2027-06-21']);
+});
+test('new session descriptions replace older calendars without creating grid assignments', () => {
+    const a = loadApp();
+    a.context.c = {id:'mixed',name:'Mixed',dates:{sessionLength:'One or two weeks, June 28–August 20'},
+        lastSeason:{year:2026,dates:{weeks:['2026-06-29'], weeksPerSession:2},cost:{perWeek:300}}};
+    for (const strict of [true,false]) {
+        a.run('currentOnlyCheckbox.checked='+strict);
+        for (const fn of ['seasonalCampRow','seasonalModalContent']) {
+            const html = a.run(fn+'(c)');
+            assert.match(html,/June 28–August 20/);
+            assert.doesNotMatch(html,/June 29|Jun 29|Weeks per session|Dates not available/);
+        }
+        assert.equal(a.run('campCoveredWeeks(c).size'),0);
+        assert.match(a.run('plannerNoDatesHtml([c])'),/June 28–August 20/);
+    }
+    assert.equal(a.run('resolvePricing(c).cost.perWeek'), 300);
+    a.context.c = {id:'forest-park-zoo-camp',notes:'Dates forthcoming',lastSeason:{year:2026,dates:{weeks:['2026-06-29']}}};
+    assert.equal(a.run("resolveField(c,'dates.weeks').state"),'unknown');
+});
+test('conflicting program history is excluded across both modes, including search and price filters', () => {
+    const ids = ['nike-basketball-amherst-college','hartsbrook-farm-camp','hartsbrook-fiddle-camp',
+        'hartsbrook-creativity-camp','hartsbrook-cooking-camp'];
+    const lastSeason = {year:2026,description:'staledetail',registration:{opens:'staledate'},
+        cost:{perWeek:200},dates:{weeks:['2026-06-29'],hours:'8am-5pm'},ages:{min:7}};
+    const a=loadApp({dataset:{seasonYear:2027,camps:ids.map(id=>({id,name:id,notes:'Updated',lastSeason}))}});
+    for(const strict of [false,true]){
+        a.run('currentOnlyCheckbox.checked='+strict);
+        for (const id of ids) {
+            a.context.id=id;
+            for(const fn of ['seasonalCampCard','seasonalCampRow','seasonalModalContent','seasonalMapPopup']){
+                assert.doesNotMatch(a.run(fn+'(getCamp(id))'), /staledetail|staledate|200|2026|8am-5pm/);
+            }
+            assert.equal(a.run('matchesCost(getCamp(id),250)'),false);
+            assert.equal(a.run("careMatches(getCamp(id),'late').length"),0);
+        }
+        a.element('search-input').value='staledetail';
+        a.run('applyFilters()');
+        assert.deepEqual(a.json('filteredCamps'),[]);
+    }
+    a.run("getCamp(id).description='Current'");
+    assert.equal(a.run("resolveField(getCamp(id),'description').value"),'Current');
+    a.run('seasonYear=2028;getCamp(id).lastSeason.year=2027');
+    assert.equal(a.run('resolvePricing(getCamp(id)).cost.perWeek'),200);
+});
 console.log(`All ${passed} Y01 seasonal UI tests passed.`);

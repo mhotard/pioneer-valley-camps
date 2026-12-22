@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15",
+  "lastUpdated": "2026-12-22",
   "version": "1.0.0",
   "totalCamps": 99,
   "camps": [
@@ -601,12 +601,35 @@
           "geocodedAt": "2026-06-16"
         }
       },
-      "ages": {},
-      "dates": {},
-      "cost": {},
+      "ages": {
+        "min": 5,
+        "max": 11
+      },
+      "dates": {
+        "hours": "8:30 a.m.–4:30 p.m. Monday–Friday",
+        "extendedCare": "Afternoon care runs 4:30–5 p.m.",
+        "sessionLength": "Eight one-week sessions from June 28 to August 20",
+        "weeksPerSession": 1,
+        "weeks": [
+          "2027-06-28",
+          "2027-07-05",
+          "2027-07-12",
+          "2027-07-19",
+          "2027-07-26",
+          "2027-08-02",
+          "2027-08-09",
+          "2027-08-16"
+        ]
+      },
+      "cost": {
+        "financialAid": true,
+        "perWeekMin": 260,
+        "perWeekMax": 342,
+        "notes": "Prospect costs $342 per week or $260 for household members. Afternoon care adds $30 or $20 for members. The member rate requires active household membership by April 30 through August 31, 2027."
+      },
       "registration": {
-        "opens": null,
-        "deadline": null,
+        "opens": "February 9, 2027 at 8 a.m. online and in person at the YMCA",
+        "deadline": "Two weeks before each session starts",
         "url": "https://www.hrymca.org/summer-camp/"
       },
       "category": [
@@ -614,19 +637,13 @@
         "sports",
         "aquatics"
       ],
-      "description": null,
-      "notes": null,
+      "description": "Camp Prospect offers games, STEM activities, arts and crafts, and outdoor play. Weekly activities may include swimming, performances and guest presenters.",
+      "notes": "Campers must be 5 by June 28, 2027.",
       "source": {
         "url": "https://www.hrymca.org/summer-camp/",
         "lastVerified": "2026-05-05"
       },
-      "incomplete": [
-        "dates",
-        "cost",
-        "hours",
-        "ages",
-        "registration"
-      ],
+      "incomplete": [],
       "lastSeason": {
         "year": 2026,
         "ages": {
@@ -686,12 +703,21 @@
           "geocodedAt": "2026-06-16"
         }
       },
-      "ages": {},
-      "dates": {},
-      "cost": {},
+      "ages": {
+        "min": 5,
+        "max": 15
+      },
+      "dates": {
+        "hours": "Parent drop-off at 9 a.m. and pickup at 4 p.m. Bus times vary by stop.",
+        "sessionLength": "One-week sessions run June 28–July 2 and August 16–20. Two-week sessions run July 5–16, July 19–30 and August 2–13."
+      },
+      "cost": {
+        "financialAid": true,
+        "notes": "Norwich charges $375 for a one-week session or $749 for two weeks. Household members pay $295 or $589 respectively with membership active by April 30 through August 31, 2027. Bus service adds $80 for one week or $160 for two. Families picking up at camp can opt out of the bus fee."
+      },
       "registration": {
-        "opens": null,
-        "deadline": null,
+        "opens": "February 9, 2027 at 8 a.m. online and in person at the YMCA",
+        "deadline": "Two weeks before each session starts",
         "url": "https://www.hrymca.org/summer-camp/"
       },
       "category": [
@@ -700,18 +726,15 @@
         "outdoor",
         "adventure"
       ],
-      "description": null,
-      "notes": null,
+      "description": "Camp Norwich offers small-group activities on 175 acres of lake, woods and fields in the Berkshire foothills.",
+      "notes": "Norwich lists ages 5–15 and requires campers to have turned 5 by September 1, 2026. Confirm that cutoff with the YMCA before enrolling a younger camper.",
       "source": {
         "url": "https://www.hrymca.org/summer-camp/",
         "lastVerified": "2026-05-05"
       },
       "incomplete": [
         "dates",
-        "cost",
-        "hours",
-        "ages",
-        "registration"
+        "cost"
       ],
       "lastSeason": {
         "year": 2026,
@@ -1602,7 +1625,8 @@
         ],
         "sessionLength": "1 week (Monday–Friday)",
         "weeksPerSession": 1,
-        "extendedCare": "Bonus Camp (Aftercare) available 3:00–6:00 PM, Monday–Thursday (fee not listed on UMass page)."
+        "extendedCare": "Bonus Camp (Aftercare) available 3:00–6:00 PM, Monday–Thursday (fee not listed on UMass page).",
+        "hours": "9 a.m.–3 p.m. Monday–Friday. Drop-off runs from 8:30 to 9 a.m. The Friday family showcase continues until 3:30 p.m."
       },
       "cost": {
         "perWeek": 598,
@@ -1623,9 +1647,7 @@
         "url": "https://www.brains-and-motion.com/collections/summer-camps-university-of-massachusetts",
         "lastVerified": "2026-05-05"
       },
-      "incomplete": [
-        "hours"
-      ],
+      "incomplete": [],
       "lastSeason": {
         "year": 2026,
         "ages": {
@@ -1680,8 +1702,23 @@
           "geocodedAt": "2026-06-16"
         }
       },
-      "ages": {},
-      "dates": {},
+      "ages": {
+        "min": 7,
+        "max": 18
+      },
+      "dates": {
+        "weeks": [
+          "2027-06-19",
+          "2027-06-20",
+          "2027-06-28",
+          "2027-07-05",
+          "2027-07-11",
+          "2027-07-18",
+          "2027-07-26"
+        ],
+        "sessionLength": "Boys Elite runs for one day on June 19 or 20. Coed Complete Skills runs June 28–July 1, July 5–8 or July 26–29. Boys Complete Skills runs July 11–15 or July 18–22, with extended-day and overnight options.",
+        "hours": "Boys Elite runs 9 a.m.–2 p.m. Coed sessions run 9 a.m.–noon or 9 a.m.–3 p.m. Boys Complete Skills checks in Sunday 3–4 p.m. and closes Thursday 10:30–11 a.m. Extended day ends at 8:30 p.m. Sunday and runs 9 a.m.–8:30 p.m. Monday–Wednesday and 9–11 a.m. Thursday."
+      },
       "cost": {},
       "registration": {
         "opens": null,
@@ -1697,10 +1734,7 @@
         "lastVerified": "2026-01-12"
       },
       "incomplete": [
-        "dates",
         "cost",
-        "hours",
-        "ages",
         "registration"
       ],
       "lastSeason": {
@@ -1730,7 +1764,8 @@
           "url": "https://athletics.amherst.edu/sports/2020/6/15/information-camps-clinics-copy.aspx",
           "lastVerified": "2026-01-12"
         }
-      }
+      },
+      "notes": "The provider lists ages 7–18 overall. Check eligibility for each session. The FAQ lists no active sessions yet despite the announced dates."
     },
     {
       "id": "amherst-tennis-camp",
@@ -2041,7 +2076,8 @@
           "url": "https://www.hartsbrook.org/summer-programs/",
           "lastVerified": "2026-05-05"
         }
-      }
+      },
+      "notes": "Hartsbrook opens summer registration January 19, 2027 at 7:30 p.m. Its summer programs run June 21–July 30. The school says the individual descriptions are from last year. Check the updated lineup by January 19 to see whether this camp returns."
     },
     {
       "id": "hartsbrook-creativity-camp",
@@ -2116,7 +2152,8 @@
           "url": "https://www.hartsbrook.org/summer-programs/",
           "lastVerified": "2026-05-05"
         }
-      }
+      },
+      "notes": "Hartsbrook opens summer registration January 19, 2027 at 7:30 p.m. Its summer programs run June 21–July 30. The school says the individual descriptions are from last year. Check the updated lineup by January 19 to see whether this camp returns."
     },
     {
       "id": "hartsbrook-fiddle-camp",
@@ -2187,7 +2224,8 @@
           "url": "https://www.hartsbrook.org/summer-programs/",
           "lastVerified": "2026-05-05"
         }
-      }
+      },
+      "notes": "Hartsbrook opens summer registration January 19, 2027 at 7:30 p.m. Its summer programs run June 21–July 30. The school says the individual descriptions are from last year. Check the updated lineup by January 19 to see whether this camp returns."
     },
     {
       "id": "hartsbrook-cooking-camp",
@@ -2262,7 +2300,8 @@
           "url": "https://www.hartsbrook.org/summer-programs/",
           "lastVerified": "2026-05-05"
         }
-      }
+      },
+      "notes": "Hartsbrook opens summer registration January 19, 2027 at 7:30 p.m. Its summer programs run June 21–July 30. The school says the individual descriptions are from last year. Check the updated lineup by January 19 to see whether this camp returns."
     },
     {
       "id": "roots-vacation-camps",
@@ -4716,11 +4755,21 @@
           "geocodedAt": "2026-06-16"
         }
       },
-      "ages": {},
-      "dates": {},
-      "cost": {},
+      "ages": {
+        "min": 6,
+        "max": 13
+      },
+      "dates": {
+        "hours": "9 a.m.–4 p.m. on weekdays",
+        "extendedCare": "Optional before-care starts at 8 a.m."
+      },
+      "cost": {
+        "perWeekMin": 315,
+        "perWeekMax": 340,
+        "notes": "Zoo Camp lists $315 per week for members and $340 for nonmembers. Before-care costs $12 per day. Paying by check gives a one-time $15 discount. Payment is due within seven days of registration."
+      },
       "registration": {
-        "opens": null,
+        "opens": "February 22, 2027 for zoo members and March 1, 2027 for the general public",
         "deadline": null,
         "url": "https://www.forestparkzoo.org/zoo-camp"
       },
@@ -4734,11 +4783,7 @@
         "lastVerified": "2026-03-20"
       },
       "incomplete": [
-        "dates",
-        "cost",
-        "hours",
-        "ages",
-        "registration"
+        "dates"
       ],
       "lastSeason": {
         "year": 2026,
@@ -4777,7 +4822,8 @@
           "url": "https://www.forestparkzoo.org/",
           "lastVerified": "2026-03-20"
         }
-      }
+      },
+      "notes": "Campers must be at least 6 when camp starts. The zoo plans nine summer sessions and will announce dates later."
     },
     {
       "id": "stoneleigh-burnham-horsemanship",
@@ -7009,7 +7055,7 @@
       "dates": {},
       "cost": {},
       "registration": {
-        "opens": "January 2027",
+        "opens": "January 14, 2027 at 9 a.m. for returning families and January 18 at 5 p.m. for new families",
         "deadline": null,
         "url": "https://app.campdoc.com/register/mhoec"
       },
@@ -7055,7 +7101,8 @@
           "url": "https://www.morsehill.com/",
           "lastVerified": "2026-03-20"
         }
-      }
+      },
+      "notes": "Programs vary by grade and overnight requirements. Options range from day camps to trips with multiple nights away. Check the individual program for dates, rates and eligibility."
     },
     {
       "id": "river-valley-day-camp",
@@ -7317,7 +7364,8 @@
         ],
         "sessionLength": "1 week (Monday–Friday)",
         "weeksPerSession": 1,
-        "extendedCare": "Bonus Camp (Aftercare) available 3:00–6:00 PM, Monday–Thursday (fee not listed on UMass page)."
+        "extendedCare": "Bonus Camp (Aftercare) available 3:00–6:00 PM, Monday–Thursday (fee not listed on UMass page).",
+        "hours": "9 a.m.–3 p.m. Monday–Friday. Drop-off runs from 8:30 to 9 a.m. The Friday family showcase continues until 3:30 p.m."
       },
       "cost": {
         "perWeek": 598,
@@ -7338,9 +7386,7 @@
         "url": "https://www.brains-and-motion.com/collections/summer-camps-university-of-massachusetts",
         "lastVerified": "2026-06-12"
       },
-      "incomplete": [
-        "hours"
-      ],
+      "incomplete": [],
       "lastSeason": {
         "year": 2026,
         "ages": {

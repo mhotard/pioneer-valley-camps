@@ -179,11 +179,22 @@ function addWeeksToMonday(monday, n) {
 
 let seasonYear = 2026; // Documented one-time legacy reading path; never infer from the clock.
 
-// All weeks a camp actually runs: each session start covers
+// Standalone Elite events in the 2027 Amherst schedule. Other Sunday
+// starts run into the week. Keep every published start in sessionDates.
+const weekendEvents = new Map([
+    ['nike-basketball-amherst-college', new Set(['2027-06-19', '2027-06-20'])]
+]);
+function weekendNotice(camp) {
+    const dates = camp.dates?.weeks?.filter(w => weekendEvents.get(camp.id)?.has(w)) || [];
+    return dates.length ? `Weekend only (${dates.map(formatDate).join(', ')}). Excluded from the week filter and planner.` : '';
+}
+
+// All plannable weeks: each eligible session start covers
 // dates.weeksPerSession consecutive weeks (default 1).
 function campCoveredWeeks(camp) {
     const starts = (camp.dates?.weeks || [])
         .filter(w => validISODate(w) && Number(w.slice(0, 4)) === seasonYear)
+        .filter(w => !weekendEvents.get(camp.id)?.has(w))
         .map(mondayOfWeek).filter(w => Number(w.slice(0, 4)) === seasonYear);
     const covered = new Set(starts);
     // Historical session spans never expand a current assignment grid.
@@ -1176,7 +1187,7 @@ function renderPlanner() {
     if (!starredCamps.length) html += `<div class="planner-empty"><p>Star camps while browsing to plan your summer.</p><button id="planner-browse" class="btn-primary">Browse camps</button></div>`;
     html += plannerSummaryHtml(weeks);
     if (withDates.length) html += plannerGridHtml(withDates, weeks);
-    else html += `<p class="planner-note">No saved camps have confirmed ${seasonYear} session dates yet.</p>`;
+    else html += `<p class="planner-note">No saved camps have weeks available on the ${seasonYear} grid.</p>`;
     if (noDates.length) html += plannerNoDatesHtml(noDates);
     const unresolved = Object.entries(plannerState.assignments).flatMap(([week, ids]) => ids.filter(id => !campRunsWeek(id, week)).map(id => `${week}: ${id}`));
     const missingStars = plannerState.starred.filter(id => !getCamp(id));
@@ -1292,7 +1303,7 @@ function plannerGridHtml(camps, weeks) {
                 </td>`;
         }).join('');
 
-        const meta = [escapeHtml(camp.location?.town || ''), escapeHtml(pricingText(resolvePricing(camp, true)))].filter(Boolean).join(' &middot; ');
+        const meta = [escapeHtml(camp.location?.town || ''), escapeHtml(pricingText(resolvePricing(camp, true))), escapeHtml(weekendNotice(camp))].filter(Boolean).join(' &middot; ');
         const cue = compactCue(camp, true);
 
         return `<tr>
@@ -1315,17 +1326,17 @@ function plannerGridHtml(camps, weeks) {
 }
 
 function plannerNoDatesHtml(camps) {
+    const hasSchedules = camps.some(camp => factPresent(camp.dates?.sessionLength));
     const items = camps.map(camp => `
         <li>
             <button class="camp-title-btn" data-camp-id="${escapeAttr(camp.id)}">${escapeHtml(camp.name)}</button>
-            <span class="planner-camp-meta">${escapeHtml(camp.location?.town || '')} &middot; Check website for ${seasonYear} dates</span>
+            <span class="planner-camp-meta">${escapeHtml(camp.location?.town || '')} &middot; ${escapeHtml(camp.dates?.sessionLength || `Check website for ${seasonYear} dates`)}</span>
             <button class="unstar-btn" data-star-id="${escapeAttr(camp.id)}">Remove</button>
         </li>`).join('');
     return `
         <div class="planner-no-dates">
-            <h3>Dates unknown</h3>
-            <p>These saved camps have not published week-by-week dates yet, so they can't be
-            placed on the grid. Verify dates on their websites.</p>
+            <h3>${hasSchedules ? 'Schedules outside the weekly grid' : 'Dates unknown'}</h3>
+            <p>These camps need more scheduling detail to appear on the grid. Check each listing for dates.</p>
             <ul>${items}</ul>
         </div>`;
 }
@@ -1603,12 +1614,31 @@ function factPresent(value) {
     if (typeof value === 'object') return Object.keys(value).length > 0;
     return typeof value === 'boolean';
 }
+// Reviewed 2027 conflicts. Hartsbrook has a school-wide notice only.
+// Nike changed eligibility and formats. Old program details are misleading.
+// Keep the archive intact and allow any subsequently confirmed fields.
+const currentOnlyListings2027 = new Set([
+    'hartsbrook-farm-camp', 'hartsbrook-creativity-camp',
+    'hartsbrook-fiddle-camp', 'hartsbrook-cooking-camp',
+    'nike-basketball-amherst-college'
+]);
+function fallbackSeason(camp) {
+    if (seasonYear === 2027 && currentOnlyListings2027.has(camp.id)) return null;
+    return seasonYear > 2000 && camp.lastSeason?.year === seasonYear - 1 ? camp.lastSeason : null;
+}
 function resolveField(camp, path) {
     const value = valueAt(camp, path);
     if (factPresent(value)) return { state: 'current', year: seasonYear, value, absent: false };
     if (camp.confirmedAbsent?.includes(path)) return { state: 'current', year: seasonYear, value: null, absent: true };
-    const history = camp.lastSeason;
-    if (Number.isInteger(history?.year) && history.year >= 2000 && history.year === seasonYear - 1) {
+    // A new schedule can be prose only (e.g. Norwich). Old starts or
+    // uniform durations must never fill holes in a new schedule.
+    const schedule = ['dates.weeks', 'dates.weeksPerSession', 'dates.sessionLength'];
+    const currentSchedule = schedule.includes(path) && (
+        factPresent(camp.dates?.weeks) || factPresent(camp.dates?.sessionLength) ||
+        (seasonYear === 2027 && camp.id === 'forest-park-zoo-camp' && factPresent(camp.notes))
+    );
+    const history = currentSchedule ? null : fallbackSeason(camp);
+    if (history) {
         const previous = valueAt(history, path);
         if (factPresent(previous)) return { state: 'historical', year: history.year, value: previous, absent: false };
         if (history.confirmedAbsent?.includes(path)) return { state: 'historical', year: history.year, value: null, absent: true };
@@ -1633,7 +1663,7 @@ function resolvedValue(camp, path, strict = false) {
 // Select the price group first: current notes alone suppress every old headline.
 function resolvePricing(camp, strict = false) {
     const current = PRICE_PATHS.some(path => factPresent(valueAt(camp, path)));
-    const block = current ? camp : !strict && camp.lastSeason?.year === seasonYear - 1 ? camp.lastSeason : null;
+    const block = current ? camp : strict ? null : fallbackSeason(camp);
     const cost = {}, fields = [];
     if (block) for (const path of PRICE_PATHS) {
         if (camp.confirmedAbsent?.includes(path) || block.confirmedAbsent?.includes(path)) continue;
@@ -1753,7 +1783,7 @@ function seasonalView(camp) {
     const sessions = (compact = false) => {
         const dates = field('dates.weeks', !compact, compact);
         if (dates) return dates;
-        if (!factPresent(camp.lastSeason?.dates?.weeks) && factPresent(camp.dates?.sessionLength)) {
+        if (factPresent(camp.dates?.sessionLength)) {
             return compact ? field('dates.sessionLength', false) : '';
         }
         return 'Dates not available';
@@ -1806,9 +1836,10 @@ function seasonalModalContent(camp) {
     const early = careMatches(camp,'early',currentOnlyCheckbox.checked).length ? '<p><strong>Early drop-off:</strong> Available</p>' : '';
     const ages = v.ages();
     const sessionDatesText = v.sessions();
+    const weekend = weekendNotice(camp);
     const body = section('Age range & eligibility', (ages ? `<p>${ages}</p>` : '') + rows(['notes'])) +
         section('Cost & Financial Aid', `<div class="modal-price">${v.price(true)}</div>${rows(['cost.financialAid'])}`) +
-        section('Dates, Hours & Extended Care', (sessionDatesText ? `<p>${sessionDatesText}</p>` : '') + rows(['dates.sessionLength','dates.weeksPerSession','dates.hours','dates.extendedCare']) + early) +
+        section('Dates, Hours & Extended Care', (sessionDatesText ? `<p>${sessionDatesText}</p>` : '') + (weekend ? `<p>${escapeHtml(weekend)}</p>` : '') + rows(['dates.sessionLength','dates.weeksPerSession','dates.hours','dates.extendedCare']) + early) +
         section('Registration',rows(['registration.opens','registration.deadline'])) +
         section('Program overview',rows(['description','waitlist']));
     return `<div class="modal-header">${createStarButton(camp)}<h2>${escapeHtml(camp.name)}</h2><p class="organization">${escapeHtml(camp.organization || '')}</p></div>${body}
