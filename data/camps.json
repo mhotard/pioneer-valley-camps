@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-22",
+  "lastUpdated": "2026-12-30",
   "version": "1.0.0",
   "totalCamps": 99,
   "camps": [
@@ -80,7 +80,7 @@
           "lastVerified": "2026-05-05"
         }
       },
-      "notes": "Limit two sessions per camper. Entering grades 1–4 may attend sessions 1–5. Entering grades 5–6 may attend sessions 4 and 5. Leadership Training Camp is for entering grades 7–9."
+      "notes": "Limit two sessions per camper. Entering grades 1–4 may attend sessions 1–5. For entering grades 5–6, the page lists sessions 3, 4 and 5 in one place but only sessions 4 and 5 in another, so confirm session 3 with the center. Leadership Training Camp is for entering grades 7–9."
     },
     {
       "id": "arcadia-nature-camp",
@@ -2610,7 +2610,7 @@
           "lastVerified": "2026-01-12"
         }
       },
-      "notes": "2027 Day Camp runs eight 1-week Mon–Fri sessions (June 28, July 5, 12, 19, 26, August 2, 9, 16). 1-week Sleepaway runs Sun–Fri (June 27–July 2, July 4–9, July 25–30, August 1–6). 2-week Sleepaway runs July 11–23 and August 8–20. 2-week CIT-only runs June 27–July 9, July 11–23, and July 25–August 6."
+      "notes": "2027 Day Camp runs eight 1-week Mon–Fri sessions (June 28, July 5, 12, 19, 26, August 2, 9, 16). 1-week Sleepaway runs Sun–Fri (June 27–July 2, July 4–9, July 25–30, August 1–6). 2-week Sleepaway runs July 11–23 and August 8–20. 2-week CIT sessions run June 27–July 9, July 11–23, July 25–August 6 and August 8–20."
     },
     {
       "id": "pioneer-athletic-center-camps",
@@ -2841,7 +2841,10 @@
           "geocodedAt": "2026-06-16"
         }
       },
-      "ages": {},
+      "ages": {
+        "min": 10,
+        "max": 18
+      },
       "dates": {
         "weeks": [
           "2027-07-19"
@@ -2871,7 +2874,6 @@
       },
       "incomplete": [
         "hours",
-        "ages",
         "registration"
       ],
       "lastSeason": {
@@ -6905,29 +6907,40 @@
           "geocodedAt": "2026-06-16"
         }
       },
-      "ages": {},
-      "dates": {},
-      "cost": {},
+      "ages": {
+        "min": 5,
+        "max": 14
+      },
+      "dates": {
+        "weeks": [
+          "2027-07-05",
+          "2027-07-19",
+          "2027-07-26"
+        ],
+        "sessionLength": "1 week (Monday–Friday)",
+        "weeksPerSession": 1,
+        "hours": "Half day 9 a.m.–noon or full day 9 a.m.–4 p.m. Monday–Thursday. On Friday everyone leaves at noon.",
+        "extendedCare": "Early drop-off from 8 a.m. Late pickup at 4:15 p.m. can be selected at registration."
+      },
+      "cost": {
+        "perWeekMin": 275,
+        "perWeekMax": 425,
+        "notes": "Early-bird prices are $400 full day or $275 half day per week. Regular prices of $425 full day or $300 half day become available March 2, 2027. Sibling discounts available."
+      },
       "registration": {
-        "opens": null,
+        "opens": "Open now",
         "deadline": null,
         "url": "https://www.masssoccerschool.com"
       },
       "category": [
         "sports"
       ],
-      "description": null,
+      "description": "Coed soccer camp for grades K–8 at UMass Amherst, led by UMass Men's Soccer coaches and players. Campers work on dribbling, passing and shooting and play small-sided games. Full-day campers get lunch at the UMass Dining Commons Monday–Thursday. Boyden Gym is the rain location.",
       "source": {
         "url": "https://www.masssoccerschool.com",
         "lastVerified": "2026-03-20"
       },
-      "incomplete": [
-        "dates",
-        "cost",
-        "hours",
-        "ages",
-        "registration"
-      ],
+      "incomplete": [],
       "lastSeason": {
         "year": 2026,
         "ages": {
